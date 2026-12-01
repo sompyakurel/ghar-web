@@ -298,6 +298,16 @@ resource "aws_route53_record" "dmarc" {
   records = ["v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:sompyakurel@gmail.com;"]
 }
 
+# Google Search Console domain verification (added 2026-11-26) — keep in
+# place; removing it un-verifies the property.
+resource "aws_route53_record" "google_site_verification" {
+  zone_id = aws_route53_zone.gharlearn.zone_id
+  name    = "gharlearn.com"
+  type    = "TXT"
+  ttl     = 300
+  records = ["google-site-verification=JiQeAQGJEjXsENkEpw0zlvUtNC27QahufoTcZ1s2eqU"]
+}
+
 # --- gharlearn.com TLS (ACM, us-east-1 — required for CloudFront) ---
 resource "aws_acm_certificate" "gharlearn" {
   provider                  = aws.us_east_1
@@ -414,32 +424,17 @@ output "route53_name_servers" {
   value = aws_route53_zone.gharlearn.name_servers
 }
 
-# --- Site health monitoring (added 2026-11-11) ---
-# Route 53 health check pings https://gharlearn.com every 30s.
-# If it fails 3 times in a row (~90s) it flips unhealthy and the
-# CloudWatch alarm below emails Som via SNS.
-# CloudFront 5xx errors are watched separately, also in us-east-1,
-# because CloudFront metrics are only published there.
-# Cost: health check $0.50/mo; 2 CloudWatch alarms + SNS email are
-# inside the AWS free tier at this volume (10 alarms free).
-
-resource "aws_route53_health_check" "gharlearn" {
-  fqdn              = "gharlearn.com"
-  port              = 443
-  type              = "HTTPS"
-  resource_path     = "/"
-  request_interval  = 30
-  failure_threshold = 3
-  enable_sni        = true
-
-  tags = {
-    Name = "gharlearn.com"
-  }
-}
+# --- Site alerting (health checks removed 2026-12-01) ---
+# The Route 53 health checks (gharlearn.com + Fly backend) and their
+# "down" alarms were removed at Som's request — the site gets no
+# traffic worth monitoring and Uptime Kuma covers it. What remains
+# is the CloudFront 5xx alarm below, which emails Som via SNS.
+# CloudFront metrics are only published in us-east-1, so the alarm
+# and the SNS topic both live there.
 
 # SNS must live in us-east-1: CloudWatch alarms can only send to an
-# SNS topic in the same region as the alarm, and both alarms below
-# must be in us-east-1 (Route 53 + CloudFront metrics live there).
+# SNS topic in the same region as the alarm, and the alarm below
+# must be in us-east-1 (CloudFront metrics live there).
 resource "aws_sns_topic" "ghar_site_alerts" {
   provider = aws.us_east_1
   name     = "ghar-site-alerts"
@@ -450,28 +445,6 @@ resource "aws_sns_topic_subscription" "ghar_site_alerts_email" {
   topic_arn = aws_sns_topic.ghar_site_alerts.arn
   protocol  = "email"
   endpoint  = "sompyakurel@gmail.com"
-}
-
-resource "aws_cloudwatch_metric_alarm" "gharlearn_down" {
-  provider = aws.us_east_1
-
-  alarm_name          = "gharlearn-down"
-  alarm_description   = "gharlearn.com failed its Route 53 health check (HTTPS, 3 x 30s failures)"
-  namespace           = "AWS/Route53"
-  metric_name         = "HealthCheckStatus"
-  statistic           = "Minimum"
-  period              = 60
-  evaluation_periods  = 1
-  threshold           = 1
-  comparison_operator = "LessThanThreshold"
-  treat_missing_data  = "breaching"
-
-  dimensions = {
-    HealthCheckId = aws_route53_health_check.gharlearn.id
-  }
-
-  alarm_actions = [aws_sns_topic.ghar_site_alerts.arn]
-  ok_actions    = [aws_sns_topic.ghar_site_alerts.arn]
 }
 
 resource "aws_cloudwatch_metric_alarm" "gharlearn_cloudfront_5xx" {
@@ -491,49 +464,6 @@ resource "aws_cloudwatch_metric_alarm" "gharlearn_cloudfront_5xx" {
   dimensions = {
     DistributionId = aws_cloudfront_distribution.ghar_web.id
     Region         = "Global"
-  }
-
-  alarm_actions = [aws_sns_topic.ghar_site_alerts.arn]
-  ok_actions    = [aws_sns_topic.ghar_site_alerts.arn]
-}
-
-# --- Backend health monitoring (added 2026-11-16) ---
-# Same pattern as the site check above, pointed at the Fly backend's
-# /health endpoint. The backend has been always-on since 2026-11-15,
-# so a failure here is a real outage, not a nap. Alerts go to the
-# same SNS topic and email as the site alarms.
-# Cost: health check $0.50/mo; the alarm is inside the free tier.
-
-resource "aws_route53_health_check" "ghar_backend" {
-  fqdn              = "backend-patient-wave-3724.fly.dev"
-  port              = 443
-  type              = "HTTPS"
-  resource_path     = "/health"
-  request_interval  = 30
-  failure_threshold = 3
-  enable_sni        = true
-
-  tags = {
-    Name = "ghar-backend"
-  }
-}
-
-resource "aws_cloudwatch_metric_alarm" "ghar_backend_down" {
-  provider = aws.us_east_1
-
-  alarm_name          = "ghar-backend-down"
-  alarm_description   = "Ghar backend (Fly) failed its Route 53 health check on /health (HTTPS, 3 x 30s failures)"
-  namespace           = "AWS/Route53"
-  metric_name         = "HealthCheckStatus"
-  statistic           = "Minimum"
-  period              = 60
-  evaluation_periods  = 1
-  threshold           = 1
-  comparison_operator = "LessThanThreshold"
-  treat_missing_data  = "breaching"
-
-  dimensions = {
-    HealthCheckId = aws_route53_health_check.ghar_backend.id
   }
 
   alarm_actions = [aws_sns_topic.ghar_site_alerts.arn]
