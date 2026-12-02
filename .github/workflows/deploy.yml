@@ -18,6 +18,6 @@ jobs:
         # even if a secret or database file is ever committed by
         # mistake, it must not be published to the website. The root
         # .gitignore is the first line of defence; this is the second.
-        run: aws s3 sync . s3://ghar-web-sompyakurel/ --exclude ".git/*" --exclude "infra/*" --exclude ".github/*" --exclude ".gitignore" --exclude ".env*" --exclude "*.db" --exclude "*.sqlite*" --exclude "*.tfstate*" --exclude "*.pem" --exclude "*.key" --exclude ".DS_Store" --delete
+        run: aws s3 sync . s3://ghar-web-sompyakurel/ --exclude ".git/*" --exclude "infra/*" --exclude ".github/*" --exclude ".gitignore" --exclude ".env*" --exclude "*.db" --exclude "*.sqlite*" --exclude "*.tfstate*" --exclude "*.pem" --exclude "*.key" --exclude ".DS_Store" --exclude "audio/*" --delete
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id E1FI40CT2ZFAV9 --paths "/*"
