@@ -540,6 +540,12 @@ EOF'
    no matter how wide the screen is. */
 .signin-btn { position: fixed; top: 12px; right: 16px; z-index: 50; background: #fff; border-radius: 12px; padding: 12px 18px; text-decoration: none; color: #333; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.12); white-space: nowrap; }
 .signin-btn:hover { background: #f5f5f5; }
+/* App Store badge (header, under the tagline): Apple's official
+   "Download on the App Store" art, hosted locally. The badge is a
+   fixed-height image so it scales cleanly on every screen. */
+.app-store-badge { display: inline-block; margin-top: 14px; line-height: 0; }
+.app-store-badge img { display: block; height: 48px; width: auto; }
+.app-store-badge:hover { opacity: 0.85; }
 /* The Unlock button shares .signin-btn's fixed top-right spot; stack it
    below the account button so the two never cover each other. */
 #unlock-btn { top: 66px; }
