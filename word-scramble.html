@@ -541,7 +541,9 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
   }
 
   function awardXp(base) {
-    var today = new Date().toISOString().slice(0, 10);
+    // Eastern day, not UTC (audit #8): the server and the app key
+    // daily caps by America/New_York, so the web must match.
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     var day = localStorage.getItem('ghar.scramble.day');
     var used = parseInt(localStorage.getItem('ghar.scramble.xpToday') || '0', 10);
     if (day !== today) { day = today; used = 0; }

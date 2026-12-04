@@ -346,7 +346,10 @@ function startGame() {
   // Daily cap (same pattern as chess / bagh-chal): the first 3 games a
   // day pay XP. A started game uses one paid slot, so quitting mid-game
   // can't farm extra paid games. Later games still play, pops pay 0.
-  const today = new Date().toISOString().slice(0, 10);
+  // Eastern day (America/New_York), not UTC: the server and the app
+  // both key daily caps by the Eastern date, so the web must too —
+  // otherwise the evening window double-collects (audit #8).
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const paidDay = localStorage.getItem(PAID_DAY_KEY) || "";
   let paidCount = parseInt(localStorage.getItem(PAID_COUNT_KEY) || "0", 10);
   if (paidDay !== today) { localStorage.setItem(PAID_DAY_KEY, today); paidCount = 0; }

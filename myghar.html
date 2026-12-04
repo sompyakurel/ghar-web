@@ -1172,7 +1172,9 @@ function clearPose() {
 }
 function awardFetchXP() {
   // +2 XP per Fetch throw, cap 5/day (the app's Fetch rule).
-  const today = new Date().toISOString().slice(0, 10);
+  // Eastern day, not UTC (audit #8): the server and the app key
+  // daily caps by America/New_York, so the web must match.
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   if (localStorage.getItem("ghar.fetch.day") !== today) {
     localStorage.setItem("ghar.fetch.day", today);
     localStorage.setItem("ghar.fetch.count", "0");
@@ -1451,7 +1453,8 @@ document.getElementById("suga-feed-btn").addEventListener("click", async () => {
     return;
   }
   localStorage.setItem(SUGA_FED_KEY, String(sugaFedCount() + 1));
-  const fedToday = new Date().toISOString().slice(0, 10);
+  // Eastern day, not UTC (audit #8): daily state keys by America/New_York.
+  const fedToday = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   localStorage.setItem(SUGA_FED_DATE_KEY, fedToday);
   syncPost("/suga", { fed_date: fedToday, fed_count: sugaFedCount() });
   if (window.GharAuth && GharAuth.shareLeaderboard) GharAuth.shareLeaderboard().catch(() => {});

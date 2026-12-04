@@ -158,9 +158,11 @@ function pushBaghchalGames() {
     paid: parseInt(localStorage.getItem("ghar.baghchal.paid") || "0", 10) || 0,
   }).catch(() => {});
 }
+// Eastern day (audit #8): the server and the app key daily caps by
+// America/New_York. Local date would drift for a player in another
+// timezone; UTC would double-collect in the evening window.
 function todayString() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 }
 
 // ---- Engine (pure logic, exact port) ----

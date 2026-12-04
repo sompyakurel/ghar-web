@@ -536,7 +536,9 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
   function awardXp(sharp) {
     if (xpPaid) return 0;
     xpPaid = true;
-    var today = new Date().toISOString().slice(0, 10);
+    // Eastern day, not UTC (audit #8): the server and the app key
+    // daily caps by America/New_York, so the web must match.
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     var day = localStorage.getItem('ghar.memory.day');
     var paid = parseInt(localStorage.getItem('ghar.memory.paid') || '0', 10);
     if (day !== today) { day = today; paid = 0; }
