@@ -72,7 +72,27 @@ const GharAuth = {
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(CHILD_KEY);
     localStorage.removeItem(UNLOCK_KEY);
+    this.wipeLocalProgress();
     location.href = "signin.html";
+  },
+  // Wipe this browser's per-child progress. Every "ghar." key goes,
+  // EXCEPT the session token and the unlock flag — those belong to the
+  // parent account, not the child. The server holds the child's
+  // progress, so it comes back on the next pull.
+  //
+  // Call this BEFORE switching to a different learner (or signing
+  // out). Switching without it is what used to pour Child A's XP and
+  // heard words into Child B: carryOver() pushes whatever sits in
+  // localStorage into a brand-new child's empty server record
+  // (Gemini audit #1).
+  wipeLocalProgress() {
+    const keep = new Set([SESSION_KEY, UNLOCK_KEY]);
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("ghar.") && !keep.has(k)) keys.push(k);
+    }
+    keys.forEach(k => localStorage.removeItem(k));
   },
   // True if the server has marked this family unlocked (Stripe $7.99
   // one-time payment). Reads the cached flag; refreshUnlock() re-reads
@@ -475,24 +495,35 @@ window.GharAuth = GharAuth;
 // day (rotating formats), worth +15 XP, and finishing it keeps the streak
 // alive. Quiz Blitz = 5 quiz questions solved correctly in one day.
 const GharStreak = {
-  // Local date as yyyy-MM-dd (the streak counts calendar days).
+  // Eastern (America/New_York) date parts, so the streak day matches
+  // the server's Eastern clamp (Gemini audit #8) — the browser's local
+  // timezone used to disagree outside US Eastern, and the evening UTC
+  // rollover could end a streak a day early.
+  _easternParts() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(new Date());
+    const get = (t) => parts.find(p => p.type === t).value;
+    return { y: parseInt(get("year"), 10), m: parseInt(get("month"), 10), d: parseInt(get("day"), 10) };
+  },
+  // Eastern date as yyyy-MM-dd (the streak counts calendar days).
   todayString() {
-    const d = new Date();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return d.getFullYear() + "-" + m + "-" + day;
+    const p = this._easternParts();
+    return p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
   },
   yesterdayString() {
-    const d = new Date();
-    d.setDate(d.getDate() - 1);
+    const p = this._easternParts();
+    const d = new Date(p.y, p.m - 1, p.d - 1);
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return d.getFullYear() + "-" + m + "-" + day;
   },
   // Day-of-year (1-based), for the challenge rotation.
   dayOfYear() {
-    const d = new Date();
-    const start = new Date(d.getFullYear(), 0, 0);
+    const p = this._easternParts();
+    const d = new Date(p.y, p.m - 1, p.d);
+    const start = new Date(p.y, 0, 0);
     return Math.floor((d - start) / 86400000);
   },
   count() { return parseInt(localStorage.getItem("ghar.streak.count") || "0", 10) || 0; },

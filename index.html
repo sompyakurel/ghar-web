@@ -301,7 +301,6 @@
 <script src="ask.js?v=6"></script>
 <script src="friends.js?v=7"></script>
 <script src="unlock.js?v=2"></script>
-<script>if (window.GharFriends) GharFriends.renderChip(document.getElementById("friends-chip"));</script>
 <script>
 const FREE = new Set(["alphabet", "numbers"]);
 const TIERS = { beginner: "🌱 Beginner", intermediate: "🌿 Intermediate", hard: "🌳 Hard", teen: "🔥 Teen" };
@@ -497,6 +496,10 @@ function spendableXP() {
 document.getElementById("xp-total").textContent = spendableXP();
 document.getElementById("streak-count").textContent = (window.GharStreak ? GharStreak.count() : parseInt(localStorage.getItem("ghar.streak.count") || "0", 10));
 GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => false)).then(() => {
+  // Friends chip renders here, AFTER pull() resolves (Gemini audit
+  // #7): it used to run before pull(), so on a fresh browser it read
+  // an empty group code and rendered nothing.
+  if (window.GharFriends) GharFriends.renderChip(document.getElementById("friends-chip"));
   const btn = document.getElementById("signin-btn");
   if (GharAuth.signedIn()) { btn.textContent = "👤 My account"; btn.href = "dashboard.html"; }
   // Unlock button: shown only to a signed-in parent whose family has not

@@ -95,7 +95,12 @@ const DECO_SETS = [
   { id: "tihar", name: "Tihar Set", emoji: "🪔", items: ["diyo", "sayapatri", "rangoli", "mala"], bonus: 0 },
   { id: "garden", name: "Garden Set", emoji: "🌿", items: ["tulsi", "jamara"], bonus: 0 },
   { id: "home", name: "Home Set", emoji: "🏠", items: ["door", "windows", "flags", "suga"], bonus: 0 },
-  { id: "sky-temple", name: "Sky & Temple Set", emoji: "🏔️", items: ["changa", "himal", "ghanta", "mandir"], bonus: 0 },
+  // The id is "sky" to match the iOS app (it was "sky-temple" here).
+  // The two sides must agree on the id, or completing the set on
+  // one side never marks it awarded on the other and the app pays
+  // its +100 XP bonus again (Gemini audit #5). Old server records
+  // carrying "sky-temple" are normalised in decoSetMergeAwarded.
+  { id: "sky", name: "Sky & Temple Set", emoji: "🏔️", items: ["changa", "himal", "ghanta", "mandir"], bonus: 0 },
 ];
 const DECO_SET_TOTAL_BONUS = 0;
 // Awarded set bonuses, persisted locally AND pushed through the existing
@@ -114,10 +119,14 @@ function decoSetMarkAwarded(setId) {
   return list;
 }
 // Merge server-awarded sets in (union — never removes an award).
+// Normalises the old "sky-temple" id to "sky" (Gemini audit #5) so
+// a set completed on the website before the id fix still counts as
+// awarded on the app, and the app never pays its bonus twice.
 function decoSetMergeAwarded(serverValue) {
   let incoming = [];
   if (Array.isArray(serverValue)) incoming = serverValue;
   else if (typeof serverValue === "string") { try { incoming = JSON.parse(serverValue) || []; } catch (e) { incoming = []; } }
+  incoming = incoming.map(id => id === "sky-temple" ? "sky" : id);
   if (!incoming.length) return decoSetsAwarded();
   decoSetSaveAwarded([...decoSetsAwarded(), ...incoming]);
   return decoSetsAwarded();

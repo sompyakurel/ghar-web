@@ -320,6 +320,12 @@ async function load() {
       html += `</div>`;
       card.innerHTML = html;
       card.querySelector(".child-play").addEventListener("click", async () => {
+        // Sync the outgoing learner up first, then wipe the local
+        // keys, THEN switch — otherwise the outgoing learner's XP
+        // and heard words pour into this child's record through
+        // carryOver() (Gemini audit #1).
+        try { await GharAuth.pull(); } catch (e) { /* still switch — the server has the last good copy */ }
+        GharAuth.wipeLocalProgress();
         localStorage.setItem(CHILD_KEY, child.id);
         try { await GharAuth.carryOver(); } catch (e) { /* progress sync failed — still open the game */ }
         location.href = "index.html";

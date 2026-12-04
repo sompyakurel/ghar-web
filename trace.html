@@ -1266,9 +1266,14 @@
     }
     // Refresh the Premium flag before rendering, so a signed-in unlocked
     // parent sees the Premium sections open (same as songs/deck).
-    var boot = function () {
+    // Boot waits for pull() to resolve before the writing sync
+    // (Gemini audit #7): pull() auto-selects the childId for
+    // single-child families, and pullWritingSync() exits early when
+    // no childId is set — on a fresh browser it used to run before
+    // pull() finished and silently skip the whole writing sync.
+    var boot = async function () {
       renderPicker();
-      if (window.GharAuth) GharAuth.pull().catch(function () {});
+      if (window.GharAuth) { try { await GharAuth.pull(); } catch (e) {} }
       pullWritingSync();
     };
     if (window.GharAuth && GharAuth.refreshUnlock) {
