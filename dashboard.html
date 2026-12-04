@@ -439,8 +439,15 @@ document.getElementById("add-child").addEventListener("click", async () => {
   if (!name) { err.hidden = false; err.textContent = "Type the child's first name."; return; }
   try {
     const child = await GharAuth.api("/accounts/children", "POST", { name });
+    // A new child starts EMPTY. The browser may still hold the previous
+    // child's localStorage — pull it to the server first, wipe it, and
+    // only then point at the new child, or carryOver() would pour the
+    // old child's XP and heard words into the brand-new child
+    // (Gemini audit follow-up — the Play button already does this).
+    try { await GharAuth.pull(); } catch (e) { /* still add — the server has the last good copy */ }
+    GharAuth.wipeLocalProgress();
     localStorage.setItem(CHILD_KEY, child.id);
-    await GharAuth.carryOver();
+    try { await GharAuth.carryOver(); } catch (e) { /* progress sync failed — still open the game */ }
     location.href = "index.html";
   } catch (e) {
     err.hidden = false;
