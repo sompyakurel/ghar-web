@@ -307,6 +307,11 @@ function tapBalloon(id) {
     score += 1;
     const earned = gamePaid ? (targetMissed ? 1 : XP_PER_POP) : 0;
     xpEarned += earned;
+    // Re-read before adding: xp was captured at script parse, before
+    // GharAuth.pull() finished — the server-merged total may be higher.
+    // Adding to the stale value and saving would overwrite it (quiz.html
+    // re-reads after pull for the same reason).
+    xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
     xp += earned;
     saveXP();
     if (window.GharAuth && GharAuth.addBones) GharAuth.addBones(earned);

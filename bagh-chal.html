@@ -516,6 +516,11 @@ function checkDone() {
       localStorage.setItem("ghar.baghchal.paid", String(paidCount));
       pushBaghchalGames();
       xpEarned = (o === "goatsWin") ? 10 : 2;
+      // Re-read before adding: xp was captured at script parse, before
+      // GharAuth.pull() finished — the server-merged total may be higher.
+      // Adding to the stale value and saving would overwrite it (quiz.html
+      // re-reads after pull for the same reason).
+      xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
       xp += xpEarned;
       saveXP();
       if (window.GharAuth && GharAuth.addBones) GharAuth.addBones(xpEarned);
