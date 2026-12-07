@@ -885,8 +885,8 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 /* Home page only: the friend-games chip (.fg-chip-top) is position:fixed at
    top:44px, which puts it underneath the sticky topbar (~48px desktop,
    ~95px when the nav wraps below 900px). Push it below the bar here. */
-.home .fg-chip-top { top: 88px; }
-@media (max-width: 900px) { .home .fg-chip-top { top: 140px; } }
+.home .fg-chip-top { top: 100px; }
+@media (max-width: 900px) { .home .fg-chip-top { top: 152px; } }
 
 /* Locked-deck preview: hear the first 3 words before the paywall. */
 .preview-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -922,6 +922,10 @@ button:active, .ask-btn:active, .ask-recap-btn:active { transform: scale(.97); }
   button, .card, .path-card, .ask-btn, .ask-recap-btn { transition: none; }
   button:hover, .card:hover, .path-card:hover { transform: none; }
 }
+
+/* Home greeting: Bhunte missed you (matches the My Ghar hero greeting). */
+.home-greeting { font-size: 15px; font-weight: 600; color: var(--text-brown); margin: 6px 0 0; }
+.home-greeting a { color: var(--green); font-weight: 800; }
 
 /* Hear 3 Words hero sample. */
 .hero-sample { margin: 14px auto 4px; max-width: 560px; }

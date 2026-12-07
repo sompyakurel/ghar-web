@@ -65,7 +65,7 @@
     <button class="quiz-next" id="arrange-btn">🧱 Arrange</button>
   </div>
   <div class="myghar-hero">
-    <img class="myghar-hero-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
+    <img class="myghar-hero-dog" id="hero-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
     <div class="myghar-hero-text">
       <h2>Namaste! 👋</h2>
       <p>Bhunte missed you. Ready to learn some Nepali today?</p>
@@ -999,6 +999,19 @@ function renderDog(xp, state) {
     if (puppyCanvas) puppyCanvas.style.display = (!locked && isPuppy && puppyLive) ? "" : "none";
     if (riveCanvas) riveCanvas.style.display = (!locked && !isPuppy && !isGrownup && bhunteLive) ? "" : "none";
     if (grownupCanvas) grownupCanvas.style.display = (!locked && isGrownup && grownupLive) ? "" : "none";
+    // Hero greeting Bhunte: same stage, live Rive when ready, else the img.
+    const heroDog = document.getElementById("hero-dog");
+    const heroPuppyLive = !!(window.mygharHeroPuppy && window.mygharHeroPuppy.ready);
+    const heroBhunteLive = !!(window.mygharHeroBhunte && window.mygharHeroBhunte.ready);
+    const heroGrownupLive = !!(window.mygharHeroGrownup && window.mygharHeroGrownup.ready);
+    const heroLiveForStage = isGrownup ? heroGrownupLive : isPuppy ? heroPuppyLive : heroBhunteLive;
+    const heroPuppyCanvas = document.getElementById("hero-dog-rive-puppy");
+    const heroRiveCanvas = document.getElementById("hero-dog-rive");
+    const heroGrownupCanvas = document.getElementById("hero-dog-rive-grownup");
+    if (heroDog) heroDog.style.display = (!locked && !heroLiveForStage) ? "" : "none";
+    if (heroPuppyCanvas) heroPuppyCanvas.style.display = (!locked && isPuppy && heroPuppyLive) ? "" : "none";
+    if (heroRiveCanvas) heroRiveCanvas.style.display = (!locked && !isPuppy && !isGrownup && heroBhunteLive) ? "" : "none";
+    if (heroGrownupCanvas) heroGrownupCanvas.style.display = (!locked && isGrownup && heroGrownupLive) ? "" : "none";
   }
   document.getElementById("sign-name").style.display = locked ? "none" : "";
   const poseRow = document.getElementById("pose-row");
@@ -1021,6 +1034,10 @@ function renderDog(xp, state) {
     if (isPuppy && puppyLive && window.mygharPuppy && window.mygharPuppy.resize) window.mygharPuppy.resize();
     if (!isPuppy && !isGrownup && bhunteLive && window.mygharBhunte && window.mygharBhunte.resize) window.mygharBhunte.resize();
     if (isGrownup && grownupLive && window.mygharGrownup && window.mygharGrownup.resize) window.mygharGrownup.resize();
+    // Hero greeting Bhunte canvases, same stage.
+    if (isPuppy && window.mygharHeroPuppy && window.mygharHeroPuppy.ready && window.mygharHeroPuppy.resize) window.mygharHeroPuppy.resize();
+    if (!isPuppy && !isGrownup && window.mygharHeroBhunte && window.mygharHeroBhunte.ready && window.mygharHeroBhunte.resize) window.mygharHeroBhunte.resize();
+    if (isGrownup && window.mygharHeroGrownup && window.mygharHeroGrownup.ready && window.mygharHeroGrownup.resize) window.mygharHeroGrownup.resize();
   }
   document.getElementById("dog-stage-label").textContent = locked ? "Locked" : STAGE_NAMES[stage];
   refreshXPLabel();
@@ -1257,6 +1274,27 @@ window.mygharPuppy = (window.GharBhunte && window.GharBhunte.mount) ? window.Gha
 window.mygharGrownup = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("dog", {
   src: "assets/rive/grownup.riv",
   canvasId: "dog-rive-grownup",
+  onTap: barkForStage,
+  onReady: riveReady,
+  deferShow: true,
+}) : null;
+// Hero greeting Bhunte (top of My Ghar) is a live Rive too, so he blinks
+// and wags like the room dog. One mount per stage, toggled by renderDog.
+window.mygharHeroBhunte = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
+  onTap: barkForStage,
+  onReady: riveReady,
+  deferShow: true,
+}) : null;
+window.mygharHeroPuppy = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
+  src: "assets/rive/puppy.riv",
+  canvasId: "hero-dog-rive-puppy",
+  onTap: barkForStage,
+  onReady: riveReady,
+  deferShow: true,
+}) : null;
+window.mygharHeroGrownup = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
+  src: "assets/rive/grownup.riv",
+  canvasId: "hero-dog-rive-grownup",
   onTap: barkForStage,
   onReady: riveReady,
   deferShow: true,
