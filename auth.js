@@ -681,3 +681,25 @@ const GharStreak = {
 // Top-level const does NOT attach to window, so expose it explicitly — the
 // pages' guards read window.GharStreak.
 window.GharStreak = GharStreak;
+
+// Scroll reveal: fade/slide sections in as they enter view. Skips when the
+// user prefers reduced motion (CSS also neutralises .reveal there).
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  function arm() {
+    document.querySelectorAll(".home-section, .path-row, .card").forEach(function (el) {
+      if (!el.classList.contains("reveal")) { el.classList.add("reveal"); io.observe(el); }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
+  else arm();
+  // Re-arm after dynamic renders (decks list, etc.).
+  if ("MutationObserver" in window) {
+    var mo = new MutationObserver(function () { arm(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+})(); 

@@ -25,8 +25,11 @@
 <meta name="twitter:title" content="Ghar — My Ghar">
 <meta name="twitter:description" content="Your own virtual Ghar: earn bones, decorate your room, raise your dog, and show off your trophy shelf.">
 <meta name="twitter:image" content="https://gharlearn.com/icon-512.png">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="ask.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="ask.css?v=6">
 <style>
   /* Put-away buttons (feature #11): shown on room decorations while
      arranging, sitting just above the item. Emoji-only room items
@@ -61,20 +64,28 @@
     <button class="quiz-next" id="mystery-btn">🎁 Mystery Box</button>
     <button class="quiz-next" id="arrange-btn">🧱 Arrange</button>
   </div>
+  <div class="myghar-hero">
+    <img class="myghar-hero-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
+    <div class="myghar-hero-text">
+      <h2>Namaste! 👋</h2>
+      <p>Bhunte missed you. Ready to learn some Nepali today?</p>
+      <a class="myghar-hero-cta" href="index.html">▶ Continue learning</a>
+    </div>
+  </div>
   <div class="myghar-shelf" id="storage-shelf">
     <h3>📦 Storage</h3>
     <p class="myghar-shelf-sub">Decorations you put away — put them back in your room for free, any time. Putting things away never costs XP.</p>
     <div class="shelf-row" id="storage-row"></div>
   </div>
   <div class="myghar-stage" id="stage">
-    <img class="myghar-room" src="assets/images/myghar/room.jpg" alt="My Ghar room">
+    <img class="myghar-room" src="assets/images/myghar/room.webp" alt="My Ghar room">
     <div id="trophies"></div>
     <div class="myghar-sign-name" id="sign-name">Bhunte</div>
     <div class="myghar-night" id="night-tint" hidden></div>
     <div class="myghar-weather" id="weather">…</div>
     <div id="shop-items"></div>
     <img class="myghar-dog" id="dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
-    <img class="myghar-dog" id="dog-pose" src="assets/images/myghar/bhunte_sleep.png" alt="Bhunte" hidden>
+    <img class="myghar-dog" id="dog-pose" src="assets/images/myghar/bhunte_sleep.webp" alt="Bhunte" hidden>
     <span id="fetch-ball" hidden>🎾</span>
     <div class="myghar-dog-locked" id="dog-locked" hidden></div>
   </div>
@@ -145,7 +156,7 @@
 </dialog>
 <script src="auth.js?v=18"></script>
 <script src="shop-data.js?v=5"></script>
-<script src="ask.js?v=6"></script>
+<script src="ask.js?v=7"></script>
 <script>
 // My Ghar -- ONE ROOM PICTURE (v8).
 // The room is a single wide image (assets/images/myghar/room.jpg): one
@@ -1767,11 +1778,11 @@ GharAuth.pull().catch(() => {}).then(async () => {
   <p>Contact: <a href="mailto:sompyakurel@gmail.com">sompyakurel@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
-<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
-<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+<div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>

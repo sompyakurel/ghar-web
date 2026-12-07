@@ -25,8 +25,11 @@
 <meta name="twitter:title" content="Ghar — Quiz">
 <meta name="twitter:description" content="Nepali quizzes that feel like games: listen, pick the right word, and earn XP — including a fresh daily Quiz Blitz.">
 <meta name="twitter:image" content="https://gharlearn.com/icon-512.png">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="ask.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="ask.css?v=6">
 <link rel="stylesheet" href="friends.css?v=2">
 </head>
 <body>
@@ -49,7 +52,7 @@
 </div>
 <script src="auth.js?v=18"></script>
 <script src="friends.js?v=7"></script>
-<script src="ask.js?v=6"></script>
+<script src="ask.js?v=7"></script>
 <script>
 const TIERS = { beginner: "🌱 Beginner", intermediate: "🌿 Intermediate", hard: "🌳 Hard", teen: "🔥 Teen" };
 function isTestUnlock() {
@@ -592,11 +595,11 @@ GharAuth.pull().catch(() => {}).then(() => pullQuizStats().catch(() => {})).then
   });
 })();
 </script>
-<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
-<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+<div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>

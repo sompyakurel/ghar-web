@@ -37,8 +37,9 @@
 .ask-fab:hover { background: #27682b; }
 .ask-fab.wiggle { animation: ask-fab-wiggle .7s ease-in-out 2; }
 @keyframes ask-fab-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg) scale(1.05); } 75% { transform: rotate(4deg) scale(1.05); } }
-.ask-panel { position: fixed; right: 16px; bottom: 84px; z-index: 45; width: min(400px, calc(100vw - 32px)); max-height: min(72vh, 660px); overflow-y: auto; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.30); animation: ask-pop .18s ease-out; }
-.ask-panel[hidden] { display: none; }
+/* Native popover: the browser puts it in the top layer (nothing can
+   cover it), closes it on light-dismiss (click outside) and Escape. */
+.ask-panel { position: fixed; right: 16px; bottom: 84px; width: min(400px, calc(100vw - 32px)); max-height: min(72vh, 660px); overflow-y: auto; border: none; margin: 0; padding: 0; background: transparent; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.30); animation: ask-pop .18s ease-out; }
 .ask-panel .ask-card { margin: 0; }
 .ask-panel-close { position: absolute; top: 8px; right: 10px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e0d8; background: #fff; color: #6b5d4f; font-size: 14px; font-weight: 700; cursor: pointer; line-height: 1; }
 .ask-panel-close:hover { background: #fff3e0; }

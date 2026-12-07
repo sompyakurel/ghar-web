@@ -5,13 +5,17 @@
 (function () {
   let overlay = null;
 
-  function onKey(e) { if (e.key === "Escape") close(); }
-
   function close() {
+    if (!overlay) return;
+    // Native <dialog>: close() fires the "close" event, which removes
+    // the element and resets overlay (Escape is handled by the dialog).
+    overlay.close();
+  }
+
+  function onClosed() {
     if (!overlay) return;
     overlay.remove();
     overlay = null;
-    document.removeEventListener("keydown", onKey);
   }
 
   function show() {
@@ -19,7 +23,7 @@
     const signedIn = !!(window.GharAuth && GharAuth.signedIn());
     const wrap = document.createElement("div");
     wrap.innerHTML =
-      '<div class="unlock-overlay" role="dialog" aria-modal="true" aria-label="Unlock Ghar Premium">' +
+      '<dialog class="unlock-overlay" aria-label="Unlock Ghar Premium">' + 
         '<div class="unlock-card">' +
           '<button class="unlock-x" type="button" aria-label="Close">✕</button>' +
           '<div class="unlock-emoji">🔓</div>' +
@@ -39,8 +43,9 @@
           '<p class="unlock-err" hidden></p>' +
           '<button class="unlock-later" type="button">Not now</button>' +
         '</div>' +
-      '</div>';
+      '</dialog>';
     overlay = wrap.firstElementChild;
+    overlay.addEventListener("close", onClosed);
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
     overlay.querySelector(".unlock-x").addEventListener("click", close);
     overlay.querySelector(".unlock-later").addEventListener("click", close);
@@ -61,8 +66,8 @@
         }
       });
     }
-    document.addEventListener("keydown", onKey);
     document.body.appendChild(overlay);
+    overlay.showModal();
   }
 
   // Any element carrying [data-unlock-open] opens the offer modal.

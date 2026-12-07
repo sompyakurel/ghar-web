@@ -25,8 +25,11 @@
 <meta name="twitter:title" content="Ghar — Deck">
 <meta name="twitter:description" content="Learn Nepali words deck by deck: hear each word, see it in Devanagari, trace it, and test yourself with quizzes.">
 <meta name="twitter:image" content="https://gharlearn.com/icon-512.png">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="ask.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="ask.css?v=6">
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -42,17 +45,17 @@
   </div>
 </div>
 <script src="auth.js?v=18"></script>
-<script src="ask.js?v=6"></script>
-<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+<script src="ask.js?v=7"></script>
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
-<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+<div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>
 
-<div class="celebration" id="celebration" hidden>
+<dialog class="celebration" id="celebration">
   <div class="confetti" id="confetti"></div>
   <div class="celebration-card">
     <button type="button" class="celebration-x" id="celebration-x" aria-label="Close">✕</button>
@@ -62,7 +65,7 @@
     <div class="celebration-sub" id="celebration-sub"></div>
     <a class="celebration-next" id="celebration-next" href="index.html" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#43a047;color:#fff;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;">Next lesson →</a>
   </div>
-</div>
+</dialog>
 <script>
 const FREE = new Set(["alphabet", "numbers"]);
 const BRIGHT = {
@@ -88,6 +91,16 @@ function play(url) {
   player.pause();
   player.src = url;
   player.play().catch(() => {});
+}
+// Preload next-word audio in the background so a tap plays instantly.
+const _preloaded = new Set();
+function preloadAudio(url) {
+  if (!url || _preloaded.has(url)) return;
+  _preloaded.add(url);
+  const a = new Audio();
+  a.preload = "auto";
+  a.src = url;
+  a.load();
 }
 let playToken = 0;
 let mouthTimer = null;
@@ -169,6 +182,8 @@ async function playSection(words, cards, btn, onWord) {
     cards[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
     if (onWord) onWord(i);
     if (words[i].has_audio && words[i].audio_url) {
+      const nx = words[i + 1];
+      if (nx && nx.has_audio && nx.audio_url) preloadAudio(asset(nx.audio_url));
       setSpeaker(words[i].speaker || "A", words[i]);
       await playClip(asset(words[i].audio_url));
       clearSpeaker();
@@ -255,7 +270,7 @@ function heardCountFor(id) {
 function showCelebration(title, allDone, isTeen, nextId) {
   const ov = document.getElementById("celebration");
   document.getElementById("celebration-sub").textContent = `${title} · +${COMPLETION_BONUS} XP`;
-  ov.hidden = false;
+  if (!ov.open) ov.showModal();
   spawnConfetti();
   playDing();
   // Deck-page completion voice: ONLY the completion line ("You've
@@ -297,8 +312,9 @@ function showCelebration(title, allDone, isTeen, nextId) {
   // deck mid-activity: the Next lesson button disappeared before
   // anyone could read it (Som, 2026-11-12).
 }
-document.getElementById("celebration").addEventListener("click", () => {
-  document.getElementById("celebration").hidden = true;
+document.getElementById("celebration").addEventListener("click", (e) => {
+  const ov = document.getElementById("celebration");
+  if (e.target === ov || e.target.closest(".celebration-x")) ov.close();
 });
 // Adaptive practice (2026-11-13): a deck assembled from the learner's
 // OWN history — no AI, just their records. Two buckets, in order:
@@ -410,13 +426,13 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
         <div class="actors">
           <div class="actor boy" id="actor-A">
             <div class="waves"><span></span><span></span><span></span></div>
-            <img id="img-A" src="assets/images/portraits/boy-neutral.jpg" alt="A">
+            <img id="img-A" src="assets/images/portraits/boy-neutral.webp" alt="A">
             <div class="actor-label a">A</div>
           </div>
           <div class="stage-mid">💬</div>
           <div class="actor girl" id="actor-B">
             <div class="waves"><span></span><span></span><span></span></div>
-            <img id="img-B" src="assets/images/portraits/girl-neutral.jpg" alt="B">
+            <img id="img-B" src="assets/images/portraits/girl-neutral.webp" alt="B">
             <div class="actor-label b">B</div>
           </div>
         </div>
@@ -469,7 +485,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       const grid = document.createElement("div");
       grid.className = "words";
       const cards = [];
-      g.words.forEach(w => {
+      g.words.forEach((w, wi) => {
         const card = document.createElement("div");
         card.className = "word" + (heard.has(w.id) ? " heard" : "");
         const media = w.color_hex
@@ -493,6 +509,8 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
             }
             play(asset(w.audio_url));
             markHeard(w, card);
+            const nxt = g.words[wi + 1];
+            if (nxt && nxt.has_audio && nxt.audio_url) preloadAudio(asset(nxt.audio_url));
           }
         });
         cards.push(card);

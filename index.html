@@ -54,10 +54,13 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="ask.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="ask.css?v=6">
 <link rel="stylesheet" href="friends.css?v=2">
-<link rel="stylesheet" href="unlock.css?v=4">
+<link rel="stylesheet" href="unlock.css?v=5">
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
 <script defer src="assets/js/bhunte-rive.js?v=2"></script>
 <style>
@@ -117,8 +120,16 @@
     <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
   </div>
   <header>
-    <h1><img class="nepal-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
+    <h1><img class="nepal-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
     <p>Learn Nepali, have fun.</p>
+    <div class="hero-sample">
+      <p class="hero-sample-label">Hear 3 words — tap to listen:</p>
+      <div class="hero-sample-words">
+        <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_namaste_np.m4a"><span class="hero-word-deva">नमस्ते</span><span class="hero-word-roma">namaste · Hello!</span><span class="hero-word-play">🔊</span></button>
+        <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_dhanyabad_np.m4a"><span class="hero-word-deva">धन्यवाद</span><span class="hero-word-roma">dhanyabad · Thank you</span><span class="hero-word-play">🔊</span></button>
+        <button type="button" class="hero-word" data-audio="/audio/nepal-v1/food_momo_np.m4a"><span class="hero-word-deva">मोमो</span><span class="hero-word-roma">momo · dumpling</span><span class="hero-word-play">🔊</span></button>
+      </div>
+    </div>
     <!-- The iOS app is live on the App Store (Dec 2, 2026) — the
          official "Download on the App Store" badge, linking to the
          store page. The badge art is Apple's own, hosted locally. -->
@@ -126,10 +137,10 @@
       <img src="assets/images/download-on-the-app-store.svg" alt="Download on the App Store" width="144" height="48">
     </a>
     <div class="spirit-row">
-      <img class="spirit-img spirit-danfe" src="assets/images/danfe.png" alt="Danfe, Nepal's national bird" width="572" height="734" fetchpriority="high" decoding="async">
-      <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!" decoding="async"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.png" alt="" aria-hidden="true" width="800" height="800" decoding="async" loading="lazy"></a>
-      <img class="spirit-img spirit-buddha" src="assets/images/buddha.png" alt="Buddha" width="626" height="946" decoding="async">
-      <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
+      <img class="spirit-img spirit-danfe" src="assets/images/danfe.webp" alt="Danfe, Nepal's national bird" width="572" height="734" fetchpriority="high" decoding="async">
+      <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!" decoding="async"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.webp" alt="" aria-hidden="true" width="800" height="800" decoding="async" loading="lazy"></a>
+      <img class="spirit-img spirit-buddha" src="assets/images/buddha.webp" alt="Buddha" width="626" height="946" decoding="async">
+      <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
     </div>
     <a class="fg-chip fg-chip-top" id="friends-chip" href="leaderboard.html" hidden></a>
   </header>
@@ -137,7 +148,7 @@
 
   <a class="map-banner" href="map.html" aria-label="Danfe's Map of Nepal — tap to explore!">
     <span class="map-banner-new">✨ NEW!</span>
-    <img class="map-banner-danfe" src="assets/images/danfe/danfe_glide.png" alt="Danfe flying" width="800" height="800" decoding="async" loading="lazy">
+    <img class="map-banner-danfe" src="assets/images/danfe/danfe_glide.webp" alt="Danfe flying" width="800" height="800" decoding="async" loading="lazy">
     <span class="map-banner-text">
       <span class="map-banner-title">🗺️ Fly across Nepal with Danfe!</span>
       <span class="map-banner-sub">Tap a pin, hear the place, earn +5 XP. Kathmandu &amp; Pokhara are FREE!</span>
@@ -300,9 +311,9 @@
 <div id="toast"></div>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
 <script src="auth.js?v=18"></script>
-<script src="ask.js?v=6"></script>
+<script src="ask.js?v=7"></script>
 <script src="friends.js?v=7"></script>
-<script src="unlock.js?v=2"></script>
+<script src="unlock.js?v=3"></script>
 <script>
 const FREE = new Set(["alphabet", "numbers"]);
 const TIERS = { beginner: "🌱 Beginner", intermediate: "🌿 Intermediate", hard: "🌳 Hard", teen: "🔥 Teen" };
@@ -982,6 +993,24 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     setTimeout(function () { show($("tour-dim")); show($("tour-welcome")); }, 700);
   }
 })();
+
+// Hear 3 Words hero sample: tap a word to hear it (shared homePlayer).
+(function () {
+  var btns = document.querySelectorAll(".hero-word");
+  if (!btns.length) return;
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = btn.getAttribute("data-audio");
+      if (!url) return;
+      homePlayer.pause();
+      homePlayer.src = asset(url);
+      homePlayer.play().catch(function () {});
+      btns.forEach(function (b) { b.classList.remove("playing"); });
+      btn.classList.add("playing");
+      homePlayer.onended = function () { btn.classList.remove("playing"); };
+    });
+  });
+})(); 
 </script>
 <style>
 .guide-pill { margin-top: 8px; background: #fb8c00; color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
@@ -1018,11 +1047,11 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   <p>Contact: <a href="mailto:sompyakurel@gmail.com">sompyakurel@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
-<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
-<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+<div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>

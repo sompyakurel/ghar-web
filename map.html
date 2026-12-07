@@ -25,12 +25,15 @@
 <meta name="twitter:title" content="Danfe's Map of Nepal — Ghar">
 <meta name="twitter:description" content="Explore Nepal with Danfe: visit Kathmandu, Pokhara and the Himalayan peaks, collect province stamps and earn the Nepal Explorer badge.">
 <meta name="twitter:image" content="https://gharlearn.com/icon-512.png">
-<link rel="stylesheet" href="style.css?v=44">
-<link rel="stylesheet" href="ask.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="ask.css?v=6">
 <script src="auth.js?v=18"></script>
 <script src="shop-data.js?v=5"></script>
 <script src="data/map-data.js"></script>
-<script src="ask.js?v=6"></script>
+<script src="ask.js?v=7"></script>
 <style>
   .map-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; }
   .map-back-top { display: inline-block; margin: 14px 0 0; padding: 9px 18px; background: #f0e8dc; color: #4a3f35; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -39,6 +42,10 @@
   .map-head h1 { font-size: 28px; margin: 0; }
   .map-head .xp-pill { margin-left: auto; font-size: 16px; font-weight: 700; background: #fff3e0; border-radius: 999px; padding: 6px 14px; }
   .map-intro { font-size: 16px; color: #4a3f35; margin: 0 0 14px; }
+  .map-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .map-filter { background: #fff; border: 2px solid #e5e0d8; color: #4a3f35; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .map-filter:hover { border-color: #2e7d32; }
+  .map-filter.active { background: #2e7d32; border-color: #2e7d32; color: #fff; }
   /* Nepali frame: prayer-flag stripes + gold inner border */
   .map-frame { position: relative; border-radius: 22px; padding: 10px; background: linear-gradient(90deg, #0091ff 0 20%, #ffffff 20% 40%, #e53935 40% 60%, #00c853 60% 80%, #ffb300 80% 100%); box-shadow: 0 8px 28px rgba(0,0,0,.18); }
   .map-frame-inner { border-radius: 14px; overflow: hidden; border: 4px solid #d4a017; background: #dff0e0; }
@@ -147,6 +154,16 @@
   </div>
   <p class="map-intro">Tap a pin and Danfe will fly you there! Find the hidden <b>?</b> places, stamp every province in your passport, and earn the <b>Nepal Explorer</b> badge.</p>
   <p style="text-align:center;margin:10px 0 2px;"><a href="places-quiz.html" style="display:inline-block;background:#fb8c00;color:#fff;font-weight:700;font-size:18px;padding:12px 26px;border-radius:999px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.2);">🏆 Take the Places Quiz!</a></p>
+  <div class="map-filters" id="map-filters" role="group" aria-label="Filter places by province">
+    <button type="button" class="map-filter active" data-province="all">All provinces</button>
+    <button type="button" class="map-filter" data-province="sudurpashchim">Sudurpashchim</button>
+    <button type="button" class="map-filter" data-province="karnali">Karnali</button>
+    <button type="button" class="map-filter" data-province="lumbini">Lumbini</button>
+    <button type="button" class="map-filter" data-province="gandaki">Gandaki</button>
+    <button type="button" class="map-filter" data-province="bagmati">Bagmati</button>
+    <button type="button" class="map-filter" data-province="madhesh">Madhesh</button>
+    <button type="button" class="map-filter" data-province="koshi">Koshi</button>
+  </div>
 
   <div class="map-frame">
     <div class="map-frame-inner">
@@ -372,7 +389,7 @@
     if (!xy) return null;
     var locked = !canVisit(id);
     var isFound = !!found[id];
-    var g = el('g', { 'class': (place.kind === 'pin' ? 'map-pin' : 'map-mark') + (locked ? ' locked' : '') + (isFound ? ' found' : ''), 'data-id': id, tabindex: '0', role: 'button', 'aria-label': place.data.name });
+    var g = el('g', { 'class': (place.kind === 'pin' ? 'map-pin' : 'map-mark') + (locked ? ' locked' : '') + (isFound ? ' found' : ''), 'data-id': id, 'data-province': place.data.province || '', tabindex: '0', role: 'button', 'aria-label': place.data.name });
     if (place.kind === 'pin') {
       g.appendChild(el('circle', { cx: xy[0], cy: xy[1], r: 17, 'class': 'pin-dot', fill: isFound ? '#66bb6a' : (locked ? '#9e9e9e' : '#e53935') }));
       var label = isFound ? '✓' : (locked ? '🔒' : '📍');
@@ -392,10 +409,60 @@
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPlaceTap(id); } });
     return g;
   }
+  // Pin de-collision: the Kathmandu cluster (Kathmandu, Swayambhu,
+  // Pashupatinath, Bhaktapur) and a few others sit within ~30px of each
+  // other, so their circles and labels overlap. Nudge overlapping pins
+  // apart along the axis between them until every pair is at least
+  // MIN_GAP apart. Runs once, before the first render.
+  var MIN_GAP = 42;
+  (function decollidePos() {
+    var ids = Object.keys(POS);
+    for (var iter = 0; iter < 12; iter++) {
+      var moved = false;
+      for (var i = 0; i < ids.length; i++) {
+        for (var j = i + 1; j < ids.length; j++) {
+          var a = POS[ids[i]], b = POS[ids[j]];
+          var dx = b[0] - a[0], dy = b[1] - a[1];
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d > 0 && d < MIN_GAP) {
+            var push = (MIN_GAP - d) / 2;
+            var ux = dx / d, uy = dy / d;
+            a[0] -= ux * push; a[1] -= uy * push;
+            b[0] += ux * push; b[1] += uy * push;
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+  })();
+
+  // Province filter: show only one province's pins/landmarks (and dim
+  // the other province shapes), or "all" for the whole map.
+  var activeProvince = 'all';
+  function setProvinceFilter(provId) {
+    activeProvince = provId;
+    document.querySelectorAll('.map-filter').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-province') === provId);
+    });
+    svg.querySelectorAll('.map-pin, .map-mark').forEach(function (m) {
+      var p = m.getAttribute('data-province');
+      m.style.display = (provId === 'all' || p === provId) ? '' : 'none';
+    });
+    svg.querySelectorAll('.province').forEach(function (path) {
+      var p = path.getAttribute('data-province');
+      path.style.opacity = (provId === 'all' || p === provId) ? '1' : '0.35';
+    });
+  }
+  document.querySelectorAll('.map-filter').forEach(function (btn) {
+    btn.addEventListener('click', function () { setProvinceFilter(btn.getAttribute('data-province')); });
+  });
+
   function renderMarkers() {
     svg.querySelectorAll('.map-pin, .map-mark').forEach(function (n) { n.remove(); });
     DATA.pins.forEach(function (p) { var m = markerFor(p.id); if (m) svg.appendChild(m); });
     DATA.landmarks.forEach(function (l) { var m = markerFor(l.id); if (m) svg.appendChild(m); });
+    setProvinceFilter(activeProvince);
   }
 
   // ---- Province tap: Danfe says the province name in Nepali ----
@@ -759,11 +826,11 @@
   <p>Contact: <a href="mailto:sompyakurel@gmail.com">sompyakurel@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
-<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
-<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+<div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>
