@@ -875,7 +875,8 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
    and restore the old header/subnav layout in index.html. */
 .topbar { position: fixed; top: 30px; left: 0; right: 0; z-index: 100; display: flex; align-items: center; gap: 10px; background: var(--white); border-bottom: 1px solid #e0d6c8; padding: 8px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .topbar .streak-badge, .topbar .signin-btn { position: static; flex: none; margin: 0; white-space: nowrap; }
-.topbar .subnav { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0; padding: 0; background: none; border: none; box-shadow: none; }
+.topbar .subnav { flex: 1; display: flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-start; margin: 0; padding: 0; background: none; border: none; box-shadow: none; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.topbar .subnav::-webkit-scrollbar { display: none; }
 .topbar .subnav a { padding: 5px 10px; font-size: 13px; white-space: nowrap; }
 @media (max-width: 900px) { .topbar { flex-wrap: wrap; } .topbar .subnav { order: 3; flex-basis: 100%; justify-content: flex-start; } }
 /* Fixed bar is out of flow: push the home page content down so the header

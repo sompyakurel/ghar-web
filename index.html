@@ -122,7 +122,7 @@
   <header>
     <h1><img class="nepal-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
     <p>Learn Nepali, have fun.</p>
-    <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a href="#decks">continue learning</a> where you left off.</p>
+    <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
     <div class="hero-sample">
       <p class="hero-sample-label">Hear 3 words — tap to listen:</p>
       <div class="hero-sample-words">
@@ -716,6 +716,40 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       cont.href = `deck.html?deck=${cd.id}`;
       cont.innerHTML = `<span class="continue-label">▶ Continue where you left off</span><span class="continue-title">${esc(cd.title)}</span><span class="continue-meta">${heard} of ${cd.words.length} words</span><span class="continue-arrow">→</span>`;
       wrap.insertBefore(cont, path);
+    }
+    // Smart greeting: point "continue learning" at what this learner
+    // actually has next — their in-progress deck, their next unstarted
+    // deck, or (all lessons done) Writing practice. Never send a learner
+    // who finished everything back to an empty deck list.
+    (function () {
+      const gl = document.getElementById("greeting-link");
+      const gt = document.getElementById("greeting-tail");
+      if (!gl || !gt) return;
+      if (contIdx >= 0) {
+        const cd = ordered[contIdx].deck;
+        gl.href = `deck.html?deck=${cd.id}`;
+        gl.textContent = "continue " + cd.title;
+        gt.textContent = "where you left off.";
+      } else if (currentIdx >= 0) {
+        const cd = ordered[currentIdx].deck;
+        gl.href = `deck.html?deck=${cd.id}`;
+        gl.textContent = "start " + cd.title;
+        gt.textContent = "— your next lesson.";
+      } else {
+        gl.href = "trace.html";
+        gl.textContent = "try Writing practice";
+        gt.textContent = "— you've finished all the lessons! 🎉";
+      }
+    })();
+    // When every lesson is done, the Continue card above stays hidden
+    // (nothing to continue) — show a "done" card instead so the page
+    // still points somewhere useful.
+    if (contIdx < 0 && currentIdx < 0) {
+      const done = document.createElement("a");
+      done.className = "continue-card";
+      done.href = "trace.html";
+      done.innerHTML = `<span class="continue-label">🎉 All lessons done!</span><span class="continue-title">Keep it up with Writing practice</span><span class="continue-meta">Trace the letters you just learned</span><span class="continue-arrow">→</span>`;
+      wrap.insertBefore(done, path);
     }
     let side = "left";
     let currentTier = null;
