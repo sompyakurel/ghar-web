@@ -747,7 +747,7 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
    clear of the left prayer-flag string (which ends at x=38px). A link to
    Missions, where the streak comes from. The word "streak" sits on top,
    flame + count below. */
-.streak-badge { position: fixed; top: 44px; left: 48px; z-index: 50; display: inline-flex; flex-direction: column; align-items: center; background: var(--white)7e6; border: 2px solid #ff9800; border-radius: 14px; padding: 6px 16px 8px; font-weight: 800; color: #e65100; box-shadow: 0 1px 6px rgba(0,0,0,.14); text-decoration: none; line-height: 1.15; }
+.streak-badge { position: fixed; top: 44px; left: 48px; z-index: 50; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; background: var(--white)7e6; border: 2px solid #ff9800; border-radius: 999px; padding: 6px 14px; font-weight: 800; color: #e65100; box-shadow: 0 1px 6px rgba(0,0,0,.14); text-decoration: none; line-height: 1; white-space: nowrap; }
 .streak-badge:hover { background: #ffefc2; }
 .streak-badge .streak-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #bf6a00; }
 .streak-badge .streak-flame { font-size: 19px; }
@@ -885,8 +885,8 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 /* Home page only: the friend-games chip (.fg-chip-top) is position:fixed at
    top:44px, which puts it underneath the sticky topbar (~48px desktop,
    ~95px when the nav wraps below 900px). Push it below the bar here. */
-.home .fg-chip-top { top: 124px; }
-@media (max-width: 900px) { .home .fg-chip-top { top: 176px; } }
+.home .fg-chip-top { top: 100px; }
+@media (max-width: 900px) { .home .fg-chip-top { top: 135px; } }
 
 /* Locked-deck preview: hear the first 3 words before the paywall. */
 .preview-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
