@@ -890,3 +890,4 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 .preview-loading { color: #666; text-align: center; margin: 0; }
 .preview-unlock { display: block; width: 100%; border: none; background: #2e7d32; color: #fff; font-size: 16px; font-weight: 700; padding: 13px; border-radius: 999px; cursor: pointer; }
 .preview-later { border: none; background: none; color: #666; font-size: 14px; margin-top: 10px; cursor: pointer; }
+.preview-hint { color: #2e7d32; font-weight: 700; }
