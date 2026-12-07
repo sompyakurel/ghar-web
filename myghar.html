@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=50">
 <link rel="stylesheet" href="ask.css?v=8">
 <style>
   /* Put-away buttons (feature #11): shown on room decorations while
@@ -47,7 +47,7 @@
   #levelup-btn[hidden] { display: none; }
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=3"></script>
+<script defer src="assets/js/bhunte-rive.js?v=4"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -94,6 +94,7 @@
     <button class="quiz-next" id="pose-feed-btn">🍽️ Feed</button>
     <button class="quiz-next" id="pose-fetch-btn">🎾 Fetch</button>
   </div>
+  <div class="myghar-shelves-grid">
   <div class="myghar-shelf" id="storage-shelf">
     <h3>📦 Storage</h3>
     <p class="myghar-shelf-sub">Decorations you put away — put them back in your room for free, any time. Putting things away never costs XP.</p>
@@ -113,6 +114,7 @@
     <h3>🔮 Mystery Treasures</h3>
     <p class="myghar-shelf-sub">Found in Mystery Boxes — one box for every 3 decks, plus one when you finish all 22 lessons.</p>
     <div class="shelf-row" id="mystery-row"></div>
+  </div>
   </div>
   <div class="myghar-names">
     <label>House name <input class="auth-input" id="house-name" type="text" placeholder="My Ghar" maxlength="30"></label>
@@ -974,6 +976,7 @@ function renderDog(xp, state) {
   const locked = (state ? state.missionsDone : 0) < 10;
   const lockEl = document.getElementById("dog-locked");
   const stage = dogStage();
+  ensureStageRives(stage);
   const isGrownup = stage === 2;
   const isPuppy = stage === 0;
   // Which Rive is live: Puppy uses the baby puppy .riv, Young uses Bhunte,
@@ -1259,56 +1262,80 @@ function riveReady() {
   const state = readState();
   renderDog(state.xp, state);
 }
-// Mount the live Rive dogs. NOTE: bhunte-rive.js loads with `defer`, so
-// window.GharBhunte does NOT exist yet when this inline script runs
-// during parsing — a direct mount here silently returns null and Bhunte
-// stays a static image forever (no blink, no wag). So mount on
-// DOMContentLoaded, which fires after deferred scripts run. If
-// GharBhunte is somehow already there, mount right away.
-function mountAllRiveDogs() {
+// Lazy-mount Rive dogs for the active stage only (2 WebGL2 contexts instead
+// of 6 simultaneous hidden canvases, preventing Safari/mobile WebGL eviction
+// and unnecessary GPU drain). Level-ups mount the new stage on demand.
+function ensureStageRives(stage) {
   if (!window.GharBhunte || !window.GharBhunte.mount) return;
-  if (window.mygharBhunte) return; // already mounted (no double canvas)
-  window.mygharBhunte = window.GharBhunte.mount("dog", {
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
+  if (stage === 0) {
+    if (!window.mygharPuppy) {
+      window.mygharPuppy = window.GharBhunte.mount("dog", {
+        src: "assets/rive/puppy.riv",
+        canvasId: "dog-rive-puppy",
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+    if (!window.mygharHeroPuppy) {
+      window.mygharHeroPuppy = window.GharBhunte.mount("hero-dog", {
+        src: "assets/rive/puppy.riv",
+        canvasId: "hero-dog-rive-puppy",
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+  } else if (stage === 1) {
+    if (!window.mygharBhunte) {
+      window.mygharBhunte = window.GharBhunte.mount("dog", {
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+    if (!window.mygharHeroBhunte) {
+      window.mygharHeroBhunte = window.GharBhunte.mount("hero-dog", {
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+  } else if (stage === 2) {
+    if (!window.mygharGrownup) {
+      window.mygharGrownup = window.GharBhunte.mount("dog", {
+        src: "assets/rive/grownup.riv",
+        canvasId: "dog-rive-grownup",
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+    if (!window.mygharHeroGrownup) {
+      window.mygharHeroGrownup = window.GharBhunte.mount("hero-dog", {
+        src: "assets/rive/grownup.riv",
+        canvasId: "hero-dog-rive-grownup",
+        onTap: barkForStage,
+        onReady: riveReady,
+        deferShow: true,
+      });
+    }
+  }
+  const byStage = [
+    [window.mygharPuppy, window.mygharHeroPuppy],
+    [window.mygharBhunte, window.mygharHeroBhunte],
+    [window.mygharGrownup, window.mygharHeroGrownup],
+  ];
+  byStage.forEach((pair, idx) => {
+    pair.forEach(inst => {
+      if (!inst) return;
+      if (idx === stage && inst.play) inst.play();
+      else if (idx !== stage && inst.pause) inst.pause();
+    });
   });
-  window.mygharPuppy = window.GharBhunte.mount("dog", {
-    src: "assets/rive/puppy.riv",
-    canvasId: "dog-rive-puppy",
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
-  });
-  window.mygharGrownup = window.GharBhunte.mount("dog", {
-    src: "assets/rive/grownup.riv",
-    canvasId: "dog-rive-grownup",
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
-  });
-  // Hero greeting Bhunte (top of My Ghar) is a live Rive too, so he
-  // blinks and wags like the room dog. One mount per stage, toggled
-  // by renderDog.
-  window.mygharHeroBhunte = window.GharBhunte.mount("hero-dog", {
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
-  });
-  window.mygharHeroPuppy = window.GharBhunte.mount("hero-dog", {
-    src: "assets/rive/puppy.riv",
-    canvasId: "hero-dog-rive-puppy",
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
-  });
-  window.mygharHeroGrownup = window.GharBhunte.mount("hero-dog", {
-    src: "assets/rive/grownup.riv",
-    canvasId: "hero-dog-rive-grownup",
-    onTap: barkForStage,
-    onReady: riveReady,
-    deferShow: true,
-  });
+}
+function mountAllRiveDogs() {
+  ensureStageRives(dogStage());
 }
 if (window.GharBhunte && window.GharBhunte.mount) {
   mountAllRiveDogs();

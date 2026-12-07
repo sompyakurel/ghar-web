@@ -26,7 +26,7 @@
     opts = opts || {};
     var img = document.getElementById(imgId);
     // No-op handle: the page keeps working on its static image.
-    var api = { ready: false, celebrate: function () {}, pet: function () {}, walk: function () {} };
+    var api = { ready: false, celebrate: function () {}, pet: function () {}, walk: function () {}, pause: function () {}, play: function () {}, resize: function () {} };
     if (!img) return api;
     if (!window.rive || !window.rive.Rive) return api;
 
@@ -35,6 +35,7 @@
     canvas.className = img.className; // same sizing/positioning as the img
     canvas.width = 500;
     canvas.height = 500;
+    canvas.style.aspectRatio = "1 / 1";
     canvas.setAttribute("aria-label", img.getAttribute("alt") || "Bhunte the dog");
     canvas.setAttribute("role", "button");
     canvas.setAttribute("tabindex", "0");
@@ -46,6 +47,9 @@
     img.parentNode.insertBefore(canvas, img.nextSibling);
 
     var r = null;
+    var ro = null;
+    var io = null;
+    var pausedByOwner = false;
     var pendingCelebrate = false;
     var pendingWalk = null;
 
@@ -82,11 +86,23 @@
     // Must run AFTER the canvas is visible and sized — resizing while it
     // is display:none gives a 0x0 surface and the dog never draws.
     api.resize = function () {
-      try { if (r) r.resizeDrawingSurfaceToCanvas(); } catch (e) {}
+      try {
+        if (r && canvas.offsetWidth > 0 && canvas.offsetHeight > 0) {
+          r.resizeDrawingSurfaceToCanvas();
+        }
+      } catch (e) {}
+    };
+    api.pause = function () {
+      pausedByOwner = true;
+      try { if (r) r.pause(); } catch (e) {}
+    };
+    api.play = function () {
+      pausedByOwner = false;
+      try { if (r) r.play(); } catch (e) {}
     };
 
     try {
-      r = new window.rive.Rive({
+      var riveOpts = {
         src: opts.src || DEFAULT_SRC,
         canvas: canvas,
         stateMachine: STATE_MACHINE,
@@ -103,7 +119,22 @@
             // Resize AFTER the canvas is visible and has a size. Resizing
             // while it is display:none gives a 0x0 surface and the dog
             // never draws (the canvas stays blank).
-            try { r.resizeDrawingSurfaceToCanvas(); } catch (e) {}
+            api.resize();
+          }
+          if (window.ResizeObserver) {
+            ro = new ResizeObserver(function () { api.resize(); });
+            ro.observe(canvas);
+          }
+          if (window.IntersectionObserver) {
+            io = new IntersectionObserver(function (entries) {
+              var vis = entries[0] && entries[0].isIntersecting;
+              if (!r) return;
+              try {
+                if (vis && !pausedByOwner) r.play();
+                else r.pause();
+              } catch (e) {}
+            }, { threshold: 0.01 });
+            io.observe(canvas);
           }
           if (pendingCelebrate) { pendingCelebrate = false; fire("celebrate"); }
           if (pendingWalk !== null) { var w = pendingWalk; pendingWalk = null; setBool("walk", w); }
@@ -111,37 +142,41 @@
         },
         onLoadError: function () {
           // No .riv yet (or it failed) — keep the static image.
+          if (ro) ro.disconnect();
+          if (io) io.disconnect();
           if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
           img.style.display = "";
           if (opts.onError) opts.onError();
         },
-      });
+      };
+      if (window.rive.Layout && window.rive.Fit && window.rive.Alignment) {
+        riveOpts.layout = new window.rive.Layout({
+          fit: window.rive.Fit.Contain,
+          alignment: window.rive.Alignment.Center,
+        });
+      }
+      r = new window.rive.Rive(riveOpts);
     } catch (e) {
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       img.style.display = "";
       return api;
     }
 
-    // Tapping the live dog fires Pet (the state machine also has a
-    // built-in tap listener) and runs the page's tap behaviour.
-    // pointerdown, NOT click (fixed 2026-11-12): the Rive runtime
-    // consumes the canvas's touch events (preventDefault) to feed its
-    // own listeners, so on phones the browser never synthesizes the
-    // follow-up click — desktop mice were unaffected, which is why taps
-    // talked on PC but stayed silent on mobile. pointerdown IS the
-    // gesture: it fires for mouse and touch alike, is not suppressed,
-    // and audio played from inside it counts as user-activated, which
-    // mobile autoplay rules require.
-    canvas.addEventListener("pointerdown", function (e) {
-      if (e && e.button !== undefined && e.button > 0) return; // primary button / touch only
+    function triggerTap() {
+      canvas.classList.remove("bounce");
+      void canvas.offsetWidth;
+      canvas.classList.add("bounce");
       api.pet();
       if (opts.onTap) opts.onTap();
+    }
+    canvas.addEventListener("pointerdown", function (e) {
+      if (e && e.button !== undefined && e.button > 0) return; // primary button / touch only
+      triggerTap();
     });
     canvas.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        api.pet();
-        if (opts.onTap) opts.onTap();
+        triggerTap();
       }
     });
     return api;

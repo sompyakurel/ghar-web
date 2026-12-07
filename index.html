@@ -57,12 +57,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 <link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=5">
 <link rel="stylesheet" href="unlock.css?v=7">
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=3"></script>
+<script defer src="assets/js/bhunte-rive.js?v=4"></script>
 <style>
   /* First-visit tour: Bhunte shows new families where the basics are. */
   #tour-dim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 60; }
@@ -127,11 +127,24 @@
     <div class="hero-top">
       <div class="hero-left">
         <a class="fg-chip fg-chip-top" id="friends-chip" href="leaderboard.html" hidden></a>
+        <div class="hero-sample">
+          <p class="hero-sample-label">Hear 3 words — tap to listen:</p>
+          <div class="hero-sample-words">
+            <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_namaste_np.m4a"><span class="hero-word-deva">नमस्ते</span><span class="hero-word-roma">namaste · Hello!</span><span class="hero-word-play">🔊</span></button>
+            <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_dhanyabad_np.m4a"><span class="hero-word-deva">धन्यवाद</span><span class="hero-word-roma">dhanyabad · Thank you</span><span class="hero-word-play">🔊</span></button>
+            <button type="button" class="hero-word" data-audio="/audio/nepal-v1/food_momo_np.m4a"><span class="hero-word-deva">मोमो</span><span class="hero-word-roma">momo · dumpling</span><span class="hero-word-play">🔊</span></button>
+          </div>
+        </div>
       </div>
       <div class="hero-brand">
         <h1><img class="nepal-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
         <p class="hero-tagline">Learn Nepali, have fun.</p>
-        <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
+        <div class="spirit-row">
+          <img class="spirit-img spirit-danfe" src="assets/images/danfe.webp" alt="Danfe, Nepal's national bird" width="572" height="734" fetchpriority="high" decoding="async">
+          <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!" decoding="async"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.webp" alt="" aria-hidden="true" width="800" height="800" decoding="async" loading="lazy"></a>
+          <img class="spirit-img spirit-buddha" src="assets/images/buddha.webp" alt="Buddha" width="626" height="946" decoding="async">
+          <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
+        </div>
       </div>
       <div class="hero-right">
         <!-- The iOS app is live on the App Store (Dec 2, 2026) — the
@@ -142,22 +155,7 @@
         </a>
       </div>
     </div>
-    <div class="hero-bottom">
-      <div class="hero-sample">
-        <p class="hero-sample-label">Hear 3 words — tap to listen:</p>
-        <div class="hero-sample-words">
-          <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_namaste_np.m4a"><span class="hero-word-deva">नमस्ते</span><span class="hero-word-roma">namaste · Hello!</span><span class="hero-word-play">🔊</span></button>
-          <button type="button" class="hero-word" data-audio="/audio/nepal-v1/convo_dhanyabad_np.m4a"><span class="hero-word-deva">धन्यवाद</span><span class="hero-word-roma">dhanyabad · Thank you</span><span class="hero-word-play">🔊</span></button>
-          <button type="button" class="hero-word" data-audio="/audio/nepal-v1/food_momo_np.m4a"><span class="hero-word-deva">मोमो</span><span class="hero-word-roma">momo · dumpling</span><span class="hero-word-play">🔊</span></button>
-        </div>
-      </div>
-      <div class="spirit-row">
-        <img class="spirit-img spirit-danfe" src="assets/images/danfe.webp" alt="Danfe, Nepal's national bird" width="572" height="734" fetchpriority="high" decoding="async">
-        <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!" decoding="async"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.webp" alt="" aria-hidden="true" width="800" height="800" decoding="async" loading="lazy"></a>
-        <img class="spirit-img spirit-buddha" src="assets/images/buddha.webp" alt="Buddha" width="626" height="946" decoding="async">
-        <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
-      </div>
-    </div>
+    <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
   </header>
   <p class="testmode" id="testmode" hidden>🧪 Test mode — all decks unlocked. <a href="index.html?test=off">Turn off</a></p>
 
