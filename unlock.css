@@ -22,7 +22,7 @@
 }
 .unlock-emoji { font-size: 44px; line-height: 1; }
 .unlock-title { margin: 8px 0 2px; font-size: 27px; color: #33302a; }
-.unlock-price { margin: 4px 0 2px; font-size: 30px; font-weight: 800; color: #2f9e44; }
+.unlock-price { margin: 4px 0 2px; font-size: 30px; font-weight: 800; color: #2e7d32; }
 .unlock-price span { font-size: 17px; font-weight: 700; color: #33302a; }
 .unlock-note { margin: 2px 0 12px; color: #6d6249; font-size: 15px; }
 .unlock-list {
@@ -32,7 +32,7 @@
 }
 .unlock-go {
   display: block; width: 100%;
-  background: #2f9e44; color: #fff;
+  background: #2e7d32; color: #fff;
   font-size: 18px; font-weight: 800;
   border: none; border-radius: 999px;
   padding: 14px 18px; cursor: pointer;
@@ -65,7 +65,7 @@
 .unlock-prompt-title { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: #4a3808; }
 .unlock-prompt-text { margin: 0 auto 12px; max-width: 560px; color: #5d4a12; font-size: 15.5px; }
 .unlock-prompt-btn {
-  background: #2f9e44; color: #fff;
+  background: #2e7d32; color: #fff;
   font-size: 16.5px; font-weight: 800;
   border: none; border-radius: 999px;
   padding: 12px 22px; cursor: pointer;

@@ -58,8 +58,8 @@
 <link rel="stylesheet" href="ask.css?v=5">
 <link rel="stylesheet" href="friends.css?v=2">
 <link rel="stylesheet" href="unlock.css?v=3">
-<script src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script src="assets/js/bhunte-rive.js?v=2"></script>
+<script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
+<script defer src="assets/js/bhunte-rive.js?v=2"></script>
 <style>
   /* First-visit tour: Bhunte shows new families where the basics are. */
   #tour-dim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 60; }
@@ -90,26 +90,26 @@
 </style>
 </head>
 <body>
-<div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div><div class="prayer-row"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span></div></div>
-<div class="prayer-side left" aria-hidden="true"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span></div>
-<div class="prayer-side right" aria-hidden="true"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span></div>
+<div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
+<div class="prayer-side left" aria-hidden="true"></div>
+<div class="prayer-side right" aria-hidden="true"></div>
 <div class="wrap home">
   <div class="side-weave left" aria-hidden="true"></div>
   <div class="side-weave right" aria-hidden="true"></div>
   <header>
-    <h1><img class="nepal-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal">🏠 Ghar</h1>
+    <h1><img class="nepal-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
     <p>Learn Nepali, have fun.</p>
     <!-- The iOS app is live on the App Store (Dec 2, 2026) — the
          official "Download on the App Store" badge, linking to the
          store page. The badge art is Apple's own, hosted locally. -->
     <a class="app-store-badge" href="https://apps.apple.com/app/ghar-learn-nepali/id6819509554" target="_blank" rel="noopener" title="Download Ghar on the App Store">
-      <img src="assets/images/download-on-the-app-store.svg" alt="Download on the App Store" height="48">
+      <img src="assets/images/download-on-the-app-store.svg" alt="Download on the App Store" width="144" height="48">
     </a>
     <div class="spirit-row">
-      <img class="spirit-img spirit-danfe" src="assets/images/danfe.png" alt="Danfe, Nepal's national bird">
-      <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.png" alt="" aria-hidden="true"></a>
-      <img class="spirit-img spirit-buddha" src="assets/images/buddha.png" alt="Buddha">
-      <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal">
+      <img class="spirit-img spirit-danfe" src="assets/images/danfe.png" alt="Danfe, Nepal's national bird" width="572" height="734" fetchpriority="high" decoding="async">
+      <a class="spirit-map" href="map.html" title="Danfe's Map of Nepal — tap to open the map!"><img class="spirit-img spirit-map-img" src="assets/images/nepal-map-thumb.svg" alt="Map of Nepal — tap to fly with Danfe!" decoding="async"><img class="spirit-map-danfe" src="assets/images/danfe/danfe_glide.png" alt="" aria-hidden="true" width="800" height="800" decoding="async" loading="lazy"></a>
+      <img class="spirit-img spirit-buddha" src="assets/images/buddha.png" alt="Buddha" width="626" height="946" decoding="async">
+      <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
     </div>
     <a class="streak-badge" id="streak-badge" href="missions.html" title="Your day streak — tap to see today's challenge">
       <span class="streak-label">streak</span>
@@ -135,7 +135,7 @@
 
   <a class="map-banner" href="map.html" aria-label="Danfe's Map of Nepal — tap to explore!">
     <span class="map-banner-new">✨ NEW!</span>
-    <img class="map-banner-danfe" src="assets/images/danfe/danfe_glide.png" alt="Danfe flying">
+    <img class="map-banner-danfe" src="assets/images/danfe/danfe_glide.png" alt="Danfe flying" width="800" height="800" decoding="async" loading="lazy">
     <span class="map-banner-text">
       <span class="map-banner-title">🗺️ Fly across Nepal with Danfe!</span>
       <span class="map-banner-sub">Tap a pin, hear the place, earn +5 XP. Kathmandu &amp; Pokhara are FREE!</span>
@@ -148,7 +148,7 @@
   <section class="home-section" id="lessons">
     <div class="lessons-layout">
       <div class="motivation" id="motivation">
-        <img class="motivation-dog" id="bhunte-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" title="Tap me to hear me talk!">
+        <img class="motivation-dog" id="bhunte-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" title="Tap me to hear me talk!" decoding="async" loading="lazy">
         <div class="motivation-body">
           <p class="motivation-bubble" id="bhunte-says"><span class="bubble-ne" id="bhunte-ne">नमस्ते! म भुन्ते हुँ। सँगै नेपाली सिकौं। एउटा पाठ पूरा गरेर XP कमाऔं!</span><span class="bubble-en" id="bhunte-en">Namaste! I'm Bhunte. Let's learn Nepali together. Finish a lesson to earn XP!</span></p>
           <p class="motivation-hint">👆 Tap Bhunte to hear him talk</p>
@@ -372,7 +372,7 @@ function loadHomeMedia() {
         const url = "assets/audio/rhymes/" + s.audio;
         const card = document.createElement("div");
         card.className = "home-media-card";
-        const img = s.image ? `<img class="home-media-img" src="${esc(asset(s.image))}" alt="${esc(s.title_ne)}" onerror="this.remove()">` : "";
+        const img = s.image ? `<img class="home-media-img" src="${esc(asset(s.image))}" alt="${esc(s.title_ne)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
         card.innerHTML = `${img}<h3>${esc(s.title_ne)}</h3><p>${esc(s.title_en)}</p>`;
         const btn = document.createElement("button");
         btn.className = "play-btn";
@@ -607,7 +607,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       } else {
         const coverUrl = COVER_OVERRIDES[deck.id] || deck.cover_image;
         stoneInner = coverUrl
-          ? `<img src="${esc(asset(coverUrl))}" alt="" onerror="this.remove()">`
+          ? `<img src="${esc(asset(coverUrl))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
           : `<span class="stone-fallback">${esc(deck.title.charAt(0))}</span>`;
       }
       const badge = st.done ? "✓" : !st.open ? "🔒" : isCurrent ? "▶" : "";
@@ -721,7 +721,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     el.textContent = "Couldn't load the lessons. Check your connection and refresh. (" + (err && err.message ? err.message : "unknown error") + ")";
   });
 </script>
-<div class="prayer-bunting prayer-bottom" aria-hidden="true"><div class="prayer-string"></div><div class="prayer-row"><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span></div></div>
+<div class="prayer-bunting prayer-bottom" aria-hidden="true"><div class="prayer-string"></div></div>
 <!-- First-visit tour: Bhunte shows new families where the basics are.
      Nepali voice (Som's clone) + English text. Shows once, on first load
      for a brand-new visitor (no XP yet); "Take the tour" replays it. -->

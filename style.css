@@ -253,7 +253,7 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 .sent-picture { display: block; width: 200px; height: 200px; object-fit: cover; border-radius: 24px; margin: 16px auto; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .sent-picture-fallback { display: flex; align-items: center; justify-content: center; font-size: 72px; background: #f1e6d2; color: #26221f; }
 .sent-line { text-align: center; font-size: 40px; font-weight: 700; margin: 8px 0; }
-.sent-blank { color: #999; }
+.sent-blank { color: #666; }
 .sent-filled { color: #2e7d32; }
 .sent-hint { text-align: center; color: #666; font-size: 14px; margin: 0 0 8px; }
 .sent-options { display: flex; flex-direction: column; gap: 12px; }
@@ -311,25 +311,13 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 .cert-nepali { font-size: 20px; color: #6b5d4f; margin: 0 0 12px; }
 .cert-date { color: #666; font-size: 15px; margin: 0; }
 .cert-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.cert-note { text-align: center; color: #999; font-size: 13px; margin-top: 12px; }
+.cert-note { text-align: center; color: #666; font-size: 13px; margin-top: 12px; }
 @media print {
   body { background: #fff; }
   .back, .cert-actions, .cert-note, #error { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .cert { box-shadow: none; margin: 0; }
 }
- }
- }
- }
- }
- }
- }
- }
- }
-EOF'
- }
- }
-EOF'
 
 .myghar-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .myghar-head h1 { margin: 8px 0 4px; }
@@ -567,8 +555,8 @@ EOF'
 .stat-row b { font-weight: 700; white-space: nowrap; }
 .done-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .done-chip { background: #e8f5e9; border-radius: 999px; padding: 4px 10px; font-size: 13px; }
-.done-none { color: #999; font-size: 14px; margin: 0; }
-.device-note { color: #999; font-size: 13px; margin: 8px 0 0; }
+.done-none { color: #666; font-size: 14px; margin: 0; }
+.device-note { color: #666; font-size: 13px; margin: 8px 0 0; }
 .cert-line { font-weight: 700; margin: 16px 0 0; }
 
 /* ---- Nepali spirit: prayer flags around the border ----
@@ -788,7 +776,7 @@ EOF'
 }
 
 /* ---- Flashy subnav (2026-11-08): each top link is a bright, bold pill ---- */
-.subnav a { color: #fff; font-size: 16px; padding: 14px 10px; border-radius: 16px; box-shadow: 0 3px 8px rgba(0,0,0,.18); transition: transform .15s ease, box-shadow .15s ease; }
+.subnav a { color: #212121; font-size: 16px; padding: 14px 10px; border-radius: 16px; box-shadow: 0 3px 8px rgba(0,0,0,.18); transition: transform .15s ease, box-shadow .15s ease; }
 .subnav a:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 6px 14px rgba(0,0,0,.25); }
 .subnav a:nth-child(1) { background: linear-gradient(135deg, #ff8a50, #ff7043); }
 .subnav a:nth-child(2) { background: linear-gradient(135deg, #26c6da, #00acc1); }
@@ -839,3 +827,23 @@ EOF'
    effective 1120px to 1440px so pages fill a big screen instead of
    floating in wide empty margins. Smaller screens are untouched. */
 @media (min-width: 1500px) { .wrap { max-width: 1440px; } }
+
+/* First-pass performance + accessibility (2026-12-06, Gemini audit) */
+/* content-visibility: skip off-screen layout/paint on the long deck path. */
+.path-row { content-visibility: auto; contain-intrinsic-size: auto 112px; }
+.home-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+
+/* Visible keyboard focus (WCAG): inputs keep their border-color indicator;
+   everything else gets a green focus ring on keyboard navigation. */
+:focus-visible { outline: 3px solid #1b5e20; outline-offset: 3px; }
+
+/* Reduced motion: make decorative animations instant for users who ask. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Prayer-flag bunting as pure CSS (replaces ~100 <span> nodes per page).
+   The HTML spans are removed in the same pass; the gradient draws the
+   same 5-color sequence. Height matches the old 30px flags. */
+.prayer-bunting { height: 30px; background: repeating-linear-gradient(90deg, #1e88e5 0 20px, #fdfdfd 20px 40px, #e53935 40px 60px, #43a047 60px 80px, #fdd835 80px 100px); }
+.prayer-side { background: repeating-linear-gradient(180deg, #1e88e5 0 30px, #fdfdfd 30px 60px, #e53935 60px 90px, #43a047 90px 120px, #fdd835 120px 150px); }

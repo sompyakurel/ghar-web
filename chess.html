@@ -27,6 +27,7 @@
 <meta name="twitter:description" content="Play chess on Ghar — against the computer or a friend, with Nepali style.">
 <meta name="twitter:image" content="https://gharlearn.com/icon-512.png">
 <link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="unlock.css?v=3">
 <link rel="stylesheet" href="friends.css?v=2">
 <style>
 body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
@@ -104,9 +105,9 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 </style>
 </head>
 <body>
-<div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div><div class="prayer-row"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span></div></div>
-<div class="prayer-side left" aria-hidden="true"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span></div>
-<div class="prayer-side right" aria-hidden="true"><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span><span class="prayer-flag c-white"></span><span class="prayer-flag c-red"></span><span class="prayer-flag c-green"></span><span class="prayer-flag c-yellow"></span><span class="prayer-flag c-blue"></span></div>
+<div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
+<div class="prayer-side left" aria-hidden="true"></div>
+<div class="prayer-side right" aria-hidden="true"></div>
 <div class="wrap">
 <div class="wrap">
   <p><a href="index.html#games">← Back to Games</a></p>
@@ -159,6 +160,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 <script src="auth.js?v=18"></script>
 <script src="friends.js?v=7"></script>
 <script src="assets/js/chess.js"></script>
+<script src="unlock.js?v=2"></script>
 <script>
 (function () {
   var Chess = window.Chess;
@@ -995,7 +997,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
     if (lockEl) { lockEl.style.display = "flex"; return; }
     lockEl = document.createElement("div");
     lockEl.style.cssText = "position:fixed;inset:0;z-index:999;background:#fff3e0;display:flex;align-items:center;justify-content:center;padding:20px;";
-    lockEl.innerHTML = '<div class="quiz-lock"><div class="big">🔒</div><h1>Chess</h1><p>This game unlocks with Ghar Premium. Balloon Pop is the free game.</p><p><a href="index.html">← Home</a></p></div>';
+    lockEl.innerHTML = '<div class="quiz-lock"><div class="big">🔒</div><h1>Chess</h1><p>This game unlocks with Ghar Premium. Balloon Pop is the free game.</p><p><button class="unlock-prompt-btn" type="button" data-unlock-open>🔓 Unlock everything — $7.99 one time</button></p><p><a href="index.html">← Home</a></p></div>';
     document.body.appendChild(lockEl);
   }
   function hideLock() { if (lockEl) lockEl.style.display = "none"; }

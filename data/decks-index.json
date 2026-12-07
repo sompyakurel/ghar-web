@@ -1,0 +1,170 @@
+{
+ "decks": [
+  {
+   "id": "alphabet",
+   "title": "Alphabets",
+   "difficulty": "beginner",
+   "word_count": 49,
+   "cover_image": "/images/nepal-v1/cover_alphabet.jpg"
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "difficulty": "beginner",
+   "word_count": 30,
+   "cover_image": "/images/nepal-v1/cover_numbers.jpg"
+  },
+  {
+   "id": "colors",
+   "title": "Colors",
+   "difficulty": "beginner",
+   "word_count": 10,
+   "cover_image": null,
+   "colors": [
+    "#E53935",
+    "#1E88E5",
+    "#43A047",
+    "#FDD835",
+    "#212121",
+    "#FAFAFA",
+    "#FB8C00",
+    "#8E24AA",
+    "#6D4C41",
+    "#EC407A"
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "difficulty": "beginner",
+   "word_count": 16,
+   "cover_image": "/images/nepal-v1/cover_food.jpg"
+  },
+  {
+   "id": "family",
+   "title": "Family",
+   "difficulty": "beginner",
+   "word_count": 13,
+   "cover_image": "/images/nepal-v1/cover_family.jpg"
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "difficulty": "beginner",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/anim_bagh.jpg"
+  },
+  {
+   "id": "daily-conversations",
+   "title": "Daily Conversations",
+   "difficulty": "hard",
+   "word_count": 32,
+   "cover_image": "/images/nepal-v1/cover_conversations.jpg"
+  },
+  {
+   "id": "dashain",
+   "title": "Dashain",
+   "difficulty": "hard",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/cover_dashain.jpg"
+  },
+  {
+   "id": "tihar",
+   "title": "Tihar",
+   "difficulty": "hard",
+   "word_count": 14,
+   "cover_image": "/images/nepal-v1/cover_tihar.jpg"
+  },
+  {
+   "id": "fruits",
+   "title": "Fruits",
+   "difficulty": "beginner",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/fruits_cover.jpg"
+  },
+  {
+   "id": "bodyparts",
+   "title": "Body Parts",
+   "difficulty": "intermediate",
+   "word_count": 14,
+   "cover_image": "/images/nepal-v1/bodyparts_cover.jpg"
+  },
+  {
+   "id": "festivals",
+   "title": "Festivals",
+   "difficulty": "hard",
+   "word_count": 15,
+   "cover_image": "/images/nepal-v1/festivals_cover.jpg"
+  },
+  {
+   "id": "desserts",
+   "title": "Desserts",
+   "difficulty": "hard",
+   "word_count": 11,
+   "cover_image": "/images/nepal-v1/cover_desserts.jpg"
+  },
+  {
+   "id": "days",
+   "title": "Days & Time",
+   "difficulty": "intermediate",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/cover_days.jpg"
+  },
+  {
+   "id": "school",
+   "title": "School",
+   "difficulty": "intermediate",
+   "word_count": 14,
+   "cover_image": "/images/nepal-v1/cover_school.jpg"
+  },
+  {
+   "id": "actions",
+   "title": "Actions",
+   "difficulty": "intermediate",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/cover_actions.jpg"
+  },
+  {
+   "id": "texting",
+   "title": "Text Pack",
+   "difficulty": "teen",
+   "word_count": 25,
+   "cover_image": "/images/nepal-v1/cover_texting.jpg"
+  },
+  {
+   "id": "slang",
+   "title": "Slang",
+   "difficulty": "teen",
+   "word_count": 11,
+   "cover_image": "/images/nepal-v1/cover_slang.jpg"
+  },
+  {
+   "id": "comebacks",
+   "title": "Comebacks",
+   "difficulty": "teen",
+   "word_count": 8,
+   "cover_image": "/images/nepal-v1/cover_comebacks.jpg"
+  },
+  {
+   "id": "captions",
+   "title": "Captions",
+   "difficulty": "teen",
+   "word_count": 10,
+   "cover_image": "/images/nepal-v1/cover_captions.jpg"
+  },
+  {
+   "id": "months",
+   "title": "Nepali Months",
+   "difficulty": "hard",
+   "word_count": 12,
+   "cover_image": "/images/nepal-v1/cover_months.jpg"
+  },
+  {
+   "id": "lyrics",
+   "title": "Lyric Breakdowns",
+   "difficulty": "teen",
+   "word_count": 7,
+   "cover_image": "/images/nepal-v1/cover_lyrics.jpg"
+  }
+ ]
+}

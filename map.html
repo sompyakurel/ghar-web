@@ -29,6 +29,7 @@
 <script src="auth.js?v=18"></script>
 <script src="shop-data.js?v=5"></script>
 <script src="data/map-data.js"></script>
+<script src="ask.js?v=6"></script>
 <style>
   .map-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; }
   .map-back-top { display: inline-block; margin: 14px 0 0; padding: 9px 18px; background: #f0e8dc; color: #4a3f35; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -757,5 +758,13 @@
   <p>Contact: <a href="mailto:sompyakurel@gmail.com">sompyakurel@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
+<button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" aria-label="Ask Bhunte a question">
+  <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
+  <span>Ask Bhunte</span>
+</button>
+<div class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask Bhunte" hidden>
+  <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
+  <div data-ask="box"></div>
+</div>
 </body>
 </html>
