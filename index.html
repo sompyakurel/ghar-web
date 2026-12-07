@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=51">
 <link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=5">
 <link rel="stylesheet" href="unlock.css?v=7">
@@ -118,6 +118,8 @@
       <a href="leaderboard.html">🏆 Leaderboard</a>
     </nav>
     <div class="topbar-actions">
+      <button type="button" class="topbar-icon-btn" id="word-search-btn" aria-label="Search Nepali words" title="Find a word (⌘K or /)">🔍</button>
+      <button type="button" class="topbar-icon-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Night study mode" title="Night study mode">🌙</button>
       <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
       <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
     </div>
@@ -334,7 +336,7 @@
 </div>
 <div id="toast"></div>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
-<script src="auth.js?v=19"></script>
+<script src="auth.js?v=20"></script>
 <script src="ask.js?v=7"></script>
 <script src="friends.js?v=7"></script>
 <script src="unlock.js?v=3"></script>
@@ -1185,5 +1187,123 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   <button type="button" class="ask-panel-close" aria-label="Close Ask Bhunte">✕</button>
   <div data-ask="box"></div>
 </div>
+<dialog class="search-dialog" id="word-search-dialog" aria-labelledby="ws-dialog-title">
+  <div class="search-dialog-head">
+    <h2 id="ws-dialog-title">🔍 Word Finder</h2>
+    <button type="button" class="search-dialog-close" id="word-search-close" aria-label="Close Word Finder">✕</button>
+  </div>
+  <input type="search" class="search-dialog-input" id="word-search-input" placeholder="Type English, Nepali, or romanized (e.g. momo, नमस्ते, water)…" autocomplete="off" aria-label="Search Nepali words">
+  <p class="search-dialog-hint" id="word-search-hint">Search across all 350+ words — tap 🔊 to hear it spoken aloud.</p>
+  <div class="search-dialog-results" id="word-search-results"></div>
+</dialog>
+<script>
+// Live Word Finder (<dialog>): instant Nepali/romanized/English lookup
+// across data/nepal-v1.json with one-tap audio for accessible decks.
+(function () {
+  var btn = document.getElementById("word-search-btn");
+  var dlg = document.getElementById("word-search-dialog");
+  var closeBtn = document.getElementById("word-search-close");
+  var input = document.getElementById("word-search-input");
+  var hint = document.getElementById("word-search-hint");
+  var results = document.getElementById("word-search-results");
+  if (!btn || !dlg || !input || !results) return;
+  var indexWords = null;
+  var loading = false;
+  var searchAudio = new Audio();
+  function isOpenDeck(deckId) {
+    if (typeof FREE !== "undefined" && FREE.has(deckId)) return true;
+    if (typeof TEST !== "undefined" && TEST) return true;
+    return !!(window.GharAuth && GharAuth.isUnlocked && GharAuth.isUnlocked());
+  }
+  function loadWords() {
+    if (indexWords || loading) return;
+    loading = true;
+    hint.textContent = "Loading words…";
+    fetch("data/nepal-v1.json?v=6")
+      .then(function (r) { if (!r.ok) throw new Error("fail"); return r.json(); })
+      .then(function (pack) {
+        indexWords = [];
+        (pack.decks || []).forEach(function (d) {
+          (d.words || []).forEach(function (w) {
+            indexWords.push({
+              deckId: d.id,
+              deckTitle: d.title,
+              deva: w.devanagari || "",
+              roma: w.romanized || "",
+              eng: w.english || "",
+              audio: w.has_audio !== false && w.audio_url ? asset(w.audio_url) : "",
+              hay: ((w.devanagari || "") + " " + (w.romanized || "") + " " + (w.english || "") + " " + (d.title || "")).toLowerCase()
+            });
+          });
+        });
+        loading = false;
+        render(input.value);
+      })
+      .catch(function () {
+        loading = false;
+        hint.textContent = "Couldn't load the word list — check your connection.";
+      });
+  }
+  function render(raw) {
+    if (!indexWords) return;
+    var q = (raw || "").trim().toLowerCase();
+    var list = q ? indexWords.filter(function (w) { return w.hay.indexOf(q) !== -1; }).slice(0, 24) : indexWords.slice(0, 12);
+    hint.textContent = q
+      ? (list.length ? list.length + (list.length === 24 ? "+ matches" : " match" + (list.length === 1 ? "" : "es")) : "No matching words — try another spelling.")
+      : "Showing " + list.length + " of " + indexWords.length + " words — start typing to filter.";
+    results.innerHTML = "";
+    list.forEach(function (w) {
+      var open = isOpenDeck(w.deckId);
+      var row = document.createElement("div");
+      row.className = "search-row";
+      var link = document.createElement("a");
+      link.className = "search-row-info";
+      link.href = "deck.html?deck=" + encodeURIComponent(w.deckId);
+      link.innerHTML = '<span class="search-deva">' + esc(w.deva) + '</span>' +
+        '<span class="search-meta"><strong>' + esc(w.roma) + '</strong>' + (w.eng ? ' · ' + esc(w.eng) : '') +
+        ' <span class="search-deck">' + esc(w.deckTitle) + '</span></span>';
+      row.appendChild(link);
+      if (open && w.audio) {
+        var playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "search-play";
+        playBtn.setAttribute("aria-label", "Hear " + (w.roma || w.deva));
+        playBtn.textContent = "🔊";
+        playBtn.addEventListener("click", function () {
+          searchAudio.pause();
+          searchAudio.src = w.audio;
+          try { searchAudio.playbackRate = parseFloat(localStorage.getItem("ghar.audioRate") || "1") || 1; } catch (e) {}
+          searchAudio.play().catch(function () {});
+        });
+        row.appendChild(playBtn);
+      } else if (!open) {
+        var lock = document.createElement("span");
+        lock.className = "search-lock";
+        lock.textContent = "🔒";
+        lock.title = "Unlocks with Ghar Premium";
+        row.appendChild(lock);
+      }
+      results.appendChild(row);
+    });
+  }
+  function openDialog() {
+    if (!dlg.open) dlg.showModal();
+    loadWords();
+    input.focus();
+    input.select();
+  }
+  btn.addEventListener("click", openDialog);
+  closeBtn.addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  input.addEventListener("input", function () { render(input.value); });
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openDialog(); }
+    else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !dlg.open) { e.preventDefault(); openDialog(); }
+    }
+  });
+})();
+</script>
 </body>
 </html>

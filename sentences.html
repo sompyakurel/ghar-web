@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=51">
 <link rel="stylesheet" href="ask.css?v=8">
 </head>
 <body>
@@ -41,7 +41,7 @@
   <div id="content"></div>
   <p class="error" id="error" hidden>Couldn't load the sentences. Check your connection and refresh.</p>
 </main>
-<script src="auth.js?v=19"></script>
+<script src="auth.js?v=20"></script>
 <script src="ask.js?v=7"></script>
 <script>
 function isTestUnlock() {
@@ -95,7 +95,34 @@ function playWrongFeedback() {
   feedbackPlayer.src = "assets/audio/nepal-v1/" + file;
   feedbackPlayer.play().catch(() => {});
 }
+const AUDIO_RATE_KEY = "ghar.audioRate";
+function getAudioRate() {
+  try { return localStorage.getItem(AUDIO_RATE_KEY) === "0.75" ? 0.75 : 1; } catch (e) { return 1; }
+}
+function setAudioRate(rate) {
+  const r = rate === 0.75 ? 0.75 : 1;
+  try { localStorage.setItem(AUDIO_RATE_KEY, String(r)); } catch (e) {}
+  player.playbackRate = r;
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    const active = parseFloat(b.dataset.rate) === r;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+function speedToggleHTML() {
+  const r = getAudioRate();
+  return `<div class="speed-toggle" role="group" aria-label="Pronunciation speed">
+    <button type="button" class="speed-btn${r === 1 ? " active" : ""}" data-rate="1" aria-pressed="${r === 1}">🐇 Normal 1×</button>
+    <button type="button" class="speed-btn${r === 0.75 ? " active" : ""}" data-rate="0.75" aria-pressed="${r === 0.75}">🐢 Slow 0.75×</button>
+  </div>`;
+}
+function wireSpeedToggle() {
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    b.addEventListener("click", () => setAudioRate(parseFloat(b.dataset.rate)));
+  });
+}
 const player = new Audio();
+player.addEventListener("loadedmetadata", () => { player.playbackRate = getAudioRate(); });
 // Sentence patterns for the Build-a-Sentence game (2026-11-17: grew
 // from the single यो ___ हो। pattern to four). Each pattern draws its
 // blank from a pool of pack words that fit it; a run samples 3 words
@@ -180,6 +207,7 @@ function renderPhrases() {
   });
   content.innerHTML = h;
   wireTabs();
+  wireSpeedToggle();
 }
 function buildRun() {
   const run = [];
@@ -211,6 +239,7 @@ function current() { return questions[order[index]]; }
 function askYoKeHo() {
   player.pause();
   player.src = "assets/audio/bhunte/sent_yo_ke_ho_np.m4a";
+  player.playbackRate = getAudioRate();
   player.play().catch(() => {});
 }
 function dealQuestion() {
@@ -252,6 +281,7 @@ function render() {
     <div class="quiz-player">
       <h1>📝 Build a Sentence</h1>
       <p class="sent-pattern">${esc(q.pattern.hintEn)}</p>
+      ${speedToggleHTML()}
       <p class="quiz-xp">⭐ ${dispXP()} XP · ${index + 1} / ${questions.length}</p>
       <div class="progress"><div style="width:${(index / questions.length * 100)}%"></div></div>
       ${pic}
@@ -277,6 +307,7 @@ function render() {
     else { finished = true; render(); }
   });
   wireTabs();
+  wireSpeedToggle();
 }
 function pick(w) {
   const q = current();
@@ -294,6 +325,7 @@ function pick(w) {
     if (w.has_audio && w.audio_url) {
       player.pause();
       player.src = asset(w.audio_url);
+      player.playbackRate = getAudioRate();
       player.play().catch(() => {});
     }
     render();

@@ -708,4 +708,55 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("/sw.js").catch(function () {});
   });
-} 
+}
+
+// Himalayan Night / Study Mode (site-wide): persisted in localStorage
+// ("ghar.theme" = "dark" | "light"). Applies immediately on script load
+// and wires any [data-theme-toggle] button (injecting one beside .back
+// on inner pages that don't have the homepage topbar).
+(function () {
+  var THEME_KEY = "ghar.theme";
+  function getTheme() {
+    try { return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function syncButtons(mode) {
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      var dark = mode === "dark";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to night study mode");
+      btn.setAttribute("title", dark ? "Switch to light mode" : "Night study mode");
+      btn.textContent = dark ? "☀️" : "🌙";
+    });
+  }
+  function setTheme(mode) {
+    var dark = mode === "dark";
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) {}
+    syncButtons(dark ? "dark" : "light");
+  }
+  function toggleTheme() { setTheme(getTheme() === "dark" ? "light" : "dark"); }
+  window.GharTheme = { get: getTheme, set: setTheme, toggle: toggleTheme };
+  if (getTheme() === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  function wireThemeUI() {
+    var existing = document.querySelectorAll("[data-theme-toggle]");
+    if (!existing.length) {
+      var back = document.querySelector("main.wrap > .back, main.map-wrap > .back, .wrap > .back");
+      if (back && back.parentNode) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-toggle-inline";
+        btn.setAttribute("data-theme-toggle", "");
+        back.parentNode.insertBefore(btn, back.nextSibling);
+      }
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      if (btn.dataset.themeWired) return;
+      btn.dataset.themeWired = "1";
+      btn.addEventListener("click", toggleTheme);
+    });
+    syncButtons(getTheme());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireThemeUI);
+  else wireThemeUI();
+})(); 

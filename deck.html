@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=51">
 <link rel="stylesheet" href="ask.css?v=8">
 </head>
 <body>
@@ -44,7 +44,7 @@
     </div>
   </div>
 </main>
-<script src="auth.js?v=19"></script>
+<script src="auth.js?v=20"></script>
 <script src="ask.js?v=7"></script>
 <button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
   <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
@@ -86,10 +86,38 @@ function asset(u) {
   return u.replace(/^\/images\/nepal-v1\//, "assets/images/")
           .replace(/^\/audio\/nepal-v1\//, "assets/audio/nepal-v1/");
 }
+const AUDIO_RATE_KEY = "ghar.audioRate";
+function getAudioRate() {
+  try { return localStorage.getItem(AUDIO_RATE_KEY) === "0.75" ? 0.75 : 1; } catch (e) { return 1; }
+}
+function setAudioRate(rate) {
+  const r = rate === 0.75 ? 0.75 : 1;
+  try { localStorage.setItem(AUDIO_RATE_KEY, String(r)); } catch (e) {}
+  player.playbackRate = r;
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    const active = parseFloat(b.dataset.rate) === r;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+function speedToggleHTML() {
+  const r = getAudioRate();
+  return `<div class="speed-toggle" role="group" aria-label="Pronunciation speed">
+    <button type="button" class="speed-btn${r === 1 ? " active" : ""}" data-rate="1" aria-pressed="${r === 1}">🐇 Normal 1×</button>
+    <button type="button" class="speed-btn${r === 0.75 ? " active" : ""}" data-rate="0.75" aria-pressed="${r === 0.75}">🐢 Slow 0.75×</button>
+  </div>`;
+}
+function wireSpeedToggle() {
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    b.addEventListener("click", () => setAudioRate(parseFloat(b.dataset.rate)));
+  });
+}
 const player = new Audio();
+player.addEventListener("loadedmetadata", () => { player.playbackRate = getAudioRate(); });
 function play(url) {
   player.pause();
   player.src = url;
+  player.playbackRate = getAudioRate();
   player.play().catch(() => {});
 }
 // Preload next-word audio in the background so a tap plays instantly.
@@ -438,12 +466,13 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
         </div>
       </div>` : "";
     content.innerHTML = `
-      <div class="deck-head"><h1>${esc(deck.title)}</h1><p>${total} words · tap a card to hear it — a word counts once it plays ✓</p></div>
+      <div class="deck-head"><h1>${esc(deck.title)}</h1><p>${total} words · tap a card to hear it — a word counts once it plays ✓</p>${speedToggleHTML()}</div>
       ${stage}
       <div class="progress"><div id="bar"></div></div>
       <p class="progress-label" id="prog-label"></p>
       <div id="sections"></div>
       <div class="complete" id="complete" hidden>🎉 Deck complete — you heard every word!</div>`;
+    wireSpeedToggle();
     const sectionsEl = document.getElementById("sections");
     const groups = [];
     deck.words.forEach(w => {
