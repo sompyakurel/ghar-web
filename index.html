@@ -54,7 +54,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <link rel="stylesheet" href="ask.css?v=5">
 <link rel="stylesheet" href="friends.css?v=2">
 <link rel="stylesheet" href="unlock.css?v=4">
@@ -96,6 +96,26 @@
 <div class="wrap home">
   <div class="side-weave left" aria-hidden="true"></div>
   <div class="side-weave right" aria-hidden="true"></div>
+  <div class="topbar">
+    <a class="streak-badge" id="streak-badge" href="missions.html" title="Your day streak — tap to see today's challenge">
+      <span class="streak-label">streak</span>
+      <span class="streak-flame">🔥 <span id="streak-count">0</span></span>
+    </a>
+    <nav class="subnav">
+      <a href="#lessons">📚 Lessons</a>
+      <a href="#sentences">📝 Sentences</a>
+      <a href="#songs">🎵 Songs</a>
+      <a href="#rhymes">🎶 Rhymes</a>
+      <a href="quiz.html?menu=1">🎮 Quiz</a>
+      <a href="trace.html?pick=1">✍️ Writing</a>
+      <a href="#games">🎈 Games</a>
+      <a href="myghar.html">🏠 My Ghar</a>
+      <a href="missions.html">🎯 Missions</a>
+      <a href="leaderboard.html">🏆 Leaderboard</a>
+    </nav>
+    <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
+    <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
+  </div>
   <header>
     <h1><img class="nepal-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
     <p>Learn Nepali, have fun.</p>
@@ -111,26 +131,8 @@
       <img class="spirit-img spirit-buddha" src="assets/images/buddha.png" alt="Buddha" width="626" height="946" decoding="async">
       <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.png" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
     </div>
-    <a class="streak-badge" id="streak-badge" href="missions.html" title="Your day streak — tap to see today's challenge">
-      <span class="streak-label">streak</span>
-      <span class="streak-flame">🔥 <span id="streak-count">0</span></span>
-    </a>
     <a class="fg-chip fg-chip-top" id="friends-chip" href="leaderboard.html" hidden></a>
-    <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
-    <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
   </header>
-  <nav class="subnav">
-    <a href="#lessons">📚 Lessons</a>
-    <a href="#sentences">📝 Sentences</a>
-    <a href="#songs">🎵 Songs</a>
-    <a href="#rhymes">🎶 Rhymes</a>
-    <a href="quiz.html?menu=1">🎮 Quiz</a>
-    <a href="trace.html?pick=1">✍️ Writing</a>
-    <a href="#games">🎈 Games</a>
-    <a href="myghar.html">🏠 My Ghar</a>
-    <a href="missions.html">🎯 Missions</a>
-    <a href="leaderboard.html">🏆 Leaderboard</a>
-  </nav>
   <p class="testmode" id="testmode" hidden>🧪 Test mode — all decks unlocked. <a href="index.html?test=off">Turn off</a></p>
 
   <a class="map-banner" href="map.html" aria-label="Danfe's Map of Nepal — tap to explore!">
