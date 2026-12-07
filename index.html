@@ -57,10 +57,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
-<link rel="stylesheet" href="ask.css?v=7">
+<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=5">
-<link rel="stylesheet" href="unlock.css?v=6">
+<link rel="stylesheet" href="unlock.css?v=7">
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
 <script defer src="assets/js/bhunte-rive.js?v=3"></script>
 <style>
@@ -100,8 +100,6 @@
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
 <div class="wrap home">
-  <div class="side-weave left" aria-hidden="true"></div>
-  <div class="side-weave right" aria-hidden="true"></div>
   <div class="topbar">
     <a class="streak-badge" id="streak-badge" href="missions.html" title="Your day streak — tap to see today's challenge">
       <span class="streak-label">streak</span>
@@ -234,54 +232,60 @@
   <section class="home-section" id="quiz">
     <h2>🎮 Quiz</h2>
     <p class="section-sub">Test what you know — listen, look, and pick the right one.</p>
-    <a class="quiz-cta" href="quiz.html">
-      <span class="quiz-cta-icon">🎮</span>
-      <span><strong>Play the quiz</strong><br>5 free questions · +5 XP for a clean answer</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-    <a class="quiz-cta" href="places-quiz.html">
-      <span class="quiz-cta-icon">🗺️</span>
-      <span><strong>Places Quiz</strong><br>Free: 4 questions · Premium: 15 questions — all 27 places + the capitals!</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
+    <div class="home-cta-grid">
+      <a class="quiz-cta" href="quiz.html">
+        <span class="quiz-cta-icon">🎮</span>
+        <span><strong>Play the quiz</strong><br>5 free questions · +5 XP for a clean answer</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+      <a class="quiz-cta" href="places-quiz.html">
+        <span class="quiz-cta-icon">🗺️</span>
+        <span><strong>Places Quiz</strong><br>Free: 4 questions · Premium: 15 questions — all 27 places + the capitals!</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+    </div>
   </section>
   <section class="home-section" id="writing">
     <h2>✍️ Writing</h2>
     <p class="section-sub">Practice writing the Nepali alphabet — trace each letter dot by dot. Finish a section to earn a Mystery Box.</p>
-    <a class="quiz-cta" href="trace.html">
-      <span class="quiz-cta-icon">✍️</span>
-      <span><strong>Trace the letters</strong><br>Alphabets, My Name, Numbers, Fruits, Body Parts, Animals</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
+    <div class="home-cta-grid">
+      <a class="quiz-cta" href="trace.html">
+        <span class="quiz-cta-icon">✍️</span>
+        <span><strong>Trace the letters</strong><br>Alphabets, My Name, Numbers, Fruits, Body Parts, Animals</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+    </div>
   </section>
   <section class="home-section" id="games">
     <h2>🎈 Games</h2>
     <p class="section-sub">Play in Nepali — every pop earns XP.</p>
-    <a class="quiz-cta" href="balloon-pop.html">
-      <span class="quiz-cta-icon">🎈</span>
-      <span><strong>Balloon Pop</strong><br>All levels · hear the word, pop its balloon! · 60s rounds · +2 XP a pop</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-    <a class="quiz-cta" href="bagh-chal.html">
-      <span class="quiz-cta-icon">🐯</span>
-      <span><strong>Bagh-Chal</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · trap the tigers with your goats! · Win +10 XP</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-    <a class="quiz-cta" href="chess.html">
-      <span class="quiz-cta-icon">♟️</span>
-      <span><strong>Chess</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · 2 players or vs the computer! · Win +10 XP</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-    <a class="quiz-cta" href="memory-match.html">
-      <span class="quiz-cta-icon">🧠</span>
-      <span><strong>Memory Match</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · match each picture to its Nepali word! · Win +10 XP</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-    <a class="quiz-cta" href="word-scramble.html">
-      <span class="quiz-cta-icon">🔤</span>
-      <span><strong>Word Scramble</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · unscramble the letters to spell the word! · +5 XP a word</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
+    <div class="home-cta-grid">
+      <a class="quiz-cta" href="balloon-pop.html">
+        <span class="quiz-cta-icon">🎈</span>
+        <span><strong>Balloon Pop</strong><br>All levels · hear the word, pop its balloon! · 60s rounds · +2 XP a pop</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+      <a class="quiz-cta" href="bagh-chal.html">
+        <span class="quiz-cta-icon">🐯</span>
+        <span><strong>Bagh-Chal</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · trap the tigers with your goats! · Win +10 XP</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+      <a class="quiz-cta" href="chess.html">
+        <span class="quiz-cta-icon">♟️</span>
+        <span><strong>Chess</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · 2 players or vs the computer! · Win +10 XP</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+      <a class="quiz-cta" href="memory-match.html">
+        <span class="quiz-cta-icon">🧠</span>
+        <span><strong>Memory Match</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · match each picture to its Nepali word! · Win +10 XP</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+      <a class="quiz-cta" href="word-scramble.html">
+        <span class="quiz-cta-icon">🔤</span>
+        <span><strong>Word Scramble</strong> <span class="badge locked" data-game-lock>🔒 Premium</span><br>All levels · unscramble the letters to spell the word! · +5 XP a word</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+    </div>
   </section>
   <section class="home-section" id="myghar">
     <h2>🏠 My Ghar</h2>
@@ -291,27 +295,32 @@
         <h3>🏠 My Ghar</h3>
         <p>Visit Bhunte, arrange your room, watch him grow</p>
       </a>
-<a class="deck-card" href="shop.html"><div class="deck-cover">🛍️</div><div class="deck-title">Shop</div><div class="deck-meta">Buy things for your room with XP</div></a>
+      <a class="home-media-card home-link" href="shop.html">
+        <h3>🛍️ Shop</h3>
+        <p>Buy things for your room with XP</p>
+      </a>
     </div>
   </section>
-  <section class="home-section" id="missions">
-    <h2>🎯 Missions</h2>
-    <p class="section-sub">Do Nepali in real life — then prove it.</p>
-    <a class="quiz-cta" href="missions.html">
-      <span class="quiz-cta-icon">🎯</span>
-      <span><strong>Missions</strong><br>10 missions · +10 XP, or +25 XP proved</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-  </section>
-  <section class="home-section" id="leaderboard">
-    <h2>🏆 Leaderboard</h2>
-    <p class="section-sub">Family groups — see who's ahead.</p>
-    <a class="quiz-cta" href="leaderboard.html">
-      <span class="quiz-cta-icon">🏆</span>
-      <span><strong>Leaderboard</strong><br>Make a group, invite family, climb the board</span>
-      <span class="quiz-cta-arrow">→</span>
-    </a>
-  </section>
+  <div class="home-duo">
+    <section class="home-section" id="missions">
+      <h2>🎯 Missions</h2>
+      <p class="section-sub">Do Nepali in real life — then prove it.</p>
+      <a class="quiz-cta" href="missions.html">
+        <span class="quiz-cta-icon">🎯</span>
+        <span><strong>Missions</strong><br>10 missions · +10 XP, or +25 XP proved</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+    </section>
+    <section class="home-section" id="leaderboard">
+      <h2>🏆 Leaderboard</h2>
+      <p class="section-sub">Family groups — see who's ahead.</p>
+      <a class="quiz-cta" href="leaderboard.html">
+        <span class="quiz-cta-icon">🏆</span>
+        <span><strong>Leaderboard</strong><br>Make a group, invite family, climb the board</span>
+        <span class="quiz-cta-arrow">→</span>
+      </a>
+    </section>
+  </div>
 </div>
 <div id="toast"></div>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 <style>
   /* All-missions celebration: Bhunte earned. Shows once. */
   #dog-celebration { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 60; display: flex; align-items: center; justify-content: center; }
@@ -361,7 +361,7 @@ function renderDaily() {
   if (!premiumOpen()) {
     const n = GharStreak.count();
     document.getElementById("streak-badge").textContent = `🔥 ${n} day${n === 1 ? "" : "s"}`;
-    document.getElementById("daily-title").textContent = "🔒 Streak Challenge";
+    document.getElementById("daily-title").textContent = "🔒 Premium Daily Challenge";
     document.getElementById("daily-prompt").textContent = "The daily Streak Challenge unlocks with Ghar Premium.";
     const actions = document.getElementById("daily-actions");
     actions.innerHTML = "";
