@@ -847,3 +847,11 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
    same 5-color sequence. Height matches the old 30px flags. */
 .prayer-bunting { height: 30px; background: repeating-linear-gradient(90deg, #1e88e5 0 20px, #fdfdfd 20px 40px, #e53935 40px 60px, #43a047 60px 80px, #fdd835 80px 100px); }
 .prayer-side { background: repeating-linear-gradient(180deg, #1e88e5 0 30px, #fdfdfd 30px 60px, #e53935 60px 90px, #43a047 90px 120px, #fdd835 120px 150px); }
+
+/* "Continue where you left off" card (home page, above the deck path). */
+.continue-card { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; background: linear-gradient(135deg, #fff8e1, #ffecb3); border: 2px solid #d4a017; border-radius: 14px; padding: 14px 18px; margin: 0 0 18px; text-decoration: none; color: #4e342e; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.continue-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+.continue-label { font-weight: 800; color: #6b4e00; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.continue-title { font-weight: 800; font-size: 18px; }
+.continue-meta { color: #6b5d4f; font-size: 14px; }
+.continue-arrow { margin-left: auto; font-size: 22px; font-weight: 800; color: #2e7d32; }
