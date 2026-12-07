@@ -54,7 +54,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 <link rel="stylesheet" href="ask.css?v=5">
 <link rel="stylesheet" href="friends.css?v=2">
 <link rel="stylesheet" href="unlock.css?v=4">
@@ -477,6 +477,83 @@ function toggleHomeAudio(url, btn) {
   homePlayingBtn = btn;
   homePlayer.onended = () => { btn.textContent = "▶️ Play"; homePlayingBtn = null; };
 }
+// Locked-deck preview: tap a locked deck and hear the first 3 words free
+// before the paywall, instead of just a toast. The home page only loads
+// the light decks-index, so the real words live in nepal-v1.json — fetch
+// the full pack once (cached) on the first preview tap.
+let fullPackPromise = null;
+function loadFullPack() {
+  if (!fullPackPromise) {
+    fullPackPromise = fetch("data/nepal-v1.json?v=6").then(r => { if (!r.ok) throw new Error("load failed"); return r.json(); });
+  }
+  return fullPackPromise;
+}
+let previewOverlay = null;
+function previewKey(e) { if (e.key === "Escape") closeDeckPreview(); }
+function closeDeckPreview() {
+  if (previewOverlay) { previewOverlay.remove(); previewOverlay = null; }
+  homePlayer.pause();
+  document.removeEventListener("keydown", previewKey);
+}
+function showDeckPreview(deck) {
+  closeDeckPreview();
+  const wrap = document.createElement("div");
+  wrap.innerHTML =
+    '<div class="preview-overlay" role="dialog" aria-modal="true" aria-label="Preview ' + esc(deck.title) + '">' +
+      '<div class="preview-card">' +
+        '<button class="preview-x" type="button" aria-label="Close">✕</button>' +
+        '<p class="preview-lock">🔒 Premium deck</p>' +
+        '<h2 class="preview-title">' + esc(deck.title) + '</h2>' +
+        '<p class="preview-sub">Hear the first 3 words free — unlock to hear them all.</p>' +
+        '<div class="preview-words"><p class="preview-loading">Loading a taste…</p></div>' +
+        '<button class="preview-unlock" type="button">🔓 Unlock everything — $7.99 one time</button>' +
+        '<button class="preview-later" type="button">Not now</button>' +
+      '</div>' +
+    '</div>';
+  previewOverlay = wrap.firstElementChild;
+  previewOverlay.addEventListener("click", (e) => { if (e.target === previewOverlay) closeDeckPreview(); });
+  previewOverlay.querySelector(".preview-x").addEventListener("click", closeDeckPreview);
+  previewOverlay.querySelector(".preview-later").addEventListener("click", closeDeckPreview);
+  previewOverlay.querySelector(".preview-unlock").addEventListener("click", () => { closeDeckPreview(); GharUnlock.show(); });
+  document.addEventListener("keydown", previewKey);
+  document.body.appendChild(previewOverlay);
+  loadFullPack().then(pack => {
+    if (!previewOverlay) return;
+    const full = pack.decks.find(d => d.id === deck.id);
+    const words = (full ? full.words : []).filter(w => w.has_audio && w.audio_url).slice(0, 3);
+    const list = previewOverlay.querySelector(".preview-words");
+    if (!words.length) {
+      list.innerHTML = '<p class="preview-loading">No audio preview for this deck yet.</p>';
+      return;
+    }
+    list.innerHTML = words.map(w =>
+      '<div class="preview-word">' +
+        '<span class="preview-deva">' + esc(w.devanagari || w.romanized || "") + '</span>' +
+        '<span class="preview-meta"><strong>' + esc(w.romanized || "") + '</strong> — ' + esc(w.english || "") + '</span>' +
+        '<button class="preview-play" type="button" data-audio="' + esc(asset(w.audio_url)) + '" aria-label="Hear ' + esc(w.romanized || w.devanagari || "") + '">🔊</button>' +
+      '</div>'
+    ).join("");
+    list.querySelectorAll(".preview-play").forEach(btn => {
+      btn.addEventListener("click", () => {
+        homePlayer.pause();
+        homePlayer.src = btn.getAttribute("data-audio");
+        homePlayer.play().catch(() => {});
+      });
+    });
+    // Hear the first word right away — the tap that opened this was the
+    // user's ask to hear it.
+    const first = list.querySelector(".preview-play");
+    if (first) {
+      homePlayer.pause();
+      homePlayer.src = first.getAttribute("data-audio");
+      homePlayer.play().catch(() => {});
+    }
+  }).catch(() => {
+    if (!previewOverlay) return;
+    const list = previewOverlay.querySelector(".preview-words");
+    if (list) list.innerHTML = '<p class="preview-loading">Couldn\'t load the preview — check your connection and try again.</p>';
+  });
+}
 // Safe heard-list read: a single corrupted localStorage entry used to
 // throw inside JSON.parse and kill the whole lessons render (showing
 // "Couldn't load the lessons" even though the lessons file was fine).
@@ -648,7 +725,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
         ? `<img class="path-guide ${side === "left" ? "right" : "left"}" src="assets/images/bhunte.svg" alt="Bhunte waits here">`
         : `<span></span>`;
       row.innerHTML = side === "left" ? card + stone + guide : guide + stone + card;
-      if (!st.open) row.addEventListener("click", e => { e.preventDefault(); toast("🔒 This deck unlocks with Ghar Premium", 4000); });
+      if (!st.open) row.addEventListener("click", e => { e.preventDefault(); showDeckPreview(deck); });
       path.appendChild(row);
       side = side === "left" ? "right" : "left";
     });

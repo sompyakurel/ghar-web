@@ -874,3 +874,19 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
    ~95px when the nav wraps below 900px). Push it below the bar here. */
 .home .fg-chip-top { top: 88px; }
 @media (max-width: 900px) { .home .fg-chip-top { top: 140px; } }
+
+/* Locked-deck preview: hear the first 3 words before the paywall. */
+.preview-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.preview-card { position: relative; background: #fff; border-radius: 20px; max-width: 480px; width: 100%; padding: 28px 24px 24px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+.preview-x { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 20px; cursor: pointer; color: #666; }
+.preview-lock { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #9e291f; }
+.preview-title { margin: 0 0 6px; font-size: 24px; }
+.preview-sub { margin: 0 0 16px; color: #555; font-size: 15px; }
+.preview-words { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; text-align: left; }
+.preview-word { display: flex; align-items: center; gap: 12px; background: #fff8ee; border: 1px solid #f0e8dc; border-radius: 12px; padding: 10px 14px; }
+.preview-deva { font-size: 26px; font-weight: 700; min-width: 48px; text-align: center; }
+.preview-meta { flex: 1; font-size: 14px; color: #444; }
+.preview-play { border: none; background: #2e7d32; color: #fff; font-size: 18px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; flex: none; }
+.preview-loading { color: #666; text-align: center; margin: 0; }
+.preview-unlock { display: block; width: 100%; border: none; background: #2e7d32; color: #fff; font-size: 16px; font-weight: 700; padding: 13px; border-radius: 999px; cursor: pointer; }
+.preview-later { border: none; background: none; color: #666; font-size: 14px; margin-top: 10px; cursor: pointer; }
