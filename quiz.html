@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 <link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=2">
 </head>
@@ -235,7 +235,10 @@ function buildSections() {
     { tier: "teen", title: "Lyrics", icon: "🎵", words: wordsFor("lyrics"), mode: "listen" },
   ].filter(s => s.words.length > 0);
 }
-function freeLeft() { return TEST ? "unlimited" : `${FREE_LIMIT - freeUsed} of ${FREE_LIMIT} free left`; }
+function freeLeft() {
+  if (TEST || (window.GharAuth && GharAuth.isUnlocked && GharAuth.isUnlocked())) return "unlimited";
+  return `${Math.max(0, FREE_LIMIT - freeUsed)} of ${FREE_LIMIT} free left`;
+}
 function showMenu() {
   section = null;
   const content = document.getElementById("content");

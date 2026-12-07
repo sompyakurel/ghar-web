@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 <link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=5">
 <link rel="stylesheet" href="unlock.css?v=7">
@@ -117,8 +117,10 @@
       <a href="missions.html">🎯 Missions</a>
       <a href="leaderboard.html">🏆 Leaderboard</a>
     </nav>
-    <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
-    <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
+    <div class="topbar-actions">
+      <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
+      <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
+    </div>
   </div>
   <main>
   <header>
@@ -154,7 +156,7 @@
     <img class="map-banner-danfe" src="assets/images/danfe/danfe_glide.webp" alt="Danfe flying" width="800" height="800" decoding="async" loading="lazy">
     <span class="map-banner-text">
       <span class="map-banner-title">🗺️ Fly across Nepal with Danfe!</span>
-      <span class="map-banner-sub">Tap a pin, hear the place, earn +5 XP. Kathmandu &amp; Pokhara are FREE!</span>
+      <span class="map-banner-sub" id="map-banner-sub">Tap a pin, hear the place, earn +5 XP. Kathmandu &amp; Pokhara are FREE!</span>
     </span>
     <span class="map-banner-cta">Explore the map →</span>
     <span class="map-banner-arrow" aria-hidden="true">👇</span>
@@ -235,12 +237,12 @@
     <div class="home-cta-grid">
       <a class="quiz-cta" href="quiz.html">
         <span class="quiz-cta-icon">🎮</span>
-        <span><strong>Play the quiz</strong><br>5 free questions · +5 XP for a clean answer</span>
+        <span><strong>Play the quiz</strong><br><span id="quiz-cta-sub">5 free questions · +5 XP for a clean answer</span></span>
         <span class="quiz-cta-arrow">→</span>
       </a>
       <a class="quiz-cta" href="places-quiz.html">
         <span class="quiz-cta-icon">🗺️</span>
-        <span><strong>Places Quiz</strong><br>Free: 4 questions · Premium: 15 questions — all 27 places + the capitals!</span>
+        <span><strong>Places Quiz</strong><br><span id="places-quiz-cta-sub">Free: 4 questions · Premium: 15 questions — all 27 places + the capitals!</span></span>
         <span class="quiz-cta-arrow">→</span>
       </a>
     </div>
@@ -424,6 +426,12 @@ function applyUnlockUI() {
   document.getElementById("rhymes-lock").hidden = true;
   document.getElementById("songs-list").hidden = false;
   document.getElementById("rhymes-list").hidden = false;
+  const qs = document.getElementById("quiz-cta-sub");
+  if (qs) qs.textContent = "Unlimited questions · +5 XP for a clean answer";
+  const pqs = document.getElementById("places-quiz-cta-sub");
+  if (pqs) pqs.textContent = "15 questions per run — all 27 places + the capitals!";
+  const mbs = document.getElementById("map-banner-sub");
+  if (mbs) mbs.textContent = "Tap a pin, hear the place, earn +5 XP across all 27 places!";
   loadHomeMedia();
 }
 applyUnlockUI();
