@@ -690,16 +690,22 @@ window.GharStreak = GharStreak;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
+  var moStarted = false;
   function arm() {
     document.querySelectorAll(".home-section, .path-row, .card").forEach(function (el) {
       if (!el.classList.contains("reveal")) { el.classList.add("reveal"); io.observe(el); }
     });
+    if (!moStarted && "MutationObserver" in window && document.body) {
+      moStarted = true;
+      var mo = new MutationObserver(function () { arm(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
   else arm();
-  // Re-arm after dynamic renders (decks list, etc.).
-  if ("MutationObserver" in window) {
-    var mo = new MutationObserver(function () { arm(); });
-    mo.observe(document.body, { childList: true, subtree: true });
-  }
-})(); 
+})();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  });
+} 

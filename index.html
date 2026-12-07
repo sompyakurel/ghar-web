@@ -57,39 +57,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
-<link rel="stylesheet" href="ask.css?v=6">
-<link rel="stylesheet" href="friends.css?v=4">
-<link rel="stylesheet" href="unlock.css?v=5">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="ask.css?v=7">
+<link rel="stylesheet" href="friends.css?v=5">
+<link rel="stylesheet" href="unlock.css?v=6">
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=2"></script>
+<script defer src="assets/js/bhunte-rive.js?v=3"></script>
 <style>
   /* First-visit tour: Bhunte shows new families where the basics are. */
   #tour-dim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 60; }
   #tour-dim[hidden], #tour-card[hidden], #tour-welcome[hidden] { display: none; }
   .tour-highlight { outline: 4px solid #f9a825 !important; outline-offset: 4px; border-radius: 12px; box-shadow: 0 0 24px rgba(249,168,37,.55); z-index: 61 !important; pointer-events: none; }
-  #tour-card { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.35); padding: 16px 18px; z-index: 62; }
+  #tour-card { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); background: #fff; border: 1px solid #eadfce; border-radius: 20px; box-shadow: 0 12px 36px rgba(38,34,31,.28); padding: 18px 20px; z-index: 62; }
   #tour-card .tour-top { display: flex; gap: 12px; align-items: flex-start; }
   #tour-bhunte { width: 64px; height: 64px; flex-shrink: 0; border-radius: 12px; background: #fff3e0; }
   #tour-en { font-size: 18px; font-weight: 700; margin: 0 0 4px; color: #26221f; }
   #tour-ne { font-size: 16px; margin: 0 0 2px; color: #4a3f35; }
   #tour-roman { font-size: 13px; color: #6b5d4f; margin: 0; font-style: italic; }
   #tour-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  #tour-controls button { font-size: 15px; padding: 8px 16px; border: none; border-radius: 999px; cursor: pointer; background: #e3a04b; color: #fff; font-weight: 700; }
-  #tour-controls button:hover { background: #d18f3c; }
-  #tour-controls #tour-back, #tour-controls #tour-skip { background: #f0e8dc; color: #4a3f35; }
+  #tour-controls button { font-size: 15px; padding: 9px 18px; border: none; border-radius: 999px; cursor: pointer; background: #b85100; color: #fff; font-weight: 800; }
+  #tour-controls button:hover { background: #9c4300; }
+  #tour-controls #tour-back, #tour-controls #tour-skip { background: #f0e8dc; color: #3c3228; }
   #tour-controls #tour-back:hover, #tour-controls #tour-skip:hover { background: #e5dcc9; }
-  #tour-step { font-size: 13px; color: #6b5d4f; margin-left: auto; }
-  #tour-welcome { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)); background: #fff; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.4); padding: 24px; text-align: center; z-index: 62; }
+  #tour-step { font-size: 13px; color: #5c5045; margin-left: auto; }
+  #tour-welcome { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; border: 1px solid #eadfce; width: min(420px, calc(100vw - 32px)); max-width: none; background: #fff; border-radius: 24px; box-shadow: 0 16px 44px rgba(38,34,31,.34); padding: 26px 24px; text-align: center; z-index: 62; }
+  #tour-welcome::backdrop { background: rgba(0,0,0,.5); }
+  #tour-welcome:not([open]) { display: none; }
   #tour-welcome img { width: 110px; height: 110px; border-radius: 16px; background: #fff3e0; }
   #tour-welcome h2 { margin: 12px 0 6px; font-size: 24px; }
   #tour-welcome p { margin: 0 0 16px; color: #4a3f35; font-size: 16px; line-height: 1.5; }
-  #tour-welcome button { font-size: 16px; padding: 10px 22px; border: none; border-radius: 999px; cursor: pointer; font-weight: 700; margin: 0 4px; }
-  #tour-start { background: #e3a04b; color: #fff; }
-  #tour-start:hover { background: #d18f3c; }
-  #tour-dismiss { background: #f0e8dc; color: #4a3f35; }
-  .motivation-tour { font-size: 13px; margin: 8px 0 0; }
-  .motivation-tour a { color: #b87700; font-weight: 700; text-decoration: none; }
+  #tour-welcome button { font-size: 16px; padding: 11px 22px; border: none; border-radius: 999px; cursor: pointer; font-weight: 800; margin: 4px; }
+  #tour-start { background: #b85100; color: #fff; }
+  #tour-start:hover { background: #9c4300; }
+  #tour-dismiss { background: #f0e8dc; color: #3c3228; }
+  .motivation-tour { font-size: 13.5px; margin: 10px 0 0; }
+  .motivation-tour a { color: #8c5600; font-weight: 800; text-decoration: none; }
+  .motivation-tour a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -119,7 +122,9 @@
     <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
     <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
   </div>
+  <main>
   <header>
+    <a class="fg-chip fg-chip-top" id="friends-chip" href="leaderboard.html" hidden></a>
     <h1><img class="nepal-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" fetchpriority="high">🏠 Ghar</h1>
     <p>Learn Nepali, have fun.</p>
     <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
@@ -143,7 +148,6 @@
       <img class="spirit-img spirit-buddha" src="assets/images/buddha.webp" alt="Buddha" width="626" height="946" decoding="async">
       <img class="spirit-img spirit-flag" src="assets/images/nepal-flag.webp" alt="Flag of Nepal" width="648" height="1278" decoding="async" loading="lazy">
     </div>
-    <a class="fg-chip fg-chip-top" id="friends-chip" href="leaderboard.html" hidden></a>
   </header>
   <p class="testmode" id="testmode" hidden>🧪 Test mode — all decks unlocked. <a href="index.html?test=off">Turn off</a></p>
 
@@ -311,7 +315,7 @@
 </div>
 <div id="toast"></div>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script src="ask.js?v=7"></script>
 <script src="friends.js?v=7"></script>
 <script src="unlock.js?v=3"></script>
@@ -432,13 +436,19 @@ const bhuntePlayer = new Audio();
 let bhunteLine = "assets/audio/bhunte/bhunte_hello.m4a";
 function hideGuidePill() { const p = document.getElementById("guide-pill"); if (p) p.hidden = true; }
 const bhunteDog = document.getElementById("bhunte-dog");
-bhunteDog.addEventListener("click", () => {
+bhunteDog.setAttribute("role", "button");
+bhunteDog.setAttribute("tabindex", "0");
+function tapBhunteDog() {
   bhunteDog.classList.remove("bounce");
   void bhunteDog.offsetWidth;
   bhunteDog.classList.add("bounce");
   bhuntePlayer.pause();
   bhuntePlayer.src = bhunteLine;
   bhuntePlayer.play().then(hideGuidePill).catch(() => {});
+}
+bhunteDog.addEventListener("click", tapBhunteDog);
+bhunteDog.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapBhunteDog(); }
 });
 // Live Rive Bhunte: when assets/rive/bhunte.riv is published, the canvas
 // replaces the static picture (Idle loop, Pet on tap, Celebrate on a deck
@@ -481,12 +491,18 @@ document.querySelectorAll(".spirit-img").forEach(img => {
   const key = img.classList.contains("spirit-danfe") ? "danfe" : img.classList.contains("spirit-buddha") ? "buddha" : img.classList.contains("spirit-flag") ? "flag" : null;
   if (!key) return;
   img.style.cursor = "pointer";
-  img.addEventListener("click", () => {
+  img.setAttribute("role", "button");
+  img.setAttribute("tabindex", "0");
+  const playFact = () => {
     const fact = spiritFacts[key];
     toast(fact.text, 4000);
     homePlayer.pause();
     homePlayer.src = fact.audio;
     homePlayer.play().catch(() => {});
+  };
+  img.addEventListener("click", playFact);
+  img.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playFact(); }
   });
 });
 let homePlayingBtn = null;
@@ -763,7 +779,8 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       }
       const st = states[idx];
       const isCurrent = idx === currentIdx;
-      const row = document.createElement(st.open ? "a" : "div");
+      const row = document.createElement(st.open ? "a" : "button");
+      if (!st.open) row.type = "button";
       row.className = "path-row" + (st.done ? " done" : isCurrent ? " current" : "") + (st.open ? "" : " locked");
       row.setAttribute("data-deck", deck.id);
       if (st.open) row.href = `deck.html?deck=${deck.id}`;
@@ -892,7 +909,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
      Nepali voice (Som's clone) + English text. Shows once, on first load
      for a brand-new visitor (no XP yet); "Take the tour" replays it. -->
 <div id="tour-dim" hidden></div>
-<div id="tour-card" hidden>
+<div id="tour-card" role="dialog" aria-label="Ghar tour" hidden>
   <div class="tour-top">
     <img id="tour-bhunte" src="assets/images/bhunte.svg" alt="Bhunte">
     <div>
@@ -909,13 +926,13 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     <button type="button" id="tour-skip">Skip tour</button>
   </div>
 </div>
-<div id="tour-welcome" hidden>
+<dialog id="tour-welcome" aria-labelledby="tour-welcome-title">
   <img src="assets/images/bhunte.svg" alt="Bhunte">
-  <h2>Namaste! I'm Bhunte 👋</h2>
+  <h2 id="tour-welcome-title">Namaste! I'm Bhunte 👋</h2>
   <p>New to Ghar? Let me show you around — where to learn, play, and find your room. It takes about a minute, and I'll talk you through it in Nepali.</p>
   <button type="button" id="tour-start">▶️ Take the tour</button>
   <button type="button" id="tour-dismiss">No thanks</button>
-</div>
+</dialog>
 <script>
 (function () {
   var DONE_KEY = "ghar.tour.done";
@@ -963,9 +980,23 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   var audio = new Audio();
   var currentTarget = null;
   var savedPos = "", savedZ = "";
+  var tourTrigger = null;
   function $(id) { return document.getElementById(id); }
   function show(el) { if (el) el.hidden = false; }
   function hide(el) { if (el) el.hidden = true; }
+  function openWelcome() {
+    var w = $("tour-welcome");
+    if (!w) return;
+    tourTrigger = document.activeElement;
+    if (w.showModal) { if (!w.open) w.showModal(); }
+    else w.hidden = false;
+  }
+  function closeWelcome() {
+    var w = $("tour-welcome");
+    if (!w) return;
+    if (w.close && w.open) w.close();
+    else w.hidden = true;
+  }
   function clearHighlight() {
     if (!currentTarget) return;
     currentTarget.classList.remove("tour-highlight");
@@ -1002,18 +1033,40 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     $("tour-next").textContent = (i === STEPS.length - 1) ? "Finish ✓" : "Next →";
     highlight(s.target);
     playStep(i);
+    $("tour-next").focus();
+  }
+  function onTourKey(e) {
+    var card = $("tour-card");
+    if (!card || card.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); endTour(); return; }
+    if (e.key === "Tab") {
+      var btns = Array.prototype.slice.call(card.querySelectorAll("button:not([hidden])"));
+      if (!btns.length) return;
+      var first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!card.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
   }
   function endTour() {
     audio.pause();
     clearHighlight();
-    hide($("tour-dim")); hide($("tour-card")); hide($("tour-welcome"));
+    hide($("tour-dim")); hide($("tour-card")); closeWelcome();
+    document.removeEventListener("keydown", onTourKey);
     try { localStorage.setItem(DONE_KEY, "1"); } catch (e) {}
+    if (tourTrigger && tourTrigger.focus) tourTrigger.focus();
+    tourTrigger = null;
   }
   function startTour() {
-    hide($("tour-welcome"));
+    closeWelcome();
     show($("tour-dim")); show($("tour-card"));
+    document.addEventListener("keydown", onTourKey);
     renderStep(0);
   }
+  $("tour-welcome").addEventListener("cancel", function (e) {
+    e.preventDefault();
+    endTour();
+  });
   $("tour-start").addEventListener("click", startTour);
   $("tour-dismiss").addEventListener("click", endTour);
   $("tour-skip").addEventListener("click", endTour);
@@ -1031,7 +1084,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   if (replay) replay.addEventListener("click", function (e) {
     e.preventDefault();
     try { localStorage.removeItem(DONE_KEY); } catch (err) {}
-    show($("tour-dim")); show($("tour-welcome"));
+    openWelcome();
   });
   // First load only, for a brand-new visitor (no XP yet) who hasn't seen
   // it. Returning families with progress never get the popup.
@@ -1041,7 +1094,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10) || 0;
   } catch (e) {}
   if (!done && xp === 0) {
-    setTimeout(function () { show($("tour-dim")); show($("tour-welcome")); }, 700);
+    setTimeout(openWelcome, 700);
   }
 })();
 
@@ -1064,16 +1117,16 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
 })(); 
 </script>
 <style>
-.guide-pill { margin-top: 8px; background: #fb8c00; color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
-.guide-pill:hover { background: #f57c00; }
+.guide-pill { margin-top: 8px; background: #b85100; color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.guide-pill:hover { background: #9c4300; }
 .guide-pill[hidden] { display: none; }
 </style>
 <style>
-.site-footer { text-align: center; padding: 28px 16px 36px; margin-top: 40px; border-top: 1px solid #e5e0d8; color: #666; font-size: 14px; }
+.site-footer { text-align: center; padding: 28px 16px 36px; margin-top: 40px; border-top: 1px solid #e5e0d8; color: #5c5045; font-size: 14px; }
 .site-footer p { margin: 4px 0; }
-.site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
+.site-footer a { color: #2e7d32; font-weight: 700; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <section class="home-section" id="parents">
     <h2>👨‍👩‍👧 For parents</h2>
@@ -1091,6 +1144,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     </div>
     <p class="parents-note">Made by a Nepali family in Ohio, for families like yours. 🇳🇵</p>
   </section>
+  </main>
 
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>

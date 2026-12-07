@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <link rel="stylesheet" href="friends.css?v=2">
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
 <div id="fg-duel"></div>
   <p><a href="index.html#games">← Back to Games</a></p>
   <h1>Balloon Pop 🎈</h1>
@@ -77,9 +77,9 @@
       <button class="quiz-next" id="done-btn">Done</button>
     </p>
   </div>
-</div>
+</main>
 
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script src="friends.js?v=7"></script>
 <script>
 function asset(u) {
@@ -221,12 +221,18 @@ function fanfare() {
 function rand(a, b) { return a + Math.random() * (b - a); }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+function balloonYpx(yFrac) {
+  const h = field.clientHeight || 520;
+  return (yFrac * h - 60).toFixed(1) + "px";
+}
 function balloonEl(b) {
-  const el = document.createElement("div");
+  const el = document.createElement("button");
+  el.type = "button";
   el.className = "balloon";
   el.style.background = b.color;
   el.style.left = (b.x * 100) + "%";
-  el.style.top = (b.y * 100) + "%";
+  el.style.setProperty("--by-px", balloonYpx(b.y));
+  el.setAttribute("aria-label", b.word.devanagari || b.word.romanized || "Balloon");
   const img = b.word.image
     ? `<img class="balloon-pic" src="${asset(b.word.image)}" alt="">`
     : "";
@@ -264,6 +270,7 @@ function ensureTargetVisible() {
 }
 function renderBalloonWord(b) {
   // Re-render one balloon's picture + word after its word was re-planted.
+  b.el.setAttribute("aria-label", b.word.devanagari || b.word.romanized || "Balloon");
   const img = b.word.image
     ? `<img class="balloon-pic" src="${asset(b.word.image)}" alt="">`
     : "";
@@ -340,9 +347,10 @@ function tick(ts) {
   if (phase !== "playing") return;
   const dt = Math.min(0.05, (ts - lastTick) / 1000 || 0.1);
   lastTick = ts;
+  const h = field.clientHeight || 520;
   balloons.forEach(b => {
     b.y -= b.speed * dt;
-    b.el.style.top = (b.y * 100) + "%";
+    b.el.style.setProperty("--by-px", (b.y * h - 60).toFixed(1) + "px");
   });
   balloons.filter(b => b.y < -0.25).forEach(removeBalloon);
   while (balloons.length < 4) spawnBalloon(false);
@@ -445,7 +453,7 @@ GharAuth.pull().catch(() => {}).then(() => (GharAuth.refreshUnlock ? GharAuth.re
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>
@@ -548,21 +556,24 @@ GharAuth.pull().catch(() => {}).then(() => (GharAuth.refreshUnlock ? GharAuth.re
             .catch(function () { end(g, won, opp); });
         }, 800);
       }
+      var fh = field.clientHeight || 520;
       round.choices.forEach(function (wid, i) {
         var w = byId[wid] || {};
-        var el = document.createElement("div");
+        var el = document.createElement("button");
+        el.type = "button";
         el.className = "balloon";
         el.style.background = COLORS[i % COLORS.length];
         el.style.left = (6 + i * 18) + "%";
-        el.style.top = "100%";
-        el.style.transition = "top " + (6.5 + (i % 3)) + "s linear";
+        el.style.setProperty("--by-px", (fh + 60) + "px");
+        el.style.transition = "transform " + (6.5 + (i % 3)) + "s linear";
+        el.setAttribute("aria-label", w.devanagari || w.romanized || "Balloon");
         var img = w.image ? '<img class="balloon-pic" src="' + GF.esc(fgAsset(w.image)) + '" alt="">' : "";
         el.innerHTML = img + '<span class="balloon-word">' + GF.esc(w.devanagari || "") + '</span>' +
           '<span class="balloon-knot" style="border-top-color:' + COLORS[i % COLORS.length] + '"></span><span class="balloon-string"></span>';
         el.addEventListener("click", function () { decide(wid === round.word); });
         field.appendChild(el);
         requestAnimationFrame(function () {
-          requestAnimationFrame(function () { el.style.top = "-25%"; });
+          requestAnimationFrame(function () { el.style.setProperty("--by-px", "-180px"); });
         });
       });
       roundTimer = setTimeout(function () { decide(false); }, 9600);

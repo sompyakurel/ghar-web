@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <link rel="stylesheet" href="friends.css?v=2">
 <style>
 body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
@@ -50,7 +50,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 .mm-toggles button:hover { background: #f5f5f5; }
 .mm-toggles button.off { opacity: .55; }
 #mm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 640px; margin: 14px auto; }
-.card { aspect-ratio: 1; perspective: 600px; cursor: pointer; }
+.card { aspect-ratio: 1; perspective: 600px; cursor: pointer; border: none; background: none; padding: 0; font: inherit; color: inherit; width: 100%; display: block; }
 .card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s; }
 .card.flipped .card-inner { transform: rotateY(180deg); }
 .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.16); }
@@ -85,9 +85,8 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
 <div id="fg-duel"></div>
-<div class="wrap">
+<main class="wrap">
   <p><a href="index.html#games">← Back to Games</a></p>
   <div class="mm-wrap">
     <h1><span class="brain">🧠</span> Memory Match</h1>
@@ -123,7 +122,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <div id="mm-win" hidden>
   <div class="win-box">
@@ -139,7 +138,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 </div>
 <div id="toast"></div>
 
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script src="friends.js?v=7"></script>
 <script>
 (function () {
@@ -369,8 +368,10 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
     cards = shuffle(cards);
     gridEl.innerHTML = '';
     cards.forEach(function (c, idx) {
-      var card = document.createElement('div');
+      var card = document.createElement('button');
+      card.type = 'button';
       card.className = 'card';
+      card.setAttribute('aria-label', c.kind === 'pic' ? 'Picture card' : 'Nepali word card');
       card.dataset.idx = idx;
       var inner = document.createElement('div');
       inner.className = 'card-inner';
@@ -647,7 +648,7 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>
@@ -723,8 +724,10 @@ body { background: linear-gradient(180deg, #fff8ee 0%, #f6e8d5 100%); }
     var grid = document.getElementById("mm-grid");
     var first = null, lock = false, moves = 0, pairs = 0, startT = performance.now();
     cards.forEach(function (c) {
-      var card = document.createElement("div");
+      var card = document.createElement("button");
+      card.type = "button";
       card.className = "card";
+      card.setAttribute("aria-label", c.kind === "pic" ? "Picture card" : "Nepali word card");
       var front = c.kind === "pic"
         ? '<img src="' + GF.esc(fgAsset(c.word.image)) + '" alt="">'
         : '<div class="w-dev">' + GF.esc(c.word.devanagari || "") + '</div><div class="w-rom">' + GF.esc(c.word.romanized || "") + '</div>';

@@ -16,10 +16,10 @@
 .fg-row-status { font-size: 14px; color: #444; margin-top: 2px; }
 .fg-row-score { font-size: 14px; color: #2e7d32; font-weight: 700; margin-top: 2px; }
 .fg-row-actions { flex-shrink: 0; }
-.fg-chip { display: block; background: #e8f5e9; border: 1px solid #2e7d32; color: #1b5e20; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 15px; text-decoration: none; margin: 10px 0; }
+.fg-chip { display: block; background: #e8f5e9; border: 1px solid #2e7d32; color: #1b5e20; border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 15px; text-decoration: none; margin: 10px 0; }
 .fg-chip[hidden] { display: none !important; }
-.fg-chip-top { position: fixed; top: 64px; left: 120px; z-index: 50; margin: 0; max-width: 44vw; font-size: 13.5px; padding: 8px 12px; border-width: 2px; box-shadow: 0 1px 6px rgba(0,0,0,.14); }
-@media (max-width: 640px) { .fg-chip-top { top: 56px; left: 80px; font-size: 12.5px; padding: 7px 10px; } }
+.fg-chip-top { position: static; display: inline-flex; align-items: center; justify-content: center; margin: 8px auto 12px; max-width: min(720px, 100%); border-radius: 999px; font-size: 14px; font-weight: 800; padding: 9px 18px; border-width: 2px; box-shadow: 0 3px 12px rgba(46, 125, 50, .14); }
+@media (max-width: 640px) { .fg-chip-top { font-size: 13px; padding: 8px 14px; } }
 .fg-banner { background: #fff8ee; border: 1px solid #f0e8dc; border-radius: 14px; padding: 14px 16px; margin: 12px 0; text-align: center; }
 .fg-banner h2 { margin: 0 0 6px; font-size: 19px; }
 .fg-banner p { margin: 4px 0; color: #555; }

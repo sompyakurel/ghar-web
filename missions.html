@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <style>
   /* All-missions celebration: Bhunte earned. Shows once. */
   #dog-celebration { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 60; display: flex; align-items: center; justify-content: center; }
@@ -46,7 +46,7 @@
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="index.html">← Home</a>
   <h1>🎯 Missions</h1>
   <p class="myghar-sub">Do these in real life! "Done it" is +10 XP. "Prove it" — record yourself, a grown-up confirms it — is +25 XP.</p>
@@ -96,7 +96,7 @@
     <p class="auth-note">🎧 The recording saved on this device:</p>
     <audio id="rec-playback-audio" controls></audio>
   </div>
-</div>
+</main>
 <!-- All 10 pack missions done: Bhunte earned. Shows once. -->
 <div id="dog-celebration" hidden>
   <div class="dog-celebration-card">
@@ -107,7 +107,7 @@
     <button type="button" class="back" id="dog-celebration-close">Keep exploring</button>
   </div>
 </div>
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script>
 let pack = null;
 let completed = new Set();
@@ -809,7 +809,7 @@ GharAuth.pull().catch(() => {}).then(() => (GharAuth.refreshUnlock ? GharAuth.re
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 .mission-rec[hidden] { display: none !important; }
 </style>
 <footer class="site-footer">

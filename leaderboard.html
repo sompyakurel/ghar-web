@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <link rel="stylesheet" href="friends.css?v=2">
 <style>
 .lb-card { background: #fff; border: 1px solid #e5e0d8; border-radius: 16px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
@@ -63,7 +63,7 @@
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="index.html">← Home</a>
   <h1>🏆 Leaderboard</h1>
   <p class="section-sub">Family and friends only — share a code, see who's ahead.</p>
@@ -103,8 +103,8 @@
   </div>
 
   <div id="friends-hub" hidden></div>
-</div>
-<script src="auth.js?v=18"></script>
+</main>
+<script src="auth.js?v=19"></script>
 <script src="friends.js?v=7"></script>
 <script>
 const LB_API = "https://backend-patient-wave-3724.fly.dev/leaderboard";
@@ -544,7 +544,7 @@ if (window.GharFriends) GharFriends.renderHub(document.getElementById("friends-h
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>

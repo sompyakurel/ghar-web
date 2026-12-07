@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
-<link rel="stylesheet" href="ask.css?v=6">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="ask.css?v=7">
 <style>
   /* Put-away buttons (feature #11): shown on room decorations while
      arranging, sitting just above the item. Emoji-only room items
@@ -47,13 +47,13 @@
   #levelup-btn[hidden] { display: none; }
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=2"></script>
+<script defer src="assets/js/bhunte-rive.js?v=3"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="index.html">← Home</a>
   <div class="myghar-head">
     <div>
@@ -71,11 +71,6 @@
       <p>Bhunte missed you. Ready to learn some Nepali today?</p>
       <a class="myghar-hero-cta" href="index.html">▶ Continue learning</a>
     </div>
-  </div>
-  <div class="myghar-shelf" id="storage-shelf">
-    <h3>📦 Storage</h3>
-    <p class="myghar-shelf-sub">Decorations you put away — put them back in your room for free, any time. Putting things away never costs XP.</p>
-    <div class="shelf-row" id="storage-row"></div>
   </div>
   <div class="myghar-stage" id="stage">
     <img class="myghar-room" src="assets/images/myghar/room.webp" alt="My Ghar room">
@@ -98,6 +93,11 @@
     <button class="quiz-next" id="pose-sleep-btn">💤 Sleep</button>
     <button class="quiz-next" id="pose-feed-btn">🍽️ Feed</button>
     <button class="quiz-next" id="pose-fetch-btn">🎾 Fetch</button>
+  </div>
+  <div class="myghar-shelf" id="storage-shelf">
+    <h3>📦 Storage</h3>
+    <p class="myghar-shelf-sub">Decorations you put away — put them back in your room for free, any time. Putting things away never costs XP.</p>
+    <div class="shelf-row" id="storage-row"></div>
   </div>
   <div class="myghar-shelf" id="trophy-shelf">
     <h3>🏆 Trophies</h3>
@@ -127,7 +127,7 @@
       <div class="celebration-sub" id="celebration-sub"></div>
     </div>
   </div>
-</div>
+</main>
 <dialog class="suga-dialog" id="suga-dialog">
   <button class="suga-dialog-close" id="suga-dialog-close" aria-label="Close">✕</button>
   <h3 id="suga-dialog-title">🦜 Suga the Parrot</h3>
@@ -154,7 +154,7 @@
   </div>
   <p class="auth-note" id="suga-teach-status"></p>
 </dialog>
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script src="shop-data.js?v=5"></script>
 <script src="ask.js?v=7"></script>
 <script>
@@ -1827,7 +1827,7 @@ GharAuth.pull().catch(() => {}).then(async () => {
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>

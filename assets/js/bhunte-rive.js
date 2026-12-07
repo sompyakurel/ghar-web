@@ -36,6 +36,8 @@
     canvas.width = 500;
     canvas.height = 500;
     canvas.setAttribute("aria-label", img.getAttribute("alt") || "Bhunte the dog");
+    canvas.setAttribute("role", "button");
+    canvas.setAttribute("tabindex", "0");
     canvas.style.cursor = "pointer";
     // No background or border-radius: the .riv artboard is transparent,
     // so Bhunte shows on the page behind the canvas (the room), not in
@@ -134,6 +136,13 @@
       if (e && e.button !== undefined && e.button > 0) return; // primary button / touch only
       api.pet();
       if (opts.onTap) opts.onTap();
+    });
+    canvas.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        api.pet();
+        if (opts.onTap) opts.onTap();
+      }
     });
     return api;
   }

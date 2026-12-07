@@ -29,18 +29,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="index.html">← Home</a>
   <div id="content"></div>
   <p class="error" id="error" hidden>Couldn't load the certificate. Check your connection and refresh.</p>
-</div>
-<script src="auth.js?v=18"></script>
+</main>
+<script src="auth.js?v=19"></script>
 <script>
 const NAME_KEY = "ghar.cert.name";
 const DATE_KEY = "ghar.cert.date";
@@ -157,7 +157,7 @@ main().catch(() => { document.getElementById("error").hidden = false; });
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 </style>
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>

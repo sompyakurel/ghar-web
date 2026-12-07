@@ -29,19 +29,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
-<link rel="stylesheet" href="ask.css?v=6">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="ask.css?v=7">
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
 <div class="prayer-side left" aria-hidden="true"></div>
 <div class="prayer-side right" aria-hidden="true"></div>
-<div class="wrap">
+<main class="wrap">
   <a class="back" href="index.html">← Home</a>
   <div id="content"></div>
   <p class="error" id="error" hidden>Couldn't load the sentences. Check your connection and refresh.</p>
-</div>
-<script src="auth.js?v=18"></script>
+</main>
+<script src="auth.js?v=19"></script>
 <script src="ask.js?v=7"></script>
 <script>
 function isTestUnlock() {
@@ -329,7 +329,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
 .site-footer p { margin: 4px 0; }
 .site-footer a { color: #2e7d32; font-weight: 600; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
-.site-footer .sf-copy { color: #999; font-size: 13px; }
+.site-footer .sf-copy { color: #6b5d4f; font-size: 13px; }
 .sent-tabs { display: flex; gap: 8px; justify-content: center; margin: 10px 0 18px; }
 .sent-tab { border: 2px solid #f0dfba; background: #fff; color: #6b5d43; border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
 .sent-tab.on { background: #2e7d32; border-color: #2e7d32; color: #fff; }
