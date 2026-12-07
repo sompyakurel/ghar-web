@@ -448,13 +448,29 @@ document.getElementById("guide-pill").addEventListener("click", () => {
   bhuntePlayer.src = bhunteLine;
   bhuntePlayer.play().then(hideGuidePill).catch(() => {});
 });
-const homeBhunte = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("bhunte-dog", {
-  onTap: () => {
-    bhuntePlayer.pause();
-    bhuntePlayer.src = bhunteLine;
-    bhuntePlayer.play().then(hideGuidePill).catch(() => {});
-  },
-}) : null;
+// Live Rive Bhunte. NOTE: bhunte-rive.js loads with `defer`, so
+// window.GharBhunte does NOT exist yet when this inline script runs
+// during parsing — a direct mount here silently returns null and Bhunte
+// stays a static image (no blink, no wag). Mount on DOMContentLoaded,
+// which fires after deferred scripts run.
+let homeBhunte = null;
+function mountHomeBhunte() {
+  if (!window.GharBhunte || !window.GharBhunte.mount || homeBhunte) return;
+  homeBhunte = window.GharBhunte.mount("bhunte-dog", {
+    onTap: () => {
+      bhuntePlayer.pause();
+      bhuntePlayer.src = bhunteLine;
+      bhuntePlayer.play().then(hideGuidePill).catch(() => {});
+    },
+  });
+}
+if (window.GharBhunte && window.GharBhunte.mount) {
+  mountHomeBhunte();
+} else if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mountHomeBhunte);
+} else {
+  mountHomeBhunte();
+}
 // Spirit row: tap a picture to hear a fact about Nepal (and see it as a toast).
 const spiritFacts = {
   danfe: { text: "Danfe is the national bird of Nepal!", audio: "assets/audio/bhunte/spirit_danfe.m4a" },

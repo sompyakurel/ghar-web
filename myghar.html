@@ -1259,46 +1259,64 @@ function riveReady() {
   const state = readState();
   renderDog(state.xp, state);
 }
-window.mygharBhunte = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("dog", {
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
-window.mygharPuppy = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("dog", {
-  src: "assets/rive/puppy.riv",
-  canvasId: "dog-rive-puppy",
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
-window.mygharGrownup = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("dog", {
-  src: "assets/rive/grownup.riv",
-  canvasId: "dog-rive-grownup",
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
-// Hero greeting Bhunte (top of My Ghar) is a live Rive too, so he blinks
-// and wags like the room dog. One mount per stage, toggled by renderDog.
-window.mygharHeroBhunte = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
-window.mygharHeroPuppy = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
-  src: "assets/rive/puppy.riv",
-  canvasId: "hero-dog-rive-puppy",
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
-window.mygharHeroGrownup = (window.GharBhunte && window.GharBhunte.mount) ? window.GharBhunte.mount("hero-dog", {
-  src: "assets/rive/grownup.riv",
-  canvasId: "hero-dog-rive-grownup",
-  onTap: barkForStage,
-  onReady: riveReady,
-  deferShow: true,
-}) : null;
+// Mount the live Rive dogs. NOTE: bhunte-rive.js loads with `defer`, so
+// window.GharBhunte does NOT exist yet when this inline script runs
+// during parsing — a direct mount here silently returns null and Bhunte
+// stays a static image forever (no blink, no wag). So mount on
+// DOMContentLoaded, which fires after deferred scripts run. If
+// GharBhunte is somehow already there, mount right away.
+function mountAllRiveDogs() {
+  if (!window.GharBhunte || !window.GharBhunte.mount) return;
+  if (window.mygharBhunte) return; // already mounted (no double canvas)
+  window.mygharBhunte = window.GharBhunte.mount("dog", {
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+  window.mygharPuppy = window.GharBhunte.mount("dog", {
+    src: "assets/rive/puppy.riv",
+    canvasId: "dog-rive-puppy",
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+  window.mygharGrownup = window.GharBhunte.mount("dog", {
+    src: "assets/rive/grownup.riv",
+    canvasId: "dog-rive-grownup",
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+  // Hero greeting Bhunte (top of My Ghar) is a live Rive too, so he
+  // blinks and wags like the room dog. One mount per stage, toggled
+  // by renderDog.
+  window.mygharHeroBhunte = window.GharBhunte.mount("hero-dog", {
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+  window.mygharHeroPuppy = window.GharBhunte.mount("hero-dog", {
+    src: "assets/rive/puppy.riv",
+    canvasId: "hero-dog-rive-puppy",
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+  window.mygharHeroGrownup = window.GharBhunte.mount("hero-dog", {
+    src: "assets/rive/grownup.riv",
+    canvasId: "hero-dog-rive-grownup",
+    onTap: barkForStage,
+    onReady: riveReady,
+    deferShow: true,
+  });
+}
+if (window.GharBhunte && window.GharBhunte.mount) {
+  mountAllRiveDogs();
+} else if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mountAllRiveDogs);
+} else {
+  mountAllRiveDogs();
+}
 document.getElementById("mystery-btn").addEventListener("click", () => {
   openMysteryBox(readState());
 });
