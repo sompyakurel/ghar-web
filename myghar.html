@@ -47,7 +47,7 @@
   #levelup-btn[hidden] { display: none; }
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=7"></script>
+<script defer src="assets/js/bhunte-rive.js?v=9"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -1412,7 +1412,7 @@ function ensureStageRives(stage) {
   if (stage === 0) {
     if (!window.mygharPuppy) {
       window.mygharPuppy = window.GharBhunte.mount("dog", {
-        src: "assets/rive/puppy.riv?v=5",
+        src: "assets/rive/puppy.riv?v=7",
         canvasId: "dog-rive-puppy",
         onTap: barkForStage,
         onReady: riveReady,
@@ -1421,7 +1421,7 @@ function ensureStageRives(stage) {
     }
     if (!window.mygharHeroPuppy) {
       window.mygharHeroPuppy = window.GharBhunte.mount("hero-dog", {
-        src: "assets/rive/puppy.riv?v=5",
+        src: "assets/rive/puppy.riv?v=7",
         canvasId: "hero-dog-rive-puppy",
         onTap: barkForStage,
         onReady: riveReady,
@@ -1431,7 +1431,7 @@ function ensureStageRives(stage) {
   } else if (stage === 1) {
     if (!window.mygharBhunte) {
       window.mygharBhunte = window.GharBhunte.mount("dog", {
-        src: "assets/rive/bhunte.riv?v=5",
+        src: "assets/rive/bhunte.riv?v=7",
         onTap: barkForStage,
         onReady: riveReady,
         deferShow: true,
@@ -1439,7 +1439,7 @@ function ensureStageRives(stage) {
     }
     if (!window.mygharHeroBhunte) {
       window.mygharHeroBhunte = window.GharBhunte.mount("hero-dog", {
-        src: "assets/rive/bhunte.riv?v=5",
+        src: "assets/rive/bhunte.riv?v=7",
         onTap: barkForStage,
         onReady: riveReady,
         deferShow: true,
@@ -1448,7 +1448,7 @@ function ensureStageRives(stage) {
   } else if (stage === 2) {
     if (!window.mygharGrownup) {
       window.mygharGrownup = window.GharBhunte.mount("dog", {
-        src: "assets/rive/grownup.riv?v=5",
+        src: "assets/rive/grownup.riv?v=7",
         canvasId: "dog-rive-grownup",
         onTap: barkForStage,
         onReady: riveReady,
@@ -1457,7 +1457,7 @@ function ensureStageRives(stage) {
     }
     if (!window.mygharHeroGrownup) {
       window.mygharHeroGrownup = window.GharBhunte.mount("hero-dog", {
-        src: "assets/rive/grownup.riv?v=5",
+        src: "assets/rive/grownup.riv?v=7",
         canvasId: "hero-dog-rive-grownup",
         onTap: barkForStage,
         onReady: riveReady,

@@ -19,7 +19,7 @@
 // The artboard has no background fill, so the canvas is transparent and
 // Bhunte shows on the page behind it (the room), not in a card.
 (function () {
-  var DEFAULT_SRC = "assets/rive/bhunte.riv?v=6";
+  var DEFAULT_SRC = "assets/rive/bhunte.riv?v=7";
   var STATE_MACHINE = "Pet";
 
   function mount(imgId, opts) {
