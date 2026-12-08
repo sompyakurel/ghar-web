@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="ask.css?v=8">
 <style>
   /* Put-away buttons (feature #11): shown on room decorations while
@@ -63,6 +63,7 @@
     <a class="quiz-next shop-btn" href="shop.html">🛍️ Shop</a>
     <button class="quiz-next" id="mystery-btn">🎁 Mystery Box</button>
     <button class="quiz-next" id="arrange-btn">🧱 Arrange</button>
+    <button class="quiz-next" id="tidy-btn" type="button" title="Reset all room items into clean, non-overlapping zones">✨ Tidy Room</button>
   </div>
   <div class="myghar-hero">
     <img class="myghar-hero-dog" id="hero-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
@@ -161,7 +162,7 @@
   <p class="auth-note" id="suga-teach-status"></p>
 </dialog>
 <script src="auth.js?v=20"></script>
-<script src="shop-data.js?v=5"></script>
+<script src="shop-data.js?v=6"></script>
 <script src="ask.js?v=7"></script>
 <script>
 // My Ghar -- ONE ROOM PICTURE (v8).
@@ -829,7 +830,7 @@ function renderShopItems() {
       el.dataset.id = item.id;
       el.style.left = ((item.x + delta[0]) * 100) + "%";
       el.style.top = ((item.y + delta[1]) * 100) + "%";
-      el.style.fontSize = (item.w * 5) + "px";
+      el.style.fontSize = `clamp(20px, ${(item.w * 0.55).toFixed(2)}cqw, 64px)`;
       el.addEventListener("click", () => onTap(el));
       makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
       wrap.appendChild(el);
@@ -1403,12 +1404,24 @@ document.getElementById("mystery-btn").addEventListener("click", () => {
 document.getElementById("arrange-btn").addEventListener("click", () => {
   arranging = !arranging;
   document.getElementById("arrange-btn").textContent = arranging ? "✅ Done arranging" : "🧱 Arrange";
+  document.getElementById("hint").textContent = arranging
+    ? "Drag any decoration to move it, tap × to put it in 📦 Storage (free!), or tap ✨ Tidy Room."
+    : "Tap Bhunte and he'll bark! 🐶";
   const state = readState();
   renderTrophies(state);
   renderShopItems();
   renderMysteryItems();
   renderStorage(state);
   renderMysteryButton(state);
+});
+document.getElementById("tidy-btn").addEventListener("click", () => {
+  layout = {};
+  saveLayout();
+  const state = readState();
+  renderTrophies(state);
+  renderShopItems();
+  renderMysteryItems();
+  document.getElementById("hint").textContent = "✨ Room tidied! Everything is neatly spaced around Bhunte — tap 🧱 Arrange to customize or store extras.";
 });
 document.getElementById("dog-name").addEventListener("input", e => {
   localStorage.setItem(DOG_NAME_KEY, e.target.value);

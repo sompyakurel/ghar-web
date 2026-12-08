@@ -303,7 +303,7 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 .myghar-head .quiz-next { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; }
 .myghar-head h1 { margin: 8px 0 4px; }
 .myghar-sub { color: var(--text-muted); margin: 0; }
-.myghar-stage { position: relative; width: min(1320px, 100%); height: min(780px, calc(100vh - 180px)); height: min(780px, calc(100dvh - 180px)); margin: 16px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.14); background: #f7ead0; }
+.myghar-stage { position: relative; container-type: inline-size; width: min(1260px, 100%, calc((100vh - 150px) * 1.5)); width: min(1260px, 100%, calc((100dvh - 150px) * 1.5)); aspect-ratio: 3 / 2; height: auto; margin: 14px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.14); background: #f7ead0; }
 .myghar-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .myghar-trophy { position: absolute; transform: translate(-50%, -50%); width: 4%; z-index: 3; cursor: pointer; transition: transform .15s ease; }
 .myghar-trophy.pop { animation: deco-pop .35s ease; }
@@ -311,7 +311,7 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 .myghar-trophy.arranging { cursor: grab; touch-action: none; outline: 2px dashed var(--green); outline-offset: 2px; border-radius: 8px; }
 .myghar-sign-name { position: absolute; left: 50%; top: 42.7%; transform: translate(-50%, -50%); font-weight: 800; color: #4e342e; font-size: clamp(14px, 2vw, 26px); letter-spacing: 0.5px; white-space: nowrap; z-index: 4; }
 .myghar-night { position: absolute; inset: 0; background: rgba(10, 20, 60, 0.35); z-index: 6; pointer-events: none; }
-.myghar-weather { position: absolute; top: 10px; right: 10px; z-index: 7; background: rgba(255,255,255,.85); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
+.myghar-weather { position: absolute; top: 10px; right: 10px; z-index: 7; background: rgba(255,255,255,.9); color: #26221f; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
 .myghar-dog { position: absolute; left: 47.5%; bottom: 3%; width: 20%; transform: translateX(-50%); z-index: 7; cursor: pointer; animation: dog-bob 2.4s ease-in-out infinite; transition: left 1.6s ease-in-out; --flip: 1; }
 /* z-index 7 puts the dog (img, pose img, and the Rive canvases, which copy
    this class) ABOVE the night tint (z-index 6). The tint darkens the room,
