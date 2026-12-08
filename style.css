@@ -450,10 +450,70 @@ canvas.myghar-dog.bounce {
 .teen-hold-bar { height: 8px; background: var(--border); border-radius: 999px; margin-top: 10px; overflow: hidden; }
 .teen-hold-fill { height: 100%; width: 0%; background: var(--green); border-radius: 999px; }
 
-/* Suga the parrot: he bobs gently on his stand (the stand stays still),
-   and the teach row under his panel. */
-@keyframes suga-bob { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 4px)); } }
-.myghar-suga { animation: suga-bob 1.6s ease-in-out infinite; z-index: 7; }
+/* Live 3D Suga the Parrot (mirrors iOS RiveSugaView.swift):
+   outer .myghar-suga keeps translate(-50%, -50%) for perch alignment and
+   Arrange dragging; inner .suga-sprite handles breathing, sway, wing-flap
+   flutter, banana-eat wiggle, curious head tilt, and tap hop anchored at
+   his bottom perch claws. */
+.myghar-suga { z-index: 7; aspect-ratio: 1 / 1; }
+.myghar-suga .suga-sprite,
+.suga-dialog-sprite {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  transform-origin: center bottom;
+  animation: suga-breathe 3.1s ease-in-out infinite;
+  transition: transform 0.35s ease;
+  filter: drop-shadow(0 6px 10px rgba(38, 24, 12, 0.22));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.suga-sprite.suga-tilt-left  { animation: suga-breathe-tilt-l 3.1s ease-in-out infinite; }
+.suga-sprite.suga-tilt-right { animation: suga-breathe-tilt-r 3.1s ease-in-out infinite; }
+.suga-sprite.suga-flapping   { animation: suga-flutter 0.32s ease-in-out infinite; }
+.suga-sprite.suga-eating     { animation: suga-eat-wiggle 0.34s ease-in-out infinite; }
+.suga-sprite.suga-hop        { animation: suga-hop 0.28s cubic-bezier(.22,1.25,.42,1) !important; }
+@keyframes suga-breathe {
+  0%, 100% { transform: scale(0.99, 0.98) rotate(-1.6deg) translateY(1.5px); }
+  50%      { transform: scale(1.02, 1.03) rotate(1.6deg) translateY(-2px); }
+}
+@keyframes suga-breathe-tilt-l {
+  0%, 100% { transform: scale(0.99, 0.98) rotate(-6.2deg) translateY(1px); }
+  50%      { transform: scale(1.02, 1.03) rotate(-4.8deg) translateY(-2px); }
+}
+@keyframes suga-breathe-tilt-r {
+  0%, 100% { transform: scale(0.99, 0.98) rotate(4.8deg) translateY(1px); }
+  50%      { transform: scale(1.02, 1.03) rotate(6.2deg) translateY(-2px); }
+}
+@keyframes suga-flutter {
+  0%, 100% { transform: scale(0.97, 0.98) rotate(5.2deg) translateY(-1px); }
+  50%      { transform: scale(1.07, 1.04) rotate(-5.2deg) translateY(-4px); }
+}
+@keyframes suga-eat-wiggle {
+  0%, 100% { transform: scale(1.01, 0.99) rotate(4.2deg) translateY(0); }
+  50%      { transform: scale(1.03, 1.02) rotate(-4.2deg) translateY(-2px); }
+}
+@keyframes suga-hop {
+  0%   { transform: scale(1, 1) translateY(0); }
+  45%  { transform: scale(1.04, 1.10) translateY(-7px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+.suga-dialog-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.suga-dialog-avatar {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.suga-dialog-meta { flex: 1; min-width: 0; }
+.suga-dialog-meta h3 { margin: 0 0 4px; font-size: 22px; }
+.suga-dialog-meta .myghar-shelf-sub { margin: 2px 0; }
 /* z-index 7, same as the dog: Suga is a living thing, so she stays bright
    above the night tint (z-index 6) instead of being dulled by it. */
 .suga-teach { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
