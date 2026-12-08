@@ -26,7 +26,7 @@
     opts = opts || {};
     var img = document.getElementById(imgId);
     // No-op handle: the page keeps working on its static image.
-    var api = { ready: false, celebrate: function () {}, pet: function () {}, walk: function () {}, pause: function () {}, play: function () {}, resize: function () {} };
+    var api = { ready: false, celebrate: function () {}, pet: function () {}, walk: function () {}, sleep: function () {}, eat: function () {}, hasInput: function () { return false; }, pause: function () {}, play: function () {}, resize: function () {} };
     if (!img) return api;
     if (!window.rive || !window.rive.Rive) return api;
 
@@ -81,6 +81,22 @@
     api.walk = function (on) {
       if (api.ready) setBool("walk", on);
       else pendingWalk = !!on; // apply once the .riv arrives
+    };
+    api.sleep = function (on) {
+      if (api.ready) setBool("sleep", on);
+    };
+    api.eat = function () {
+      if (api.ready) fire("eat");
+    };
+    api.hasInput = function (name) {
+      if (!api.ready || !r) return false;
+      try {
+        var inputs = r.stateMachineInputs(STATE_MACHINE) || [];
+        for (var i = 0; i < inputs.length; i++) {
+          if (inputs[i].name === name) return true;
+        }
+      } catch (e) {}
+      return false;
     };
     // Re-sync the Rive drawing surface to the canvas's current size.
     // Must run AFTER the canvas is visible and sized — resizing while it

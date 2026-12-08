@@ -47,7 +47,7 @@
   #levelup-btn[hidden] { display: none; }
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=5"></script>
+<script defer src="assets/js/bhunte-rive.js?v=6"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -1168,6 +1168,27 @@ document.getElementById("levelup-btn").addEventListener("click", () => {
 // picture. Sleep stays until tapped awake; Feed and Fetch show for ~3s.
 // Fetch pays +2 XP per throw, cap 5/day (the app's Fetch rule). Feed is
 // just for fun — no XP. Tapping a pose picture clears it early.
+function activeStageRive() {
+  const s = dogStage();
+  if (s === 0) return window.mygharPuppy;
+  if (s === 2) return window.mygharGrownup;
+  return window.mygharBhunte;
+}
+function spawnPoseParticles(emojis) {
+  const stageEl = document.getElementById("stage");
+  const visible = dogElements().find(el => el.style.display !== "none" && !el.hidden);
+  if (!stageEl || !visible) return;
+  const leftPct = visible.style.left || "47.5%";
+  emojis.forEach((em, i) => {
+    const p = document.createElement("span");
+    p.className = "myghar-heart";
+    p.textContent = em;
+    p.style.left = `calc(${leftPct} + ${(i - (emojis.length - 1) / 2) * 20}px)`;
+    p.style.animationDelay = (i * 0.14) + "s";
+    stageEl.appendChild(p);
+    setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 1300);
+  });
+}
 function showPose(pose) {
   const dog = document.getElementById("dog");
   const canvas = document.getElementById("dog-rive");
@@ -1176,21 +1197,36 @@ function showPose(pose) {
   const img = document.getElementById("dog-pose");
   currentPose = pose;
   if (poseTimer) { clearTimeout(poseTimer); poseTimer = null; }
-  if (dog) dog.style.display = "none";
-  if (canvas) canvas.style.display = "none";
-  if (puppyCanvas) puppyCanvas.style.display = "none";
-  if (grownupCanvas) grownupCanvas.style.display = "none";
-  img.src = poseImgFor(pose);
-  img.hidden = false;
-  // Fetch runs the real sequence (ball out, dog runs to it, carries it
-  // back); Sleep/Feed are still pictures.
+  const rive = activeStageRive();
+  const useLiveRive = !!(rive && rive.ready && (
+    pose === "fetch" ||
+    (pose === "sleep" && rive.hasInput && rive.hasInput("sleep")) ||
+    (pose === "eat" && rive.hasInput && rive.hasInput("eat"))
+  ));
+  if (useLiveRive) {
+    if (img) img.hidden = true;
+    if (rive.sleep) rive.sleep(pose === "sleep");
+    if (pose === "eat" && rive.eat) {
+      rive.eat();
+      spawnPoseParticles(["🍖", "🦴", "✨"]);
+    } else if (pose === "sleep") {
+      spawnPoseParticles(["💤", "🌙", "💤"]);
+    }
+  } else {
+    if (dog) dog.style.display = "none";
+    if (canvas) canvas.style.display = "none";
+    if (puppyCanvas) puppyCanvas.style.display = "none";
+    if (grownupCanvas) grownupCanvas.style.display = "none";
+    img.src = poseImgFor(pose);
+    img.hidden = false;
+    img.style.width = STAGE_WIDTH[dogStage()] + "%";
+  }
   const ball = document.getElementById("fetch-ball");
   if (pose === "fetch") {
     runFetchSequence();
   } else {
     if (ball) ball.hidden = true;
   }
-  img.style.width = STAGE_WIDTH[dogStage()] + "%";
   document.getElementById("hint").textContent =
     pose === "sleep" ? "💤 Bhunte is sleeping… tap him to wake him up!" :
     pose === "eat" ? "🍽️ Nom nom nom!" : "🎾 Go fetch!";
@@ -1201,6 +1237,8 @@ function clearPose() {
   currentPose = null;
   clearFetchTimers();
   setDogWalking(false);
+  const rive = activeStageRive();
+  if (rive && rive.sleep) rive.sleep(false);
   if (img) img.hidden = true;
   const ball = document.getElementById("fetch-ball");
   if (ball) ball.hidden = true;
@@ -1299,6 +1337,7 @@ if (roomLightBtn) {
   });
 }
 function barkForStage() {
+  if (currentPose === "sleep") clearPose();
   const stage = dogStage();
   play(stage === 0 ? "assets/audio/nepal-v1/dog_bark.m4a" : "assets/audio/nepal-v1/dog_bark_big.m4a");
   showPetReaction();
@@ -1358,7 +1397,7 @@ function ensureStageRives(stage) {
   } else if (stage === 2) {
     if (!window.mygharGrownup) {
       window.mygharGrownup = window.GharBhunte.mount("dog", {
-        src: "assets/rive/grownup.riv",
+        src: "assets/rive/grownup.riv?v=2",
         canvasId: "dog-rive-grownup",
         onTap: barkForStage,
         onReady: riveReady,
@@ -1367,7 +1406,7 @@ function ensureStageRives(stage) {
     }
     if (!window.mygharHeroGrownup) {
       window.mygharHeroGrownup = window.GharBhunte.mount("hero-dog", {
-        src: "assets/rive/grownup.riv",
+        src: "assets/rive/grownup.riv?v=2",
         canvasId: "hero-dog-rive-grownup",
         onTap: barkForStage,
         onReady: riveReady,
