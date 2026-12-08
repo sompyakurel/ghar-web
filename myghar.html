@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="ask.css?v=8">
 <style>
   /* Put-away buttons (feature #11): shown on room decorations while
@@ -48,6 +48,7 @@
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
 <script defer src="assets/js/bhunte-rive.js?v=9"></script>
+<script defer src="assets/js/suga-live.js?v=1"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -137,9 +138,16 @@
 </main>
 <dialog class="suga-dialog" id="suga-dialog">
   <button class="suga-dialog-close" id="suga-dialog-close" aria-label="Close">✕</button>
-  <h3 id="suga-dialog-title">🦜 Suga the Parrot</h3>
-  <p class="myghar-shelf-sub" id="suga-knows"></p>
-  <p class="myghar-shelf-sub" id="suga-fed-line"></p>
+  <div class="suga-dialog-hero">
+    <div class="suga-dialog-avatar" id="suga-dialog-avatar" role="button" tabindex="0" title="Tap Suga to hear him talk!">
+      <img class="suga-sprite suga-dialog-sprite" id="suga-dialog-sprite" src="assets/images/myghar/suga_3d_idle.png" alt="Suga the parrot">
+    </div>
+    <div class="suga-dialog-meta">
+      <h3 id="suga-dialog-title">🦜 Suga the Parrot</h3>
+      <p class="myghar-shelf-sub" id="suga-knows"></p>
+      <p class="myghar-shelf-sub" id="suga-fed-line"></p>
+    </div>
+  </div>
   <div class="suga-teach">
     <button class="quiz-next" id="suga-talk-btn">💬 Hear Suga talk</button>
     <button class="quiz-next" id="suga-feed-btn">🍌 Feed Suga (5 XP)</button>
@@ -623,11 +631,6 @@ function refreshXPLabel() {
   if (el) el.textContent = spendableXP();
 }
 function readState() {
-  if ((location.hostname === "127.0.0.1" || location.hostname === "localhost") && new URLSearchParams(location.search).get("preview") === "big") {
-    localStorage.setItem("ghar.dog.stage", "2");
-    localStorage.setItem("ghar.dog.bones", "200");
-    return { xp: 250, missionsDone: 10, missionsVerified: 10, teenDone: 0, decksDone: 5, streak: 7, trophyCount: 4 };
-  }
   const xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
   let missionsDone = 0, missionsVerified = 0, teenDone = 0;
   try {
@@ -671,6 +674,29 @@ function renderTrophies(state) {
   wrap.innerHTML = "";
   EARNED.filter(d => d.earned(state)).forEach(d => {
     const delta = layout[d.id] || [0, 0];
+    if (item.id === "suga") {
+      // Live 3D Pixar Suga (mirrors iOS RiveSugaView.swift): blinking,
+      // breathing sway, curious head tilts, wing-flap talk, and banana eat.
+      // Normalized 512x512 canvas width = item.w * 1.34 preserves exact
+      // perch height while giving his wings room to spread out when talking!
+      const el = document.createElement("div");
+      el.className = "myghar-shop-item myghar-suga" + (arranging ? " arranging" : "");
+      el.dataset.id = item.id;
+      el.style.left = ((item.x + delta[0]) * 100) + "%";
+      el.style.top = ((item.y + delta[1]) * 100) + "%";
+      el.style.width = (item.w * 1.34).toFixed(2) + "%";
+      const sprite = document.createElement("img");
+      sprite.className = "suga-sprite";
+      sprite.src = "assets/images/myghar/suga_3d_idle.png";
+      sprite.alt = sugaName() + " the parrot";
+      el.appendChild(sprite);
+      el.addEventListener("click", () => onTap(el));
+      makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
+      wrap.appendChild(el);
+      if (window.GharSuga) window.GharSuga.register(sprite);
+      if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
+      return;
+    }
     const el = document.createElement("img");
     el.src = `assets/images/myghar/${d.id}.png`;
     el.alt = d.id;
@@ -846,6 +872,7 @@ function renderShopItems() {
       el.classList.add("pop");
       if (item.id === "suga") setTimeout(() => el.classList.remove("pop"), 400);
       if (item.audio === "suga") {
+        if (window.GharSuga) window.GharSuga.tap();
         openSugaDialog();
         sugaTalk();
       } else if (item.audio) {
@@ -865,6 +892,29 @@ function renderShopItems() {
       el.addEventListener("click", () => onTap(el));
       makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
       wrap.appendChild(el);
+      if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
+      return;
+    }
+    if (item.id === "suga") {
+      // Live 3D Pixar Suga (mirrors iOS RiveSugaView.swift): blinking,
+      // breathing sway, curious head tilts, wing-flap talk, and banana eat.
+      // Normalized 512x512 canvas width = item.w * 1.34 preserves exact
+      // perch height while giving his wings room to spread out when talking!
+      const el = document.createElement("div");
+      el.className = "myghar-shop-item myghar-suga" + (arranging ? " arranging" : "");
+      el.dataset.id = item.id;
+      el.style.left = ((item.x + delta[0]) * 100) + "%";
+      el.style.top = ((item.y + delta[1]) * 100) + "%";
+      el.style.width = (item.w * 1.34).toFixed(2) + "%";
+      const sprite = document.createElement("img");
+      sprite.className = "suga-sprite";
+      sprite.src = "assets/images/myghar/suga_3d_idle.png";
+      sprite.alt = sugaName() + " the parrot";
+      el.appendChild(sprite);
+      el.addEventListener("click", () => onTap(el));
+      makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
+      wrap.appendChild(el);
+      if (window.GharSuga) window.GharSuga.register(sprite);
       if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
       return;
     }
@@ -891,6 +941,29 @@ function renderMysteryItems() {
   const owned = mysteryOwned();
   MYSTERY.filter(item => owned.includes(item.id) && !shopIsStored(item.id)).forEach(item => {
     const delta = layout[item.id] || [0, 0];
+    if (item.id === "suga") {
+      // Live 3D Pixar Suga (mirrors iOS RiveSugaView.swift): blinking,
+      // breathing sway, curious head tilts, wing-flap talk, and banana eat.
+      // Normalized 512x512 canvas width = item.w * 1.34 preserves exact
+      // perch height while giving his wings room to spread out when talking!
+      const el = document.createElement("div");
+      el.className = "myghar-shop-item myghar-suga" + (arranging ? " arranging" : "");
+      el.dataset.id = item.id;
+      el.style.left = ((item.x + delta[0]) * 100) + "%";
+      el.style.top = ((item.y + delta[1]) * 100) + "%";
+      el.style.width = (item.w * 1.34).toFixed(2) + "%";
+      const sprite = document.createElement("img");
+      sprite.className = "suga-sprite";
+      sprite.src = "assets/images/myghar/suga_3d_idle.png";
+      sprite.alt = sugaName() + " the parrot";
+      el.appendChild(sprite);
+      el.addEventListener("click", () => onTap(el));
+      makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
+      wrap.appendChild(el);
+      if (window.GharSuga) window.GharSuga.register(sprite);
+      if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
+      return;
+    }
     const el = document.createElement("img");
     el.src = `assets/images/myghar/${item.img}`;
     el.alt = item.en;
@@ -1159,6 +1232,7 @@ function sugaTalk() {
   if (!options.length) return;
   const pick = options[Math.floor(Math.random() * options.length)];
   playSuga(pick.url, pick.rate);
+  if (window.GharSuga) window.GharSuga.talk(1600);
   document.getElementById("hint").textContent = `🦜 ${sugaName()} says: ${pick.ne} (${pick.en})`;
 }
 // All pack words by id (for the teach picker + Suga's taught words),
@@ -1586,6 +1660,7 @@ document.getElementById("suga-rename-btn").addEventListener("click", async () =>
   }
   localStorage.setItem(SUGA_NAME_KEY, name); // empty = back to "Suga"
   renderSugaName();
+  if (window.GharSuga) window.GharSuga.celebrate(1900);
   document.getElementById("suga-knows").textContent = `${sugaName()} knows ${sugaTaught().length + 2} phrases.`;
   document.getElementById("suga-teach-status").textContent = name ? `🎉 Say hi to ${name}! 🦜` : "Back to Suga! 🦜";
   refreshXPLabel();
@@ -1624,8 +1699,13 @@ function openSugaDialog() {
   document.getElementById("suga-rename-btn").disabled = xp < ((typeof SUGA_RENAME_COST === "number") ? SUGA_RENAME_COST : 25);
   document.getElementById("suga-rename-error").textContent = "";
   document.getElementById("suga-rename-error").hidden = true;
+  if (window.GharSuga) window.GharSuga.register(document.getElementById("suga-dialog-sprite"));
   document.getElementById("suga-dialog").showModal();
 }
+document.getElementById("suga-dialog-avatar").addEventListener("click", () => {
+  if (window.GharSuga) window.GharSuga.tap();
+  sugaTalk();
+});
 document.getElementById("suga-talk-btn").addEventListener("click", () => { sugaTalk(); });
 document.getElementById("suga-dialog-close").addEventListener("click", () => {
   document.getElementById("suga-dialog").close();
@@ -1672,6 +1752,7 @@ document.getElementById("suga-teach-btn").addEventListener("click", async () => 
   openSugaDialog();
   // Suga squawks the new word back in his parrot voice.
   playSuga(asset(w.audio_url), 1.8);
+  if (window.GharSuga) window.GharSuga.celebrate(1900);
 });
 // --- Feed Suga (matches the app): 5 XP. A treat pops up at his beak, he
 // hops and eats it, and says "mitho chha!" in his parrot voice.
@@ -1721,7 +1802,8 @@ document.getElementById("suga-feed-btn").addEventListener("click", async () => {
   treat.textContent = yum;
   stage.appendChild(treat);
   setTimeout(() => treat.remove(), 1200);
-  // Suga hops.
+  // Suga hops and eats his banana (matches iOS SugaRiveDriver.eat).
+  if (window.GharSuga) window.GharSuga.eat(2100);
   const sugaEl = document.querySelector('[data-id="suga"]');
   if (sugaEl) { sugaEl.classList.remove("pop"); void sugaEl.offsetWidth; sugaEl.classList.add("pop"); setTimeout(() => sugaEl.classList.remove("pop"), 400); }
   playSuga("assets/audio/nepal-v1/suga_mitho_np.m4a", 1);
@@ -1778,6 +1860,7 @@ document.getElementById("suga-mimic-rec").addEventListener("click", async () => 
       document.getElementById("suga-mimic-status").textContent = "Got it! Tap to hear Suga squawk it back.";
       // Play it back right away, pitched up like a parrot.
       playSuga(mimicURL, 1.8);
+      if (window.GharSuga) window.GharSuga.talk(1800);
     };
     mimicRec.start();
     recBtn.textContent = "⏹ Stop recording";
@@ -1789,6 +1872,7 @@ document.getElementById("suga-mimic-rec").addEventListener("click", async () => 
 document.getElementById("suga-mimic-play").addEventListener("click", () => {
   if (!mimicURL) return;
   playSuga(mimicURL, 1.8);
+  if (window.GharSuga) window.GharSuga.talk(1800);
 });
 GharAuth.pull().catch(() => {}).then(async () => {
   try {
