@@ -84,7 +84,25 @@
     </div>
     <div id="pet-bubble" class="myghar-pet-bubble" hidden></div>
     <div id="shop-items"></div>
-    <img class="myghar-dog" id="dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte the dog">
+    <div class="myghar-dog myghar-dog-rig" id="dog" role="button" tabindex="0" aria-label="Tap Bhunte to pet him">
+      <img class="dog-tail" id="dog-tail" src="assets/images/myghar/bhunte_3d_tail.png" alt="" aria-hidden="true">
+      <img class="dog-body" id="dog-body" src="assets/images/myghar/bhunte_3d_body.png" alt="Bhunte the dog">
+      <svg class="dog-blink-svg" id="dog-blink-svg" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <filter id="lid-soft" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="1.2"/>
+          </filter>
+        </defs>
+        <g id="lid-left-wrap">
+          <ellipse id="lid-left-bg" cx="303" cy="102" rx="19" ry="18" fill="#F3D8AC" filter="url(#lid-soft)"/>
+          <path id="lid-left-lash" d="M 287 104 Q 303 95 319 104" fill="none" stroke="#4A2B16" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+        <g id="lid-right-wrap">
+          <ellipse id="lid-right-bg" cx="367" cy="86" rx="18" ry="17" fill="#D58C43" filter="url(#lid-soft)"/>
+          <path id="lid-right-lash" d="M 352 88 Q 367 79 382 88" fill="none" stroke="#4A2B16" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
     <img class="myghar-dog" id="dog-pose" src="assets/images/myghar/bhunte_3d_sleep.png" alt="Bhunte" hidden>
     <span id="fetch-ball" hidden>🎾</span>
     <div class="myghar-dog-locked" id="dog-locked" hidden></div>
@@ -245,6 +263,8 @@ const STAGE_WIDTH = [20, 25, 30]; // % of the stage width, per stage
 const USE_3D_BHUNTE = true;
 const BHUNTE_3D = {
   idle: "assets/images/myghar/bhunte_3d_idle.png",
+  body: "assets/images/myghar/bhunte_3d_body.png",
+  tail: "assets/images/myghar/bhunte_3d_tail.png",
   walk: "assets/images/myghar/bhunte_3d_walk.png",
   sleep: "assets/images/myghar/bhunte_3d_sleep.png",
   eat: "assets/images/myghar/bhunte_3d_eat.png",
@@ -252,11 +272,86 @@ const BHUNTE_3D = {
 };
 const BHUNTE_3D_BIG = {
   idle: "assets/images/myghar/bhunte_3d_big_idle.png",
+  body: "assets/images/myghar/bhunte_3d_big_body.png",
+  tail: "assets/images/myghar/bhunte_3d_big_tail.png",
   walk: "assets/images/myghar/bhunte_3d_big_walk.png",
   sleep: "assets/images/myghar/bhunte_3d_big_sleep.png",
   eat: "assets/images/myghar/bhunte_3d_big_eat.png",
   fetch: "assets/images/myghar/bhunte_3d_big_fetch.png",
 };
+const BHUNTE_3D_RIG_CFG = {
+  puppy: {
+    tailOrigin: "29.3% 50.8%",
+    left:  { cx: 249, cy: 151, rx: 27, ry: 26, fill: "#F5DCBA", lash: "M 227 154 Q 249 141 271 154" },
+    right: { cx: 345, cy: 123, rx: 26, ry: 25, fill: "#D78C40", lash: "M 324 126 Q 345 113 366 126" },
+  },
+  big: {
+    tailOrigin: "34.4% 43.8%",
+    left:  { cx: 303, cy: 102, rx: 19, ry: 18, fill: "#F3D8AC", lash: "M 287 104 Q 303 95 319 104" },
+    right: { cx: 367, cy: 86,  rx: 18, ry: 17, fill: "#D58C43", lash: "M 352 88 Q 367 79 382 88" },
+  },
+};
+function sync3dRigLayers() {
+  if (!USE_3D_BHUNTE) return;
+  const bodyEl = document.getElementById("dog-body");
+  const tailEl = document.getElementById("dog-tail");
+  const blinkSvg = document.getElementById("dog-blink-svg");
+  if (!bodyEl || !tailEl) return;
+  const isBig = dogStage() === 2;
+  const cfg = isBig ? BHUNTE_3D_RIG_CFG.big : BHUNTE_3D_RIG_CFG.puppy;
+  const wantBody = dogIsWalking ? bhunte3dImg("walk") : bhunte3dImg("body");
+  const wantTail = bhunte3dImg("tail");
+  if (bodyEl.getAttribute("src") !== wantBody) bodyEl.setAttribute("src", wantBody);
+  if (tailEl.getAttribute("src") !== wantTail) tailEl.setAttribute("src", wantTail);
+  tailEl.style.transformOrigin = cfg.tailOrigin;
+  tailEl.style.display = dogIsWalking ? "none" : "";
+  if (blinkSvg) {
+    blinkSvg.style.display = dogIsWalking ? "none" : "";
+    const lBg = document.getElementById("lid-left-bg");
+    const lLash = document.getElementById("lid-left-lash");
+    const rBg = document.getElementById("lid-right-bg");
+    const rLash = document.getElementById("lid-right-lash");
+    if (lBg) {
+      lBg.setAttribute("cx", cfg.left.cx); lBg.setAttribute("cy", cfg.left.cy);
+      lBg.setAttribute("rx", cfg.left.rx); lBg.setAttribute("ry", cfg.left.ry);
+      lBg.setAttribute("fill", cfg.left.fill);
+    }
+    if (lLash) lLash.setAttribute("d", cfg.left.lash);
+    if (rBg) {
+      rBg.setAttribute("cx", cfg.right.cx); rBg.setAttribute("cy", cfg.right.cy);
+      rBg.setAttribute("rx", cfg.right.rx); rBg.setAttribute("ry", cfg.right.ry);
+      rBg.setAttribute("fill", cfg.right.fill);
+    }
+    if (rLash) rLash.setAttribute("d", cfg.right.lash);
+  }
+}
+let excitedWagTimer = null;
+function triggerExcitedWag(ms = 2200) {
+  const dog = document.getElementById("dog");
+  if (!dog) return;
+  dog.classList.add("excited");
+  clearTimeout(excitedWagTimer);
+  excitedWagTimer = setTimeout(() => dog.classList.remove("excited"), ms);
+}
+// Organic live blinking loop (single blinks + occasional cute double-blinks)
+(function start3dBlinkLoop() {
+  if (!USE_3D_BHUNTE) return;
+  function doBlink(doubleAfter) {
+    const svg = document.getElementById("dog-blink-svg");
+    if (svg && !dogIsWalking && !currentPose) {
+      svg.classList.add("blinking");
+      setTimeout(() => {
+        svg.classList.remove("blinking");
+        if (doubleAfter) setTimeout(() => doBlink(false), 140);
+      }, 165);
+    }
+    if (!doubleAfter) {
+      const nextMs = 2400 + Math.random() * 3000;
+      setTimeout(() => doBlink(Math.random() < 0.24), nextMs);
+    }
+  }
+  setTimeout(() => doBlink(false), 1800);
+})();
 function bhunte3dImg(pose) {
   const set = dogStage() === 2 ? BHUNTE_3D_BIG : BHUNTE_3D;
   return set[pose] || set.idle;
@@ -315,11 +410,7 @@ function setDogWalking(on) {
   dogIsWalking = !!on;
   dogElements().forEach(el => el.classList.toggle("walking", on));
   if (USE_3D_BHUNTE) {
-    const dog = document.getElementById("dog");
-    if (dog && !currentPose) {
-      const want = bhunte3dImg(on ? "walk" : "idle");
-      if (dog.getAttribute("src") !== want) dog.setAttribute("src", want);
-    }
+    if (!currentPose) sync3dRigLayers();
     return;
   }
   // Tell the live Rive dog to walk too (only the grown-up .riv has a
@@ -1033,13 +1124,15 @@ function renderDog(xp, state) {
   const puppyCanvas = document.getElementById("dog-rive-puppy");
   const riveCanvas = document.getElementById("dog-rive");
   const grownupCanvas = document.getElementById("dog-rive-grownup");
-  // Static/3D image per stage: when USE_3D_BHUNTE is enabled, use the full
-  // 3D Bhunte sprite (Puppy/Young set for stages 0-1, Big Dog set for stage 2)
-  // for crisp 3D visuals with zero Rive splash screen.
-  const wantSrc = USE_3D_BHUNTE
-    ? bhunte3dImg(dogIsWalking ? "walk" : "idle")
-    : (isGrownup ? POSE_IMGS.grownup : isPuppy ? "assets/images/bhunte_puppy.svg" : "assets/images/bhunte.svg");
-  if (dog.getAttribute("src") !== wantSrc) dog.setAttribute("src", wantSrc);
+  // Static/3D image per stage: when USE_3D_BHUNTE is enabled, sync the live
+  // layered 3D rig (wagging tail + blinking eyes + grounded breathing).
+  if (USE_3D_BHUNTE) {
+    sync3dRigLayers();
+  } else {
+    const wantSrc = isGrownup ? POSE_IMGS.grownup : isPuppy ? "assets/images/bhunte_puppy.svg" : "assets/images/bhunte.svg";
+    const bodyImg = document.getElementById("dog-body") || dog;
+    if (bodyImg.getAttribute("src") !== wantSrc) bodyImg.setAttribute("src", wantSrc);
+  }
   const heroDogEl = document.getElementById("hero-dog");
   const wantHeroSrc = bhunte3dImg("idle");
   if (USE_3D_BHUNTE && heroDogEl && heroDogEl.getAttribute("src") !== wantHeroSrc) {
@@ -1188,6 +1281,10 @@ document.getElementById("dog").addEventListener("click", () => {
   dog.classList.remove("bounce");
   void dog.offsetWidth;
   dog.classList.add("bounce");
+  if (USE_3D_BHUNTE) {
+    triggerExcitedWag(2400);
+    spawnPoseParticles(["❤️", "✨", "🐾"]);
+  }
   play(stage === 0 ? "assets/audio/nepal-v1/dog_bark.m4a" : "assets/audio/nepal-v1/dog_bark_big.m4a");
 });
 // ---- Level Up! (feature #5) ----
@@ -1397,6 +1494,10 @@ function barkForStage() {
   const stage = dogStage();
   play(stage === 0 ? "assets/audio/nepal-v1/dog_bark.m4a" : "assets/audio/nepal-v1/dog_bark_big.m4a");
   showPetReaction();
+  if (USE_3D_BHUNTE) {
+    triggerExcitedWag(2400);
+    spawnPoseParticles(["❤️", "✨", "🐾"]);
+  }
   // A tap is a pet: the visible dog bounces happily (the static img has
   // its own click handler that does the same; this covers the Rive dogs).
   const visible = dogElements().find(el => el.style.display !== "none" && !el.hidden);
