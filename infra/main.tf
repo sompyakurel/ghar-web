@@ -503,7 +503,7 @@ resource "aws_cloudfront_response_headers_policy" "ghar_security_headers" {
     # (missions + My Ghar recordings). frame-ancestors is NOT set
     # here on purpose: X-Frame-Options DENY below already covers it.
     content_security_policy {
-      content_security_policy = "default-src 'self'; script-src 'self' https://unpkg.com https://accounts.google.com 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; frame-src https://accounts.google.com; connect-src 'self' https://backend-patient-wave-3724.fly.dev https://api.open-meteo.com https://unpkg.com https://cdn.jsdelivr.net https://accounts.google.com; object-src 'none'; base-uri 'self'"
+      content_security_policy = "default-src 'self'; script-src 'self' https://unpkg.com https://accounts.google.com 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; frame-src https://accounts.google.com; connect-src 'self' https://backend-patient-wave-3724.fly.dev https://api.open-meteo.com https://unpkg.com https://cdn.jsdelivr.net https://accounts.google.com; object-src 'none'; base-uri 'self'"
       override                = true
     }
     strict_transport_security {
@@ -554,7 +554,7 @@ resource "aws_cloudfront_response_headers_policy" "ghar_asset_headers" {
     # (missions + My Ghar recordings). frame-ancestors is NOT set
     # here on purpose: X-Frame-Options DENY below already covers it.
     content_security_policy {
-      content_security_policy = "default-src 'self'; script-src 'self' https://unpkg.com https://accounts.google.com 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; frame-src https://accounts.google.com; connect-src 'self' https://backend-patient-wave-3724.fly.dev https://api.open-meteo.com https://unpkg.com https://cdn.jsdelivr.net https://accounts.google.com; object-src 'none'; base-uri 'self'"
+      content_security_policy = "default-src 'self'; script-src 'self' https://unpkg.com https://accounts.google.com 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; frame-src https://accounts.google.com; connect-src 'self' https://backend-patient-wave-3724.fly.dev https://api.open-meteo.com https://unpkg.com https://cdn.jsdelivr.net https://accounts.google.com; object-src 'none'; base-uri 'self'"
       override                = true
     }
     strict_transport_security {
