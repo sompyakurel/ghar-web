@@ -47,7 +47,7 @@
   #levelup-btn[hidden] { display: none; }
 </style>
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=4"></script>
+<script defer src="assets/js/bhunte-rive.js?v=5"></script>
 </head>
 <body>
 <div class="prayer-bunting" aria-hidden="true"><div class="prayer-string"></div></div>
@@ -228,11 +228,11 @@ const TEEN_REWARDS = [
   { id: "basketball", ne: "बास्केटबल", en: "Basketball", emoji: "🏀", hint: "Teen mystery prize", earned: s => s.teenMystery === "basketball" },
   { id: "controller", ne: "भिडियो गेम", en: "Game Controller", emoji: "🎮", hint: "Teen mystery prize", earned: s => s.teenMystery === "controller" },
 ];
-// Trophy cell centers: 2 cells per shelf (fractions of the ROOM picture).
-const CELL_X = [0.10, 0.26];
+// Trophy cell centers: sits squarely on the wooden cabinet shelves (left side).
+const CELL_X = [0.165, 0.25];
 // Trophy centers: just above each shelf board so the trophy sits ON it.
 // Boards are at y 0.377 / 0.547 / 0.720 in the room picture.
-const SHELF_Y = [0.345, 0.515, 0.69];
+const SHELF_Y = [0.342, 0.512, 0.684];
 const STAGE_NAMES = ["Puppy", "Young Dog", "Big Dog"];
 const STAGE_WIDTH = [20, 25, 30]; // % of the stage width, per stage
 // Bhunte pose pictures (AI-generated).
@@ -1324,7 +1324,7 @@ function ensureStageRives(stage) {
   if (stage === 0) {
     if (!window.mygharPuppy) {
       window.mygharPuppy = window.GharBhunte.mount("dog", {
-        src: "assets/rive/puppy.riv",
+        src: "assets/rive/puppy.riv?v=2",
         canvasId: "dog-rive-puppy",
         onTap: barkForStage,
         onReady: riveReady,
@@ -1333,7 +1333,7 @@ function ensureStageRives(stage) {
     }
     if (!window.mygharHeroPuppy) {
       window.mygharHeroPuppy = window.GharBhunte.mount("hero-dog", {
-        src: "assets/rive/puppy.riv",
+        src: "assets/rive/puppy.riv?v=2",
         canvasId: "hero-dog-rive-puppy",
         onTap: barkForStage,
         onReady: riveReady,
