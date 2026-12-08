@@ -344,54 +344,17 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
   0%, 100% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(0) scale(1); }
   50% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(2px) scale(1.03, 0.97); }
 }
-/* Live 3D Bhunte rig: grounded breathing, real wagging tail, organic blinking */
-.myghar-dog-rig {
-  aspect-ratio: 1 / 1;
-  animation: dog-live-breathe 2.9s ease-in-out infinite;
-  transform-origin: center bottom;
+/* Live 3D Rive canvas: Rive drives real grounded 4-leg stepping, breathing,
+   tail wagging, and blinking inside the artboard — disable CSS floating bob/rock
+   so Bhunte's paws stay firmly planted on the rug while walking and idling. */
+canvas.myghar-dog,
+canvas.myghar-dog.walking {
+  animation: none;
+  transform: translateX(-50%) scaleX(var(--flip, 1));
+  bottom: 2.5%;
 }
-.myghar-dog-rig .dog-body,
-.myghar-dog-rig .dog-tail,
-.myghar-dog-rig .dog-blink-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-}
-.myghar-dog-rig .dog-tail {
-  z-index: 1;
-  animation: dog-tail-wag 0.9s ease-in-out infinite;
-  will-change: transform;
-}
-.myghar-dog-rig:hover .dog-tail,
-.myghar-dog-rig.excited .dog-tail {
-  animation: dog-tail-wag-fast 0.28s ease-in-out infinite;
-}
-.myghar-dog-rig .dog-body {
-  z-index: 2;
-}
-.myghar-dog-rig .dog-blink-svg {
-  z-index: 3;
-  opacity: 0;
-  transition: opacity 75ms ease-in-out;
-}
-.myghar-dog-rig .dog-blink-svg.blinking {
-  opacity: 1;
-}
-@keyframes dog-live-breathe {
-  0%, 100% { transform: translateX(-50%) scaleX(var(--flip, 1)) scaleY(1) rotate(0deg); }
-  50% { transform: translateX(-50%) scaleX(var(--flip, 1)) scaleY(1.024) scaleX(0.994) rotate(0.6deg); }
-}
-@keyframes dog-tail-wag {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(13deg); }
-}
-@keyframes dog-tail-wag-fast {
-  0%, 100% { transform: rotate(-16deg); }
-  50% { transform: rotate(19deg); }
+canvas.myghar-dog.bounce {
+  animation: none;
 }
 /* Fetch ball: positioned by JS (left/bottom in %) so it can be thrown,
    land, and be carried back at the dog's mouth. The left/bottom
