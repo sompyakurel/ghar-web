@@ -674,29 +674,6 @@ function renderTrophies(state) {
   wrap.innerHTML = "";
   EARNED.filter(d => d.earned(state)).forEach(d => {
     const delta = layout[d.id] || [0, 0];
-    if (item.id === "suga") {
-      // Live 3D Pixar Suga (mirrors iOS RiveSugaView.swift): blinking,
-      // breathing sway, curious head tilts, wing-flap talk, and banana eat.
-      // Normalized 512x512 canvas width = item.w * 1.34 preserves exact
-      // perch height while giving his wings room to spread out when talking!
-      const el = document.createElement("div");
-      el.className = "myghar-shop-item myghar-suga" + (arranging ? " arranging" : "");
-      el.dataset.id = item.id;
-      el.style.left = ((item.x + delta[0]) * 100) + "%";
-      el.style.top = ((item.y + delta[1]) * 100) + "%";
-      el.style.width = (item.w * 1.34).toFixed(2) + "%";
-      const sprite = document.createElement("img");
-      sprite.className = "suga-sprite";
-      sprite.src = "assets/images/myghar/suga_3d_idle.png";
-      sprite.alt = sugaName() + " the parrot";
-      el.appendChild(sprite);
-      el.addEventListener("click", () => onTap(el));
-      makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
-      wrap.appendChild(el);
-      if (window.GharSuga) window.GharSuga.register(sprite);
-      if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
-      return;
-    }
     const el = document.createElement("img");
     el.src = `assets/images/myghar/${d.id}.png`;
     el.alt = d.id;
@@ -941,29 +918,6 @@ function renderMysteryItems() {
   const owned = mysteryOwned();
   MYSTERY.filter(item => owned.includes(item.id) && !shopIsStored(item.id)).forEach(item => {
     const delta = layout[item.id] || [0, 0];
-    if (item.id === "suga") {
-      // Live 3D Pixar Suga (mirrors iOS RiveSugaView.swift): blinking,
-      // breathing sway, curious head tilts, wing-flap talk, and banana eat.
-      // Normalized 512x512 canvas width = item.w * 1.34 preserves exact
-      // perch height while giving his wings room to spread out when talking!
-      const el = document.createElement("div");
-      el.className = "myghar-shop-item myghar-suga" + (arranging ? " arranging" : "");
-      el.dataset.id = item.id;
-      el.style.left = ((item.x + delta[0]) * 100) + "%";
-      el.style.top = ((item.y + delta[1]) * 100) + "%";
-      el.style.width = (item.w * 1.34).toFixed(2) + "%";
-      const sprite = document.createElement("img");
-      sprite.className = "suga-sprite";
-      sprite.src = "assets/images/myghar/suga_3d_idle.png";
-      sprite.alt = sugaName() + " the parrot";
-      el.appendChild(sprite);
-      el.addEventListener("click", () => onTap(el));
-      makeDraggable(el, item, document.getElementById("stage"), item.x, item.y);
-      wrap.appendChild(el);
-      if (window.GharSuga) window.GharSuga.register(sprite);
-      if (arranging) wrap.appendChild(putAwayButton(item, item.x + delta[0], item.y + delta[1]));
-      return;
-    }
     const el = document.createElement("img");
     el.src = `assets/images/myghar/${item.img}`;
     el.alt = item.en;
