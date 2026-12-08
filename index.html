@@ -57,12 +57,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=54">
 <link rel="stylesheet" href="ask.css?v=8">
 <link rel="stylesheet" href="friends.css?v=5">
 <link rel="stylesheet" href="unlock.css?v=7">
 <script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
-<script defer src="assets/js/bhunte-rive.js?v=6"></script>
+<script defer src="assets/js/bhunte-rive.js?v=8"></script>
 <style>
   /* First-visit tour: Bhunte shows new families where the basics are. */
   #tour-dim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 60; }
@@ -157,7 +157,7 @@
         </a>
       </div>
     </div>
-    <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
+    <p class="home-greeting"><img class="home-greeting-dog" src="assets/images/myghar/bhunte_3d_avatar.png" alt="Bhunte the dog" width="44" height="44"> Namaste! 👋 Bhunte missed you — <a id="greeting-link" href="#decks">continue learning</a> <span id="greeting-tail">where you left off.</span></p>
   </header>
   <p class="testmode" id="testmode" hidden>🧪 Test mode — all decks unlocked. <a href="index.html?test=off">Turn off</a></p>
 
@@ -176,7 +176,7 @@
   <section class="home-section" id="lessons">
     <div class="lessons-layout">
       <div class="motivation" id="motivation">
-        <img class="motivation-dog" id="bhunte-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog" title="Tap me to hear me talk!" decoding="async" loading="lazy">
+        <img class="motivation-dog" id="bhunte-dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte the dog" title="Tap me to hear me talk!" decoding="async" loading="lazy">
         <div class="motivation-body">
           <p class="motivation-bubble" id="bhunte-says"><span class="bubble-ne" id="bhunte-ne">नमस्ते! म भुन्ते हुँ। सँगै नेपाली सिकौं। एउटा पाठ पूरा गरेर XP कमाऔं!</span><span class="bubble-en" id="bhunte-en">Namaste! I'm Bhunte. Let's learn Nepali together. Finish a lesson to earn XP!</span></p>
           <p class="motivation-hint">👆 Tap Bhunte to hear him talk</p>
@@ -494,6 +494,7 @@ let homeBhunte = null;
 function mountHomeBhunte() {
   if (!window.GharBhunte || !window.GharBhunte.mount || homeBhunte) return;
   homeBhunte = window.GharBhunte.mount("bhunte-dog", {
+    src: "assets/rive/puppy.riv?v=6",
     onTap: () => {
       bhuntePlayer.pause();
       bhuntePlayer.src = bhunteLine;
@@ -828,7 +829,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       const card = `<span class="path-card ${side}">${isCurrent ? `<span class="upnext">▶ UP NEXT</span>` : ""}<h3>${esc(deck.title)}</h3><p>${meta}</p></span>`;
       const stone = `<span class="path-stone">${stoneInner}${badge ? `<span class="path-badge">${badge}</span>` : ""}</span>`;
       const guide = isCurrent
-        ? `<img class="path-guide ${side === "left" ? "right" : "left"}" src="assets/images/bhunte.svg" alt="Bhunte waits here">`
+        ? `<img class="path-guide ${side === "left" ? "right" : "left"}" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte waits here">`
         : `<span></span>`;
       row.innerHTML = side === "left" ? card + stone + guide : guide + stone + card;
       if (!st.open) row.addEventListener("click", e => { e.preventDefault(); showDeckPreview(deck); });
@@ -938,7 +939,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
 <div id="tour-dim" hidden></div>
 <div id="tour-card" role="dialog" aria-label="Ghar tour" hidden>
   <div class="tour-top">
-    <img id="tour-bhunte" src="assets/images/bhunte.svg" alt="Bhunte">
+    <img id="tour-bhunte" src="assets/images/myghar/bhunte_3d_avatar.png" alt="Bhunte">
     <div>
       <p id="tour-en"></p>
       <p id="tour-ne"></p>
@@ -954,7 +955,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   </div>
 </div>
 <dialog id="tour-welcome" aria-labelledby="tour-welcome-title">
-  <img src="assets/images/bhunte.svg" alt="Bhunte">
+  <img src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte">
   <h2 id="tour-welcome-title">Namaste! I'm Bhunte 👋</h2>
   <p>New to Ghar? Let me show you around — where to learn, play, and find your room. It takes about a minute, and I'll talk you through it in Nepali.</p>
   <button type="button" id="tour-start">▶️ Take the tour</button>

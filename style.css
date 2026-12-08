@@ -222,7 +222,9 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
 @keyframes celeb-pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes confetti-fall { from { transform: translateY(0) rotate(0deg); opacity: 1; } to { transform: translateY(105vh) rotate(720deg); opacity: .6; } }
 .motivation-dog { animation: moti-bob 2.4s ease-in-out infinite; }
+canvas.motivation-dog { animation: none; }
 .motivation-dog.bounce { animation: moti-bounce .5s ease; }
+canvas.motivation-dog.bounce { animation: none; }
 .motivation-dog.celebrating { animation: dog-celebrate 1s ease infinite; }
 @keyframes dog-celebrate { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-12px) rotate(-3deg); } 50% { transform: translateY(0) rotate(0deg); } 75% { transform: translateY(-12px) rotate(3deg); } }
 .celebration-dog { width: 96px; height: 96px; margin: 0 auto 8px; display: block; }
@@ -768,7 +770,7 @@ button.path-row { background: none; border: none; padding: 0; font: inherit; wid
 .lessons-layout { display: flex; gap: clamp(24px, 4vw, 64px); align-items: flex-start; }
 .lessons-layout .motivation { flex: 0 0 360px; flex-direction: column; align-items: center; text-align: center; margin-bottom: 0; position: sticky; top: 82px; }
 .lessons-layout .motivation-body { width: 100%; }
-.lessons-layout .motivation-dog { width: 124px; height: 124px; margin-bottom: 4px; }
+.lessons-layout .motivation-dog { width: 148px; height: 148px; margin-bottom: 4px; }
 .lessons-layout .lessons-right { flex: 1; min-width: 0; }
 @media (max-width: 820px) {
   .lessons-layout { flex-direction: column; }
