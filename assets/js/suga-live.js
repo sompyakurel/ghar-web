@@ -7,10 +7,10 @@
 // - Imperative triggers: tap(), talk(ms), eat(ms), celebrate(ms)
 (function () {
   var SPRITES = {
-    idle:  "assets/images/myghar/suga_3d_idle.png",
-    blink: "assets/images/myghar/suga_3d_blink.png",
-    talk:  "assets/images/myghar/suga_3d_talk.png",
-    eat:   "assets/images/myghar/suga_3d_eat.png",
+    idle:  "assets/images/myghar/suga_3d_idle.png?v=2",
+    blink: "assets/images/myghar/suga_3d_blink.png?v=2",
+    talk:  "assets/images/myghar/suga_3d_talk.png?v=2",
+    eat:   "assets/images/myghar/suga_3d_eat.png?v=2",
   };
 
   // Preload all 4 poses once so blinking & wing-flapping have zero hitch.

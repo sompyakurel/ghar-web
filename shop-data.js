@@ -15,8 +15,8 @@
 // Shop items also carry a price (XP). Mystery items do not.
 const SHOP = [
   { id: "suga", ne: "सुगा", en: "Suga the parrot", emoji: "🦜", price: 140,
-    img: "suga.png", x: 0.92, y: 0.56, w: 10, audio: "suga",
-    stand: { img: "suga_stand.png", x: 0.92, y: 0.79, w: 12 } },
+    img: "suga.png", x: 0.86, y: 0.612, w: 10, audio: "suga",
+    stand: { img: "suga_stand.png", x: 0.86, y: 0.79, w: 12 } },
   { id: "tulsi", ne: "तुलसी", en: "Tulsi plant", emoji: "🪴", price: 15,
     img: "tulsi.png", x: 0.89, y: 0.92, w: 6.5, audio: "tulsi" },
   { id: "mandir", ne: "मन्दिर", en: "Mini temple", emoji: "🛕", price: 175,
