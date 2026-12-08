@@ -29,13 +29,87 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=54">
+<script defer src="https://unpkg.com/@rive-app/webgl2@2.49.4/rive.js" integrity="sha384-RV9aehPhuWkr3poRCN7kYUCRgVmGp02K4UDD9mCdz+3WJC7iu76qMwbys1ctuK7T" crossorigin="anonymous"></script>
+<script defer src="assets/js/bhunte-rive.js?v=8"></script>
 <style>
+  /* Unlock Bhunte 3D preview inside Missions teaser card */
+  .dog-teaser-body { display: flex; gap: 18px; align-items: center; margin-top: 10px; }
+  .dog-teaser-stage {
+    position: relative;
+    flex-shrink: 0;
+    width: 156px;
+    height: 118px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: url("assets/images/myghar/room.webp") center 72% / cover no-repeat, #f5e6cc;
+    border: 2px solid rgba(180, 140, 88, 0.4);
+    box-shadow: 0 4px 14px rgba(45, 28, 12, 0.14);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .dog-teaser-pet {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 2px;
+    object-fit: contain;
+    cursor: pointer;
+    filter: drop-shadow(0 4px 8px rgba(38, 24, 12, 0.28));
+  }
+  .dog-teaser-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: rgba(255, 252, 244, 0.92);
+    color: #3a2716;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+  }
+  .dog-teaser-info { flex: 1; min-width: 0; }
+  .dog-teaser-evo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 10px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: var(--cream, #fdf6e9);
+    border: 1px solid var(--border-light, #eadfce);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-brown, #5a4636);
+  }
+  .dog-teaser-evo img { width: 38px; height: 38px; object-fit: contain; }
+  .dog-teaser-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border-light, #eadfce);
+    overflow: hidden;
+    margin: 6px 0 10px;
+  }
+  .dog-teaser-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #43a047, #66bb6a);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  @media (max-width: 560px) {
+    .dog-teaser-body { flex-direction: column; text-align: center; }
+    .dog-teaser-stage { width: 184px; height: 132px; }
+    .dog-teaser-pet { width: 108px; height: 108px; }
+  }
   /* All-missions celebration: Bhunte earned. Shows once. */
   #dog-celebration { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 60; display: flex; align-items: center; justify-content: center; }
   #dog-celebration[hidden] { display: none; }
   .dog-celebration-card { background: #fff; border-radius: 20px; padding: 28px 24px; text-align: center; width: min(420px, calc(100vw - 32px)); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
   .dog-celebration-card .dog-emoji { font-size: 64px; line-height: 1; }
+  .dog-celebration-card .dog-celebration-img { width: 128px; height: 128px; object-fit: contain; margin: 0 auto 4px; display: block; }
   .dog-celebration-card h2 { margin: 12px 0 6px; font-size: 24px; }
   .dog-celebration-card p { margin: 0 0 16px; color: #4a3f35; font-size: 16px; line-height: 1.5; }
   .dog-celebration-card .quiz-next { display: inline-block; text-decoration: none; margin: 0 4px 8px; }
@@ -65,8 +139,23 @@
       <div><span class="mission-title-en">🐶 Unlock Bhunte!</span></div>
       <span class="mission-badge" id="dog-teaser-badge"></span>
     </div>
-    <p class="mission-prompt">Finish ALL 10 missions to unlock your dog Bhunte for My Ghar.</p>
-    <div class="mission-actions"><a class="quiz-next" href="myghar.html" style="text-decoration:none;">🏠 See My Ghar</a></div>
+    <div class="dog-teaser-body">
+      <div class="dog-teaser-stage" title="Tap Bhunte to say hi!">
+        <span class="dog-teaser-tag">✨ Preview</span>
+        <img class="dog-teaser-pet" id="teaser-dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Preview of 3D Bhunte in My Ghar">
+      </div>
+      <div class="dog-teaser-info">
+        <p class="mission-prompt" style="margin:0;">Finish ALL 10 missions to unlock your live 3D dog Bhunte in My Ghar — feed him, play fetch, and watch him grow!</p>
+        <div class="dog-teaser-bar" aria-hidden="true"><div class="dog-teaser-bar-fill" id="dog-teaser-bar-fill"></div></div>
+        <div class="dog-teaser-evo">
+          <img src="assets/images/myghar/bhunte_3d_idle.png" alt="Puppy Bhunte">
+          <span>Puppy →</span>
+          <img src="assets/images/myghar/bhunte_3d_big_idle.png" alt="Big Dog Bhunte">
+          <span>Big Dog</span>
+        </div>
+        <div class="mission-actions" style="margin-top:0;"><a class="quiz-next" href="myghar.html" style="text-decoration:none;">🏠 See My Ghar</a></div>
+      </div>
+    </div>
   </div>
   <div class="mission-card" id="teen-rewards-card">
     <div class="mission-head">
@@ -100,7 +189,7 @@
 <!-- All 10 pack missions done: Bhunte earned. Shows once. -->
 <div id="dog-celebration" hidden>
   <div class="dog-celebration-card">
-    <div class="dog-emoji">🎉🐶</div>
+    <img class="dog-celebration-img" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte unlocked!">
     <h2>You did it! All missions complete!</h2>
     <p>You finished all 10 missions — Bhunte is yours now! He's waiting for you in My Ghar.</p>
     <a href="myghar.html" class="quiz-next">See Bhunte in My Ghar →</a>
@@ -431,6 +520,22 @@ function renderDaily() {
   }
 }
 // --- Dog teaser: finish ALL 10 pack missions to unlock Bhunte ---
+let teaserRive = null;
+function mountTeaserBhunte() {
+  if (teaserRive || !window.GharBhunte || !window.GharBhunte.mount) return;
+  const el = document.getElementById("dog-teaser");
+  if (!el || el.hidden) return;
+  teaserRive = window.GharBhunte.mount("teaser-dog", {
+    src: "assets/rive/puppy.riv?v=6",
+    canvasId: "teaser-dog-rive",
+    onTap: () => {
+      try {
+        const bark = new Audio("assets/audio/nepal-v1/dog_bark.m4a");
+        bark.play().catch(() => {});
+      } catch (e) {}
+    },
+  });
+}
 function renderDogTeaser() {
   const done = pack ? pack.missions.filter(m => completed.has(m.id)).length : 0;
   const total = pack ? pack.missions.length : 10;
@@ -438,7 +543,11 @@ function renderDogTeaser() {
   if (done >= total) { el.hidden = true; return; }
   el.hidden = false;
   document.getElementById("dog-teaser-badge").textContent = `${done} of ${total} missions`;
+  const fill = document.getElementById("dog-teaser-bar-fill");
+  if (fill) fill.style.width = Math.min(100, Math.round((done / Math.max(1, total)) * 100)) + "%";
+  mountTeaserBhunte();
 }
+document.addEventListener("DOMContentLoaded", mountTeaserBhunte);
 // --- Teen rewards card: mystery prize at 4, soccer ball at all 8 ---
 function renderTeenRewards() {
   const n = teenDoneCount();
