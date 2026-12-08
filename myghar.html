@@ -66,7 +66,7 @@
     <button class="quiz-next" id="tidy-btn" type="button" title="Reset all room items into clean, non-overlapping zones">✨ Tidy Room</button>
   </div>
   <div class="myghar-hero">
-    <img class="myghar-hero-dog" id="hero-dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
+    <img class="myghar-hero-dog" id="hero-dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte the dog">
     <div class="myghar-hero-text">
       <h2>Namaste! 👋</h2>
       <p>Bhunte missed you. Ready to learn some Nepali today?</p>
@@ -84,8 +84,8 @@
     </div>
     <div id="pet-bubble" class="myghar-pet-bubble" hidden></div>
     <div id="shop-items"></div>
-    <img class="myghar-dog" id="dog" src="assets/images/bhunte.svg" alt="Bhunte the dog">
-    <img class="myghar-dog" id="dog-pose" src="assets/images/myghar/bhunte_sleep.webp" alt="Bhunte" hidden>
+    <img class="myghar-dog" id="dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte the dog">
+    <img class="myghar-dog" id="dog-pose" src="assets/images/myghar/bhunte_3d_sleep.png" alt="Bhunte" hidden>
     <span id="fetch-ball" hidden>🎾</span>
     <div class="myghar-dog-locked" id="dog-locked" hidden></div>
   </div>
@@ -128,7 +128,7 @@
   <div class="celebration" id="celebration" hidden>
     <div class="confetti" id="confetti"></div>
     <div class="celebration-card">
-      <img class="celebration-dog" src="assets/images/bhunte.svg" alt="Bhunte">
+      <img class="celebration-dog" src="assets/images/myghar/bhunte_3d_idle.png" alt="Bhunte">
       <div class="celebration-emoji">🎉</div>
       <div class="celebration-title" id="celebration-title">Bhunte grew!</div>
       <div class="celebration-sub" id="celebration-sub"></div>
@@ -239,6 +239,31 @@ const STAGE_WIDTH = [20, 25, 30]; // % of the stage width, per stage
 // Puppy poses match the baby puppy; grown-up poses match the Big-stage dog.
 // showPose picks the grown-up set at stage 2 (150+ bones) so Sleep/Feed/Fetch
 // no longer swap the grown-up dog for a puppy.
+// Full 3D Pixar/clay Bhunte sprites (transparent PNGs for every action,
+// zero Rive watermark). Preloaded on startup for instant zero-flicker swaps.
+// Stage 0/1 uses Puppy/Young 3D Bhunte; Stage 2 uses grown-up Big Dog 3D Bhunte.
+const USE_3D_BHUNTE = true;
+const BHUNTE_3D = {
+  idle: "assets/images/myghar/bhunte_3d_idle.png",
+  walk: "assets/images/myghar/bhunte_3d_walk.png",
+  sleep: "assets/images/myghar/bhunte_3d_sleep.png",
+  eat: "assets/images/myghar/bhunte_3d_eat.png",
+  fetch: "assets/images/myghar/bhunte_3d_fetch.png",
+};
+const BHUNTE_3D_BIG = {
+  idle: "assets/images/myghar/bhunte_3d_big_idle.png",
+  walk: "assets/images/myghar/bhunte_3d_big_walk.png",
+  sleep: "assets/images/myghar/bhunte_3d_big_sleep.png",
+  eat: "assets/images/myghar/bhunte_3d_big_eat.png",
+  fetch: "assets/images/myghar/bhunte_3d_big_fetch.png",
+};
+function bhunte3dImg(pose) {
+  const set = dogStage() === 2 ? BHUNTE_3D_BIG : BHUNTE_3D;
+  return set[pose] || set.idle;
+}
+if (USE_3D_BHUNTE) {
+  [...Object.values(BHUNTE_3D), ...Object.values(BHUNTE_3D_BIG)].forEach(src => { const i = new Image(); i.src = src; });
+}
 const POSE_IMGS = {
   sleep: "assets/images/myghar/bhunte_sleep.png",
   eat: "assets/images/myghar/bhunte_eat.png",
@@ -249,6 +274,7 @@ const POSE_IMGS = {
   fetch_grownup: "assets/images/myghar/bhunte_grownup_fetch.png",
 };
 function poseImgFor(pose) {
+  if (USE_3D_BHUNTE) return bhunte3dImg(pose);
   const isGrownup = dogStage() === 2;
   if (isGrownup && POSE_IMGS[pose + "_grownup"]) return POSE_IMGS[pose + "_grownup"];
   return POSE_IMGS[pose];
@@ -284,8 +310,18 @@ function setDogLeft(pct, seconds) {
   });
   dogRoamX = pct;
 }
+let dogIsWalking = false;
 function setDogWalking(on) {
+  dogIsWalking = !!on;
   dogElements().forEach(el => el.classList.toggle("walking", on));
+  if (USE_3D_BHUNTE) {
+    const dog = document.getElementById("dog");
+    if (dog && !currentPose) {
+      const want = bhunte3dImg(on ? "walk" : "idle");
+      if (dog.getAttribute("src") !== want) dog.setAttribute("src", want);
+    }
+    return;
+  }
   // Tell the live Rive dog to walk too (only the grown-up .riv has a
   // "walk" input; Puppy/Young ignore it). The CSS bob is the fallback
   // when the .riv is not loaded.
@@ -597,6 +633,11 @@ function refreshXPLabel() {
   if (el) el.textContent = spendableXP();
 }
 function readState() {
+  if ((location.hostname === "127.0.0.1" || location.hostname === "localhost") && new URLSearchParams(location.search).get("preview") === "big") {
+    localStorage.setItem("ghar.dog.stage", "2");
+    localStorage.setItem("ghar.dog.bones", "200");
+    return { xp: 250, missionsDone: 10, missionsVerified: 10, teenDone: 0, decksDone: 5, streak: 7, trophyCount: 4 };
+  }
   const xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
   let missionsDone = 0, missionsVerified = 0, teenDone = 0;
   try {
@@ -992,10 +1033,18 @@ function renderDog(xp, state) {
   const puppyCanvas = document.getElementById("dog-rive-puppy");
   const riveCanvas = document.getElementById("dog-rive");
   const grownupCanvas = document.getElementById("dog-rive-grownup");
-  // Static fallback image per stage: baby puppy SVG (Puppy), Bhunte SVG
-  // (Young), grown-up picture (Big).
-  const wantSrc = isGrownup ? POSE_IMGS.grownup : isPuppy ? "assets/images/bhunte_puppy.svg" : "assets/images/bhunte.svg";
+  // Static/3D image per stage: when USE_3D_BHUNTE is enabled, use the full
+  // 3D Bhunte sprite (Puppy/Young set for stages 0-1, Big Dog set for stage 2)
+  // for crisp 3D visuals with zero Rive splash screen.
+  const wantSrc = USE_3D_BHUNTE
+    ? bhunte3dImg(dogIsWalking ? "walk" : "idle")
+    : (isGrownup ? POSE_IMGS.grownup : isPuppy ? "assets/images/bhunte_puppy.svg" : "assets/images/bhunte.svg");
   if (dog.getAttribute("src") !== wantSrc) dog.setAttribute("src", wantSrc);
+  const heroDogEl = document.getElementById("hero-dog");
+  const wantHeroSrc = bhunte3dImg("idle");
+  if (USE_3D_BHUNTE && heroDogEl && heroDogEl.getAttribute("src") !== wantHeroSrc) {
+    heroDogEl.setAttribute("src", wantHeroSrc);
+  }
   // A pose (sleep/eat/fetch) owns the dog area while it is showing — leave
   // the dog/canvas visibility alone until the pose clears.
   if (!currentPose) {
@@ -1198,7 +1247,7 @@ function showPose(pose) {
   currentPose = pose;
   if (poseTimer) { clearTimeout(poseTimer); poseTimer = null; }
   const rive = activeStageRive();
-  const useLiveRive = !!(rive && rive.ready && (
+  const useLiveRive = !USE_3D_BHUNTE && !!(rive && rive.ready && (
     pose === "fetch" ||
     (pose === "sleep" && rive.hasInput && rive.hasInput("sleep")) ||
     (pose === "eat" && rive.hasInput && rive.hasInput("eat"))
@@ -1219,7 +1268,11 @@ function showPose(pose) {
     if (grownupCanvas) grownupCanvas.style.display = "none";
     img.src = poseImgFor(pose);
     img.hidden = false;
+    img.classList.toggle("pose-sleep", pose === "sleep");
+    img.classList.toggle("pose-eat", pose === "eat");
     img.style.width = STAGE_WIDTH[dogStage()] + "%";
+    if (pose === "eat") spawnPoseParticles(["🍖", "🦴", "✨"]);
+    else if (pose === "sleep") spawnPoseParticles(["💤", "🌙", "💤"]);
   }
   const ball = document.getElementById("fetch-ball");
   if (pose === "fetch") {
@@ -1239,7 +1292,10 @@ function clearPose() {
   setDogWalking(false);
   const rive = activeStageRive();
   if (rive && rive.sleep) rive.sleep(false);
-  if (img) img.hidden = true;
+  if (img) {
+    img.hidden = true;
+    img.classList.remove("pose-sleep", "pose-eat");
+  }
   const ball = document.getElementById("fetch-ball");
   if (ball) ball.hidden = true;
   document.getElementById("hint").textContent = "Tap Bhunte and he'll bark! 🐶";
@@ -1359,6 +1415,7 @@ function riveReady() {
 // of 6 simultaneous hidden canvases, preventing Safari/mobile WebGL eviction
 // and unnecessary GPU drain). Level-ups mount the new stage on demand.
 function ensureStageRives(stage) {
+  if (USE_3D_BHUNTE) return;
   if (!window.GharBhunte || !window.GharBhunte.mount) return;
   if (stage === 0) {
     if (!window.mygharPuppy) {
@@ -1967,7 +2024,7 @@ GharAuth.pull().catch(() => {}).then(async () => {
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
 <button type="button" class="ask-fab" id="ask-fab" aria-expanded="false" aria-controls="ask-panel" popovertarget="ask-panel" aria-label="Ask Bhunte a question">
-  <img src="assets/images/bhunte.svg" alt="" aria-hidden="true">
+  <img src="assets/images/myghar/bhunte_3d_avatar.png" alt="" aria-hidden="true">
   <span>Ask Bhunte</span>
 </button>
 <div class="ask-panel" id="ask-panel" popover="auto" role="dialog" aria-label="Ask Bhunte">

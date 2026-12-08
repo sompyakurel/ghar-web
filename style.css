@@ -334,6 +334,16 @@ header p { color: #4a3f35; margin: 0; font-size: 20px; font-weight: 700; }
   25% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(-6px) rotate(-2deg); }
   75% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(-2px) rotate(2deg); }
 }
+.myghar-dog.pose-sleep { animation: dog-sleep-breathe 3.2s ease-in-out infinite; }
+@keyframes dog-sleep-breathe {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--flip, 1)) scaleY(1); }
+  50% { transform: translateX(-50%) scaleX(var(--flip, 1)) scaleY(1.035) translateY(-1px); }
+}
+.myghar-dog.pose-eat { animation: dog-eat-chomp 0.65s ease-in-out infinite; }
+@keyframes dog-eat-chomp {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(0) scale(1); }
+  50% { transform: translateX(-50%) scaleX(var(--flip, 1)) translateY(2px) scale(1.03, 0.97); }
+}
 /* Fetch ball: positioned by JS (left/bottom in %) so it can be thrown,
    land, and be carried back at the dog's mouth. The left/bottom
    transitions make every move glide smoothly. */
