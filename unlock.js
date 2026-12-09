@@ -1,4 +1,4 @@
-/* GharUnlock — the $7.99 one-time unlock offer modal.
+/* GharUnlock — the $9.99 one-time unlock offer modal.
    Used by the header Unlock button and the post-lesson prompt on the
    home page. States plainly that the payment is ONE-TIME (no
    subscription) before the parent is sent to Stripe Checkout. */
@@ -28,7 +28,7 @@
           '<button class="unlock-x" type="button" aria-label="Close">✕</button>' +
           '<div class="unlock-emoji">🔓</div>' +
           '<h2 class="unlock-title">Unlock everything</h2>' +
-          '<p class="unlock-price">$7.99 <span>one-time payment</span></p>' +
+          '<p class="unlock-price">$9.99 <span>one-time payment</span></p>' +
           '<p class="unlock-note">No subscription. No renewals.<br>Pay once — yours forever.</p>' +
           '<ul class="unlock-list">' +
             '<li>✓ All 22 lessons</li>' +
@@ -38,7 +38,7 @@
             '<li>✓ 100 Bhunte questions a day</li>' +
           '</ul>' +
           (signedIn
-            ? '<button class="unlock-go" type="button">Unlock now — $7.99 one time</button>'
+            ? '<button class="unlock-go" type="button">Unlock now — $9.99 one time</button>'
             : '<a class="unlock-go unlock-go-link" href="signin.html">Sign in to unlock →</a>') +
           '<p class="unlock-err" hidden></p>' +
           '<button class="unlock-later" type="button">Not now</button>' +
@@ -60,7 +60,7 @@
           await GharAuth.startCheckout();
         } catch (e) {
           go.disabled = false;
-          go.textContent = "Unlock now — $7.99 one time";
+          go.textContent = "Unlock now — $9.99 one time";
           err.textContent = "Could not start checkout — check your connection and try again.";
           err.hidden = false;
         }

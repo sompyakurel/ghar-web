@@ -1035,7 +1035,7 @@ GharAuth.pull().catch(() => {}).then(() => syncBaghchalGames()).then(() => {
     if (lockEl) { lockEl.style.display = "flex"; return; }
     lockEl = document.createElement("div");
     lockEl.style.cssText = "position:fixed;inset:0;z-index:999;background:#fff3e0;display:flex;align-items:center;justify-content:center;padding:20px;";
-    lockEl.innerHTML = '<div class="quiz-lock"><div class="big">🔒</div><h1>Bagh-Chal</h1><p>This game unlocks with Ghar Premium. Balloon Pop is the free game.</p><p><button class="unlock-prompt-btn" type="button" data-unlock-open>🔓 Unlock everything — $7.99 one time</button></p><p><a href="index.html">← Home</a></p></div>';
+    lockEl.innerHTML = '<div class="quiz-lock"><div class="big">🔒</div><h1>Bagh-Chal</h1><p>This game unlocks with Ghar Premium. Balloon Pop is the free game.</p><p><button class="unlock-prompt-btn" type="button" data-unlock-open>🔓 Unlock everything — $9.99 one time</button></p><p><a href="index.html">← Home</a></p></div>';
     document.body.appendChild(lockEl);
   }
   function hideLock() { if (lockEl) lockEl.style.display = "none"; }

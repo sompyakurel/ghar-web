@@ -205,7 +205,7 @@ let xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
 // --- Premium locks (match the app) ---
 // The app's free missions are only these two. The other 8 pack missions,
 // all 8 teen missions, and the Streak Challenge are Premium. TEST mode
-// and a server unlock (Stripe $7.99) open everything, same as the decks.
+// and a server unlock (Stripe $9.99) open everything, same as the decks.
 function isTestUnlock() {
   const q = new URLSearchParams(location.search);
   localStorage.removeItem("ghar.testUnlock"); // ?test bypass removed 2026-11-16 (payments live)
@@ -384,7 +384,7 @@ function render() {
       </div>
       <p class="mission-prompt">Unlocks with Ghar Premium.</p>
       <div class="mission-actions">
-        <button class="quiz-next mission-unlock">🔓 Unlock — $7.99</button>
+        <button class="quiz-next mission-unlock">🔓 Unlock — $9.99</button>
       </div>`;
       wireUnlockButton(card.querySelector(".mission-unlock"));
       wrap.appendChild(card);
@@ -456,7 +456,7 @@ function renderDaily() {
     actions.innerHTML = "";
     const b = document.createElement("button");
     b.className = "quiz-next";
-    b.textContent = "🔓 Unlock — $7.99";
+    b.textContent = "🔓 Unlock — $9.99";
     wireUnlockButton(b);
     actions.appendChild(b);
     return;
@@ -589,7 +589,7 @@ function renderTeen() {
       </div>
       <p class="mission-prompt">Unlocks with Ghar Premium.</p>
       <div class="mission-actions">
-        <button class="quiz-next mission-unlock">🔓 Unlock — $7.99</button>
+        <button class="quiz-next mission-unlock">🔓 Unlock — $9.99</button>
       </div>`;
       wireUnlockButton(card.querySelector(".mission-unlock"));
       wrap.appendChild(card);

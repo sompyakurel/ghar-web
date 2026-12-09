@@ -94,7 +94,7 @@ const GharAuth = {
     }
     keys.forEach(k => localStorage.removeItem(k));
   },
-  // True if the server has marked this family unlocked (Stripe $7.99
+  // True if the server has marked this family unlocked (Stripe $9.99
   // one-time payment). Reads the cached flag; refreshUnlock() re-reads
   // it from the server. Guests (never signed in) are never unlocked.
   isUnlocked() { return localStorage.getItem(UNLOCK_KEY) === "1"; },
@@ -110,7 +110,7 @@ const GharAuth = {
       return unlocked;
     } catch (e) { return this.isUnlocked(); }
   },
-  // Start the Stripe Checkout flow for the $7.99 one-time family unlock.
+  // Start the Stripe Checkout flow for the $9.99 one-time family unlock.
   // Returns false when not signed in (the caller prompts sign-in first).
   // On success the browser leaves for Stripe Checkout; on return the
   // site re-reads the unlock flag from the server (?unlocked=1).

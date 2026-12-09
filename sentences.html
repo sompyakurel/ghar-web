@@ -340,7 +340,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   .then(pack => {
     xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10);
     const content = document.getElementById("content");
-    // Server unlock (Stripe $7.99) opens Premium sentences, same as TEST.
+    // Server unlock (Stripe $9.99) opens Premium sentences, same as TEST.
     if (!TEST && !GharAuth.isUnlocked()) {
       content.innerHTML = `<div class="quiz-lock"><div class="big">🔒</div><h1>Sentences</h1><p>This unlocks with Ghar Premium.</p></div>`;
       return;

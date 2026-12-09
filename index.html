@@ -121,7 +121,7 @@
       <button type="button" class="topbar-icon-btn" id="word-search-btn" aria-label="Search Nepali words" title="Find a word (⌘K or /)">🔍</button>
       <button type="button" class="topbar-icon-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Night study mode" title="Night study mode">🌙</button>
       <a class="signin-btn" id="signin-btn" href="signin.html">👤 Sign in</a>
-      <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $7.99 one-time</a>
+      <a class="signin-btn" id="unlock-btn" href="#" hidden>🔓 Unlock · $9.99 one-time</a>
     </div>
   </div>
   <main>
@@ -172,7 +172,7 @@
     <span class="map-banner-arrow" aria-hidden="true">👇</span>
   </a>
 
-  <p class="trust-strip" id="trust-strip" hidden>Made for Nepali families · No ads · No strangers · One-time $7.99 — no subscription</p>
+  <p class="trust-strip" id="trust-strip" hidden>Made for Nepali families · No ads · No strangers · One-time $9.99 — no subscription</p>
   <section class="home-section" id="lessons">
     <div class="lessons-layout">
       <div class="motivation" id="motivation">
@@ -204,8 +204,8 @@
 <div class="unlock-prompt" id="unlock-prompt" hidden>
       <button class="unlock-prompt-x" id="unlock-prompt-x" type="button" aria-label="Dismiss">✕</button>
       <p class="unlock-prompt-title">🎉 Lesson complete!</p>
-      <p class="unlock-prompt-text">Unlock <strong>everything</strong> — all lessons, games and writing — for a <strong>one-time $7.99</strong>. No subscription, no renewals.</p>
-      <button class="unlock-prompt-btn" id="unlock-prompt-btn" type="button">🔓 Unlock everything — $7.99 one time</button>
+      <p class="unlock-prompt-text">Unlock <strong>everything</strong> — all lessons, games and writing — for a <strong>one-time $9.99</strong>. No subscription, no renewals.</p>
+      <button class="unlock-prompt-btn" id="unlock-prompt-btn" type="button">🔓 Unlock everything — $9.99 one time</button>
     </div>
     <p class="error" id="error" hidden>Couldn't load the lessons. Check your connection and refresh.</p>
   </section>
@@ -377,7 +377,7 @@ if (TEST) {
   document.getElementById("songs-list").hidden = false;
   document.getElementById("rhymes-list").hidden = false;
 }
-// Server unlock (Stripe $7.99 one-time) opens the same Premium sections
+// Server unlock (Stripe $9.99 one-time) opens the same Premium sections
 // as TEST. applyUnlockUI() runs on load (cached flag) and again after
 // refreshUnlock() resolves, so a just-completed payment unlocks the page
 // without a reload. ?test is kept as-is (launch decision to remove it).
@@ -578,7 +578,7 @@ function showDeckPreview(deck) {
         '<h2 class="preview-title">' + esc(deck.title) + '</h2>' +
         '<p class="preview-sub">Hear the first 3 words free — unlock to hear them all.</p>' +
         '<div class="preview-words"><p class="preview-loading">Loading a taste…</p></div>' +
-        '<button class="preview-unlock" type="button">🔓 Unlock everything — $7.99 one time</button>' +
+        '<button class="preview-unlock" type="button">🔓 Unlock everything — $9.99 one time</button>' +
         '<button class="preview-later" type="button">Not now</button>' +
       '</div>' +
     '</div>';
@@ -654,13 +654,13 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   const btn = document.getElementById("signin-btn");
   if (GharAuth.signedIn()) { btn.textContent = "👤 My account"; btn.href = "dashboard.html"; }
   // Unlock button: shown only to a signed-in parent whose family has not
-  // unlocked yet. Tapping it starts Stripe Checkout ($7.99 one-time).
+  // unlocked yet. Tapping it starts Stripe Checkout ($9.99 one-time).
   const unlockBtn = document.getElementById("unlock-btn");
   if (GharAuth.signedIn() && !GharAuth.isUnlocked() && !TEST) {
     unlockBtn.hidden = false;
     unlockBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      // The offer modal states plainly that $7.99 is a ONE-TIME payment
+      // The offer modal states plainly that $9.99 is a ONE-TIME payment
       // (no subscription) before the parent is sent to Stripe Checkout.
       GharUnlock.show();
     });
@@ -741,7 +741,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
     TIER_ORDER.forEach(tier => pack.decks.filter(d => d.difficulty === tier).forEach(d => ordered.push({ deck: d, tier })));
     const states = ordered.map(({ deck }) => {
       const heard = heardList(deck.id);
-      // Server unlock (Stripe $7.99) opens Premium decks, same as TEST.
+      // Server unlock (Stripe $9.99) opens Premium decks, same as TEST.
       // ?test is kept as-is (launch decision to remove it).
       return { done: heard.length >= deck.words.length, open: FREE.has(deck.id) || TEST || GharAuth.isUnlocked() };
     });
@@ -1163,10 +1163,10 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       <div class="parents-card"><h3>🛡️ Safe by design</h3><p>No ads, no tracking, no chatting with strangers. Friend games happen only inside your child's own group.</p></div>
       <div class="parents-card"><h3>👀 You see everything</h3><p>Your parent dashboard shows lessons finished, quiz scores and streaks — and every question your child asks Bhunte.</p></div>
       <div class="parents-card"><h3>🗣️ Real Nepali, out loud</h3><p>350+ words spoken in a real voice, letters traced stroke by stroke, and games like Bagh-Chal that grandparents played.</p></div>
-      <div class="parents-card"><h3>💛 One price, forever</h3><p>Start free. Unlock everything for a one-time $7.99. No subscription, no renewals, no surprises.</p></div>
+      <div class="parents-card"><h3>💛 One price, forever</h3><p>Start free. Unlock everything for a one-time $9.99. No subscription, no renewals, no surprises.</p></div>
     </div>
     <div class="parents-cta">
-      <button class="parents-unlock" id="parents-unlock-btn" type="button" data-unlock-open>🔓 Unlock everything — $7.99 one time</button>
+      <button class="parents-unlock" id="parents-unlock-btn" type="button" data-unlock-open>🔓 Unlock everything — $9.99 one time</button>
       <span class="parents-unlocked-note" id="parents-unlocked-note" hidden>✓ Your family has everything unlocked — enjoy!</span>
       <a class="parents-dash" href="dashboard.html">See the parent dashboard →</a>
     </div>
@@ -1176,7 +1176,7 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
 
 <footer class="site-footer">
   <p>🐶 <strong>Ghar</strong> — Nepali for every family.</p>
-  <p>📱 <a href="https://apps.apple.com/app/ghar-learn-nepali/id6819509554">Get Ghar on the App Store</a> — free, with Ghar Premium $7.99 one-time.</p>
+  <p>📱 <a href="https://apps.apple.com/app/ghar-learn-nepali/id6819509554">Get Ghar on the App Store</a> — free, with Ghar Premium $9.99 one-time.</p>
   <p>Contact: <a href="mailto:sompyakurel@gmail.com">sompyakurel@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></p>
   <p class="sf-copy">© 2026 Ghar. All rights reserved.</p>
 </footer>
