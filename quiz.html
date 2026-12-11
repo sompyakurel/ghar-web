@@ -50,7 +50,7 @@
     </div>
   </div>
 </main>
-<script src="auth.js?v=20"></script>
+<script src="auth.js?v=21"></script>
 <script src="friends.js?v=7"></script>
 <script src="ask.js?v=7"></script>
 <script>
@@ -95,9 +95,14 @@ function loadMissed() {
   try { return JSON.parse(localStorage.getItem("ghar.quiz.missed") || "{}"); } catch (e) { return {}; }
 }
 function saveMissed(m) { try { localStorage.setItem("ghar.quiz.missed", JSON.stringify(m)); } catch (e) {} }
-function noteQuizMiss(id) { if (!id) return; const m = loadMissed(); m[id] = (m[id] || 0) + 1; saveMissed(m); }
+function noteQuizMiss(id) {
+  if (!id) return;
+  if (window.GharShaky) { GharShaky.noteMiss(id); return; }
+  const m = loadMissed(); m[id] = (m[id] || 0) + 1; saveMissed(m);
+}
 function noteQuizMastered(id) {
   if (!id) return;
+  if (window.GharShaky) { GharShaky.noteMastered(id); return; }
   const m = loadMissed();
   if (!m[id]) return;
   m[id]--;

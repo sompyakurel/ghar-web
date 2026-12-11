@@ -367,9 +367,10 @@ const GharAuth = {
     if (mergedXp !== (p.xp || 0) || mergedQuiz !== (p.quiz_free_used || 0)) {
       try { await this.pushTotals(); } catch (e) {}
     }
-    // The streak + daily challenge sync alongside progress, so every page
-    // that pulls progress also pulls the streak (added 2026-11-09).
+    // The streak + daily challenge + shaky words sync alongside progress, so
+    // every page that pulls progress also pulls streak & shaky words.
     try { if (window.GharStreak) await GharStreak.pull(); } catch (e) {}
+    try { if (window.GharShaky) await GharShaky.pull(); } catch (e) {}
     return true;
   },
   // Push one deck's heard list plus the child's XP and quiz counter up to
@@ -526,15 +527,23 @@ const GharStreak = {
     const start = new Date(p.y, 0, 0);
     return Math.floor((d - start) / 86400000);
   },
-  count() { return parseInt(localStorage.getItem("ghar.streak.count") || "0", 10) || 0; },
+  _rawCount() { return parseInt(localStorage.getItem("ghar.streak.count") || "0", 10) || 0; },
+  // Active streak for display: returns stored count only if lastDay is today
+  // or yesterday (Eastern), else 0 (never displays an expired streak that
+  // suddenly drops backwards to 1 on completion).
+  count() {
+    const lastDay = localStorage.getItem("ghar.streak.lastDay") || "";
+    const n = this._rawCount();
+    return (lastDay === this.todayString() || lastDay === this.yesterdayString()) ? n : 0;
+  },
   // Call when a mission is completed (done or verified). Grows the streak
   // if yesterday was the last active day, resets to 1 if the chain broke,
   // no-ops if already counted today.
   recordMissionDone() {
     const today = this.todayString();
     const lastDay = localStorage.getItem("ghar.streak.lastDay") || "";
-    if (lastDay === today) return this.count();
-    const newCount = (lastDay === this.yesterdayString()) ? this.count() + 1 : 1;
+    if (lastDay === today) return this._rawCount();
+    const newCount = (lastDay === this.yesterdayString()) ? this._rawCount() + 1 : 1;
     localStorage.setItem("ghar.streak.count", String(newCount));
     localStorage.setItem("ghar.streak.lastDay", today);
     this.push().catch(() => {});
@@ -621,7 +630,7 @@ const GharStreak = {
   // latest-date rule. Never wipes — a stale device can't rewind it.
   _streakState() {
     return {
-      count: this.count(),
+      count: this._rawCount(),
       last_day: localStorage.getItem("ghar.streak.lastDay") || "",
       daily_done: localStorage.getItem("ghar.daily.done") || "",
       daily_quiz_date: localStorage.getItem("ghar.daily.quizDate") || "",
@@ -643,10 +652,28 @@ const GharStreak = {
     } catch (e) { return false; }
     if (!s) return false;
     const local = this._streakState();
-    // Streak count + last day: latest date wins, max count on a tie.
+    // Streak count + last day: latest date wins, max count on a tie, and if
+    // one side's last_day is the exact next calendar day after the other's
+    // (consecutive day), continue via max(newer, older + 1) instead of
+    // clobbering a consecutive streak down to 1.
+    function isNextDay(older, newer) {
+      if (!older || !newer) return false;
+      const d1 = new Date(older + "T00:00:00Z");
+      const d2 = new Date(newer + "T00:00:00Z");
+      return Math.round((d2 - d1) / 86400000) === 1;
+    }
     let count = local.count, lastDay = local.last_day;
-    if ((s.last_day || "") > local.last_day) { count = s.count || 0; lastDay = s.last_day; }
-    else if ((s.last_day || "") === local.last_day && (s.count || 0) > local.count) { count = s.count; }
+    const sDay = s.last_day || "", sCount = Number(s.count) || 0;
+    if (sDay > local.last_day) {
+      count = (isNextDay(local.last_day, sDay) && local.count > 0)
+        ? Math.max(sCount, local.count + 1) : sCount;
+      lastDay = sDay;
+    } else if (local.last_day > sDay) {
+      count = (isNextDay(sDay, local.last_day) && sCount > 0)
+        ? Math.max(local.count, sCount + 1) : local.count;
+    } else {
+      count = Math.max(local.count, sCount);
+    }
     // Daily done: latest date wins.
     let dailyDone = local.daily_done;
     if ((s.daily_done || "") > local.daily_done) { dailyDone = s.daily_done; }
@@ -681,6 +708,91 @@ const GharStreak = {
 // Top-level const does NOT attach to window, so expose it explicitly — the
 // pages' guards read window.GharStreak.
 window.GharStreak = GharStreak;
+
+// Bidirectional Shaky Words sync (website <-> iOS app) using per-word
+// updated_at timestamps + zero-miss tombstones so mastering a word on one
+// device clears it on every device.
+const GharShaky = {
+  _loadMeta() {
+    let meta = {};
+    try { meta = JSON.parse(localStorage.getItem("ghar.quiz.missedMeta") || "{}"); } catch (e) {}
+    let legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem("ghar.quiz.missed") || "{}"); } catch (e) {}
+    for (const [id, count] of Object.entries(legacy)) {
+      if (!meta[id] && count > 0) meta[id] = { misses: count, updated_at: 1 };
+    }
+    return meta;
+  },
+  _saveMeta(meta) {
+    try { localStorage.setItem("ghar.quiz.missedMeta", JSON.stringify(meta)); } catch (e) {}
+    const active = {};
+    for (const [id, e] of Object.entries(meta)) {
+      if (e && e.misses > 0) active[id] = e.misses;
+    }
+    try { localStorage.setItem("ghar.quiz.missed", JSON.stringify(active)); } catch (e) {}
+  },
+  _pushOne(word_id, misses, updated_at) {
+    if (!window.GharAuth || !GharAuth.signedIn() || !GharAuth.childId()) return;
+    GharAuth.api("/accounts/children/" + GharAuth.childId() + "/shaky-words", "POST", {
+      word_id, misses, updated_at
+    }).catch(() => {});
+  },
+  noteMiss(id) {
+    if (!id) return;
+    const meta = this._loadMeta();
+    const now = Date.now() / 1000;
+    const misses = ((meta[id] && meta[id].misses) || 0) + 1;
+    meta[id] = { misses, updated_at: now };
+    this._saveMeta(meta);
+    this._pushOne(id, misses, now);
+  },
+  noteMastered(id) {
+    if (!id) return;
+    const meta = this._loadMeta();
+    if (!meta[id] || meta[id].misses <= 0) return;
+    const now = Date.now() / 1000;
+    const misses = Math.max(meta[id].misses - 1, 0);
+    meta[id] = { misses, updated_at: now };
+    this._saveMeta(meta);
+    this._pushOne(id, misses, now);
+  },
+  clear(id) {
+    if (!id) return;
+    const meta = this._loadMeta();
+    if (!meta[id] || meta[id].misses <= 0) return;
+    const now = Date.now() / 1000;
+    meta[id] = { misses: 0, updated_at: now };
+    this._saveMeta(meta);
+    this._pushOne(id, 0, now);
+  },
+  async pull() {
+    if (!window.GharAuth || !GharAuth.signedIn() || !GharAuth.childId()) return false;
+    let res;
+    try { res = await GharAuth.api("/accounts/children/" + GharAuth.childId() + "/shaky-words"); }
+    catch (e) { return false; }
+    if (!res) return false;
+    const serverMap = {};
+    for (const e of (res.entries || [])) {
+      serverMap[e.word_id] = { misses: e.misses, updated_at: e.updated_at || 0 };
+    }
+    const localMap = this._loadMeta();
+    const merged = { ...serverMap };
+    const toPush = [];
+    for (const [id, loc] of Object.entries(localMap)) {
+      const srv = serverMap[id];
+      if (!srv || loc.updated_at > srv.updated_at) {
+        merged[id] = loc;
+        toPush.push({ word_id: id, misses: loc.misses, updated_at: loc.updated_at });
+      }
+    }
+    this._saveMeta(merged);
+    if (toPush.length) {
+      GharAuth.api("/accounts/children/" + GharAuth.childId() + "/shaky-words", "POST", { words: toPush }).catch(() => {});
+    }
+    return true;
+  },
+};
+window.GharShaky = GharShaky;
 
 // Scroll reveal: fade/slide sections in as they enter view. Skips when the
 // user prefers reduced motion (CSS also neutralises .reveal there).
