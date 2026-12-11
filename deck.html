@@ -376,6 +376,112 @@ function buildReviewDeck(pack) {
   ].slice(0, 12);
   return { id: "review", title: "\u{1F501} Shaky Words Practice", kind: "words", words, _seedHeard: heardAny };
 }
+// Shaky Words mastery drill — mirrors the iOS app (ShakyReviewView):
+// hear the Nepali word, pick the English meaning from 4 choices.
+// A clean first-try answer clears the word from Shaky Words (+3 XP);
+// a miss or Peek re-queues it once at the end of the round. Only the
+// tricky quiz words get the drill — the listen cards below stay as-is.
+function startShakyDrill(pack, deck) {
+  let missedMap = {};
+  try { missedMap = JSON.parse(localStorage.getItem("ghar.quiz.missed") || "{}"); } catch (e) {}
+  const allWords = pack.decks.flatMap(d => d.words);
+  const byId = new Map(allWords.map(w => [w.id, w]));
+  const missedWords = Object.keys(missedMap)
+    .sort((a, b) => (missedMap[b] || 0) - (missedMap[a] || 0))
+    .filter(id => byId.has(id)).slice(0, 12).map(id => byId.get(id));
+  if (!missedWords.length) return;
+  const head = document.querySelector("#content .deck-head");
+  if (!head) return;
+  const el = document.createElement("div");
+  el.id = "shaky-drill";
+  head.insertAdjacentElement("afterend", el);
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(q => q[1]);
+  const queue = [...missedWords];
+  let index = 0, choices = [], wrong = new Set(), solved = false, peeked = false;
+  const requeued = new Set();
+  let clearedCount = 0, xpEarned = 0, finished = false;
+  function clearShakyWord(id) {
+    if (window.GharShaky && GharShaky.clear) { GharShaky.clear(id); return; }
+    try { const m = JSON.parse(localStorage.getItem("ghar.quiz.missed") || "{}"); delete m[id]; localStorage.setItem("ghar.quiz.missed", JSON.stringify(m)); } catch (e) {}
+  }
+  function awardXP(n) {
+    try { const xp = (parseInt(localStorage.getItem("ghar.xp.total") || "0", 10) || 0) + n; localStorage.setItem("ghar.xp.total", String(xp)); } catch (e) {}
+    if (window.GharAuth && GharAuth.addBones) GharAuth.addBones(n);
+    if (window.GharAuth && GharAuth.pushTotals) GharAuth.pushTotals().catch(() => {});
+  }
+  function playWord(w) { if (w.audio_url) play(asset(w.audio_url)); }
+  function loadCard(i) {
+    const w = queue[i];
+    solved = false; peeked = false; wrong = new Set();
+    const seen = new Set([w.english.toLowerCase()]);
+    const distractors = [];
+    for (const c of shuffle(allWords)) {
+      if (c.id === w.id || seen.has(c.english.toLowerCase())) continue;
+      seen.add(c.english.toLowerCase());
+      distractors.push(c);
+      if (distractors.length === 3) break;
+    }
+    choices = shuffle([w, ...distractors]);
+    render();
+    playWord(w);
+  }
+  function render() {
+    if (finished) {
+      let remaining = 0;
+      try { remaining = Object.keys(JSON.parse(localStorage.getItem("ghar.quiz.missed") || "{}")).length; } catch (e) {}
+      el.innerHTML = `<div style="background:#fff7e6;border:1px solid #f0c36d;border-radius:16px;padding:18px;margin:14px 0;text-align:center;">
+        <div style="font-size:40px;">${remaining === 0 ? "🏆" : "🎉"}</div>
+        <h2 style="margin:6px 0;">${remaining === 0 ? "All clear! Every shaky word mastered!" : "Nice practice!"}</h2>
+        <p>${clearedCount > 0 ? `You cleared ${clearedCount} shaky word${clearedCount === 1 ? "" : "s"}${remaining > 0 ? ` · ${remaining} still left to master.` : "!"}` : "Keep practicing — get each word right on the first try to clear it from Shaky Words."}</p>
+        ${xpEarned > 0 ? `<p><strong>⭐ +${xpEarned} XP earned</strong></p>` : ""}
+        ${remaining > 0 ? `<button type="button" class="quiz-next" id="shaky-again">Practice remaining (${remaining}) →</button> ` : ""}
+        <button type="button" class="quiz-next" id="shaky-done" style="background:#efe8dc;color:#5a4636;">Back to practice list</button>
+      </div>`;
+      const again = document.getElementById("shaky-again");
+      if (again) again.addEventListener("click", () => location.reload());
+      document.getElementById("shaky-done").addEventListener("click", () => location.reload());
+      return;
+    }
+    const w = queue[index];
+    if (!w) { finished = true; render(); return; }
+    const missCount = (missedMap[w.id] || 1);
+    const cleanWin = solved && wrong.size === 0 && !peeked;
+    el.innerHTML = `<div style="background:#fff7e6;border:1px solid #f0c36d;border-radius:16px;padding:18px;margin:14px 0;">
+      <p style="display:flex;justify-content:space-between;margin:0 0 8px;"><span>Word ${Math.min(index + 1, queue.length)} of ${queue.length}</span><span>${clearedCount > 0 ? `✅ ${clearedCount} cleared · ` : ""}Missed ${missCount}×</span></p>
+      <div style="text-align:center;padding:8px 0 14px;">
+        <div style="font-size:44px;font-weight:800;">${esc(w.devanagari)}</div>
+        <div style="font-size:18px;color:#b26a00;font-weight:700;">${esc(w.romanized)}</div>
+        <div style="margin-top:10px;"><button type="button" class="quiz-next" id="shaky-hear">🔊 Hear it</button>${!solved && !peeked ? ` <button type="button" class="quiz-next" id="shaky-peek" style="background:#efe8dc;color:#5a4636;">💡 Peek</button>` : ""}</div>
+        ${peeked && !solved ? `<p style="margin:10px 0 0;"><strong>Hint: ${esc(w.english)}</strong></p>` : ""}
+      </div>
+      <p style="text-align:center;margin:0 0 10px;">Pick the right meaning to clear this word:</p>
+      <div>${choices.map(o => { const isRight = o.id === w.id; const isWrong = wrong.has(o.id); const bg = solved && isRight ? "#dff2df" : isWrong ? "#fbe3e3" : "#fff"; return `<button type="button" class="shaky-choice" data-id="${esc(o.id)}" ${solved || isWrong ? "disabled" : ""} style="display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:1px solid #ddd;border-radius:12px;background:${bg};font-size:17px;cursor:pointer;">${esc(o.english)}${solved && isRight ? " ✅" : ""}${isWrong ? " ✖" : ""}</button>`; }).join("")}</div>
+      ${solved ? `<div style="text-align:center;"><p><strong>${cleanWin ? "✅ Mastered! Cleared from Shaky Words!" : "👍 Good catch! We'll check this one once more at the end."}</strong></p><button type="button" class="quiz-next" id="shaky-next">${index + 1 < queue.length ? "Next word →" : "See results 🎉"}</button></div>` : ""}
+    </div>`;
+    document.getElementById("shaky-hear").addEventListener("click", () => playWord(w));
+    const peekBtn = document.getElementById("shaky-peek");
+    if (peekBtn) peekBtn.addEventListener("click", () => { peeked = true; playWord(w); render(); });
+    el.querySelectorAll(".shaky-choice").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const opt = byId.get(btn.dataset.id);
+        if (!opt || solved) return;
+        if (opt.id === w.id) {
+          solved = true;
+          if (wrong.size === 0 && !peeked) { clearShakyWord(w.id); clearedCount += 1; xpEarned += 3; awardXP(3); }
+          else if (!requeued.has(w.id)) { requeued.add(w.id); queue.push(w); }
+          render();
+        } else {
+          wrong.add(opt.id);
+          playWord(w);
+          render();
+        }
+      });
+    });
+    const nextBtn = document.getElementById("shaky-next");
+    if (nextBtn) nextBtn.addEventListener("click", () => { player.pause(); if (index + 1 < queue.length) { index += 1; loadCard(index); } else { finished = true; render(); } });
+  }
+  loadCard(0);
+}
 const storeKey = `ghar.heard.${deckId}`;
 function loadHeard() {
   // Guarded like index.html: a corrupt or non-array saved value must not
@@ -473,6 +579,9 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
       <div id="sections"></div>
       <div class="complete" id="complete" hidden>🎉 Deck complete — you heard every word!</div>`;
     wireSpeedToggle();
+    // Shaky Words drill (app parity): tricky quiz words get the quiz
+    // question right here, instead of only listen cards.
+    if (deckId === "review") startShakyDrill(pack, deck);
     const sectionsEl = document.getElementById("sections");
     const groups = [];
     deck.words.forEach(w => {
