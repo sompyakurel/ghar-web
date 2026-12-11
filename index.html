@@ -336,7 +336,7 @@
 </div>
 <div id="toast"></div>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }</script>
-<script src="auth.js?v=21"></script>
+<script src="auth.js?v=22"></script>
 <script src="ask.js?v=7"></script>
 <script src="friends.js?v=7"></script>
 <script src="unlock.js?v=3"></script>
@@ -1116,13 +1116,19 @@ GharAuth.pull().catch(() => {}).then(() => GharAuth.refreshUnlock().catch(() => 
   });
   // First load only, for a brand-new visitor (no XP yet) who hasn't seen
   // it. Returning families with progress never get the popup.
-  var done = false, xp = 0;
-  try {
-    done = localStorage.getItem(DONE_KEY) === "1";
-    xp = parseInt(localStorage.getItem("ghar.xp.total") || "0", 10) || 0;
-  } catch (e) {}
-  if (!done && xp === 0) {
-    setTimeout(openWelcome, 700);
+  function tourStillWanted() {
+    try {
+      return localStorage.getItem(DONE_KEY) !== "1"
+        && (parseInt(localStorage.getItem("ghar.xp.total") || "0", 10) || 0) === 0;
+    } catch (e) { return false; }
+  }
+  if (tourStillWanted()) {
+    // Signed in? Server progress may still be pulling — a returning
+    // family reads XP 0 for the first beat. Wait, then RE-CHECK, so
+    // the tour only opens for a genuinely new account.
+    var signedIn = false;
+    try { signedIn = !!localStorage.getItem("ghar.session"); } catch (e) {}
+    setTimeout(function () { if (tourStillWanted()) openWelcome(); }, signedIn ? 3000 : 700);
   }
 })();
 

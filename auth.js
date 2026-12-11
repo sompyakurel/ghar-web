@@ -86,7 +86,9 @@ const GharAuth = {
   // localStorage into a brand-new child's empty server record
   // (Gemini audit #1).
   wipeLocalProgress() {
-    const keep = new Set([SESSION_KEY, UNLOCK_KEY]);
+    // The tour flag is a browser memory, not a child's: wiping it
+    // re-ran the first-time tour on every learner switch/sign-out.
+    const keep = new Set([SESSION_KEY, UNLOCK_KEY, "ghar.tour.done"]);
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -348,6 +350,11 @@ const GharAuth = {
     // clobbering the local progress on the next load.
     const mergedXp = Math.max(this.xp(), p.xp || 0);
     localStorage.setItem("ghar.xp.total", String(mergedXp));
+    // Real server progress means a returning family, whatever this
+    // browser thinks — never give them the first-time tour again.
+    if ((p.xp || 0) > 0 || Object.values(p.heard || {}).some(w => (w || []).length)) {
+      localStorage.setItem("ghar.tour.done", "1");
+    }
     // Spendable balance: the server is the source of truth (xp_spent),
     // NOT max-merged with the lifetime total — max-merging here is what
     // used to restore spent XP on every page load (the refund bug).
